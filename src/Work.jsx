@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Download, RotateCcw, Satellite, Server, Plane, Github, Linkedin, Mail } from 'lucide-react'
 import './work.css'
+import { turn } from './guide.js'
 
 const email = 'kush.koirala@gmail.com'
 const cases = [
@@ -94,16 +95,70 @@ const links = [
   ['04', 'From pilot intent to a flight path', 'AIDA · Independent simulation', cases[2].evidence]
 ]
 const defaults = c => c.controls.map(row=>row[5])
+const blank = () => cases.map(()=>[false,false])
+const starters = ['Cool a 60 kW rack', 'Reject 40 kW in orbit', 'Simulate a turn at 100 kt', 'Trace a manufacturing revision']
+function Guide({session, ask, clear}) {
+  const [draft,setDraft]=useState('')
+  const {history, response}=session
+  const entry=history.at(-1)
+  const source=response?.evidence
+  const proof=source==null?null:source>=6
+    ? [source===6?'Orbital computing study · Independent':'NVIDIA DSX · Dassault Systèmes',cases[source-6].evidence]
+    : links[source].slice(2)
+  function submit(text) {
+    if(!text.trim()) return
+    ask(text.trim())
+    setDraft('')
+  }
+  return <section className="guide" aria-label="Engineering conversation">
+    <div className="row"><h2>What are you trying to build?</h2>
+      {entry && <button onClick={()=>{clear();setDraft('')}}>Start over</button>}</div>
+    <p className="local">Interactive guide · Local rules, no AI service. Use illustrative inputs only.</p>
+    {history.length>1 && <details><summary>Earlier turns ({history.length-1})</summary>{history.slice(0,-1).map(([q,a],i)=><div key={i}><b>{q}</b><p>{a}</p></div>)}</details>}
+    <div aria-live="polite">{entry && <div className="exchange">
+      <div><b>{entry[0]}</b><p>{entry[1]}</p>
+      {response.topic!=null && response.topic<3 && !response.unavailable && <a href="#choices">Inspect the model ↓</a>}</div>
+      {proof && <aside><div className="eyebrow">Related experience</div><b>{proof[0]}</b><p>{proof[1]}</p>
+        {source===3 && <a href="https://github.com/kushkoirala/AIDA">Explore AIDA ↗</a>}
+      </aside>}
+    </div>}</div>
+    <form onSubmit={e=>{e.preventDefault();submit(draft)}}>
+      <input aria-label="Engineering challenge or follow-up" maxLength={500} autoComplete="off" placeholder={entry?'Add a constraint or ask a follow-up…':'Describe a challenge or try an example below…'} value={draft} onChange={e=>setDraft(e.target.value)}/>
+      <button disabled={!draft.trim()}>{entry?'Reply':'Explore'} →</button>
+    </form>
+    <div className="prompts">{(response?.prompts || starters).map(p=><button key={p} onClick={()=>submit(p)}>{p}</button>)}</div>
+    {entry && <a className="handoff" href={'mailto:'+email+'?subject=Engineering%20challenge&body='+encodeURIComponent('Hi Kushal,\n\n'+history.slice(-3).map(([q,a])=>q+'\nGuide: '+a).join('\n\n'))}>Draft an email to Kushal with up to three recent turns ↗</a>}
+  </section>
+}
+
 function Work() {
+  const [session,setSession]=useState({history:[],known:blank()})
   const [id, setId] = useState(0)
   const [values, setValues] = useState(()=>cases.map(defaults))
   const [stage, setStage] = useState(0)
   const c = cases[id], inputs = values[id]
+  const units = session.response?.topic===id && session.response?.count || 100
   const result = c.solve(...inputs), ratio = result/c.limit
   const fmt = n => n.toFixed(1)
   const summary = c.controls.map(([name,unit],i)=>name+' '+inputs[i]+' '+unit).join(', ')+' → '+fmt(result)+' '+c.unit
   const mail = 'mailto:'+email+'?subject='+encodeURIComponent('Engineering discussion — '+c.name)+'&body='+encodeURIComponent('Hi Kushal,\n\nI tried the '+c.name+' example. '+summary+'.\n\n'+c.prompt+'\n\nHere’s the challenge I’m working on…')
+  function ask(text) {
+    const response=turn(text,{...session.response, values, known:session.known},cases)
+    setSession({response,known:response.known,history:[...session.history,[text,response.reply]].slice(-12)})
+    setValues(response.values)
+    if(response.topic!=null && response.topic<3 && !response.unavailable){
+      setId(response.topic)
+      setStage(response.stage)
+    }
+  }
+  function clear(){
+    setSession({history:[],known:blank()})
+    setId(0)
+    setStage(0)
+    setValues(cases.map(defaults))
+  }
   function change(index, value) {
+    setSession(s=>({...s,known:s.known.map((row,i)=>row.map((v,j)=> v || ((i===id || (i<2 && id<2 && index===0)) && j===index))),response:s.response?{...s.response,topic:id,pending:null,count:null,prompts:null}:null}))
     setValues(previous=>previous.map((row,i)=>row.map((x,j)=> (i===id || (i<2 && id<2 && index===0)) && j===index ? value : x)))
   }
   return <main className="work print:hidden">
@@ -117,8 +172,9 @@ function Work() {
       <h1>Engineering generalist<span>.</span></h1></div>
       <p>I take a problem from the first calculation to the software, tests and teams it takes to deploy it. Try a design decision with me.</p>
     </div>
+    <Guide session={session} ask={ask} clear={clear}/>
     <div id="choices" className="choices" role="group" aria-label="Engineering challenges">
-      {cases.map((item,i)=><button key={item.name} aria-pressed={i===id} onClick={()=>{setId(i); setStage(0)}}><item.Icon size={20}/>{item.name}</button>)}
+      {cases.map((item,i)=><button key={item.name} aria-pressed={i===id} onClick={()=>{setId(i); setStage(0); setSession(s=>({...s,response:{...s.response,topic:i,pending:null,count:null,prompts:null}}))}}><item.Icon size={20}/>{item.name}</button>)}
     </div>
     <div className="bench">
       <div className="blueprint">
@@ -135,6 +191,7 @@ function Work() {
         <div className="row">{c.budget}<b style={{color:ratio>1?'#ae3814':'#17604c'}}>{fmt(Math.abs(result-c.limit))} {c.unit} {ratio>1?'over':'spare'}</b></div></div>
         <details key={id}><summary>Equation and assumptions</summary><p>{c.model} All budgets are illustrative.</p></details>
         {id<2 && <button className="compare" onClick={()=>{
+          setSession(s=>({...s,response:{...s.response,topic:1-id,pending:null,count:null,prompts:null}}))
           setId(1-id)
           setStage(0)
           document.getElementById('choices').scrollIntoView({block:'nearest'})
@@ -143,7 +200,7 @@ function Work() {
     </div>
     <section className="reason">
       <div><h2>How I’d approach it</h2><div className="stages">{['Design','Verify','Scale'].map((s,i)=><button key={s} aria-pressed={i===stage} onClick={()=>setStage(i)}>{s}</button>)}</div></div>
-      <div><p>{[c.decisions[Number(ratio>1)],c.verify,(id===0 ? "Across 100 identical spacecraft, that’s "+fmt(result*100)+" m² of emitting surface. " : id===1 ? "For 100 racks at this load, the total is "+fmt(result*100)+" L/min. " : "")+c.scale][stage]}</p>
+      <div><p>{[c.decisions[Number(ratio>1)],c.verify,(id===0 ? "Across "+units+" identical spacecraft, that’s "+fmt(result*units)+" m² of emitting surface. " : id===1 ? "For "+units+" racks at this load, the total is "+fmt(result*units)+" L/min. " : "")+c.scale][stage]}</p>
       <p className="proof">{c.evidence}</p>
       <a href={mail}>Discuss this scenario <ArrowUpRight size={17}/></a></div>
     </section>
