@@ -184,7 +184,7 @@ function App() {
             <span className="text-sm text-slate-500 dark:text-slate-400">May 2024</span>
           </div>
           <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
-             <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, validated against lab data.</li>
+             <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, compared with published noise data.</li>
              <li><strong>Graduate coursework:</strong> Flight dynamics, nonlinear dynamics, and control.</li>
           </ul>
         </div>
