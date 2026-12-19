@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Linkedin, X, ArrowRight, Brain, Sun, Moon, Play, Github } from 'lucide-react';
+import { Linkedin, X, ArrowRight, Brain, Layers, Sun, Moon, Play, Github } from 'lucide-react';
 import UniversalModal from './components/UniversalModal';
+
+const packScaleSummary = 'I built PackScale to explore how AI agents can use CAD and simulation tools within an engineering workflow. The prototype connects requirements, 3D geometry, and simulation jobs. Engineers can inspect results from OpenFOAM, CalculiX, and OpenModelica in the browser.'
+const packScaleStack = 'React, Three.js, VTK.js, Python, FastAPI, PostgreSQL'
 
 function App() {
   const [modalData, setModalData] = useState({ isOpen: false, url: '', title: '' });
@@ -82,7 +85,7 @@ function App() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-slate-700 dark:text-slate-400 max-w-2xl">
-          <strong>Aerospace Engineer &amp; Global Solution Architect at Dassault Systèmes.</strong> Building virtual twins of Aircrafts, Cars and AI Factories & operating agents inside those twins.
+          <strong>Aerospace Engineer &amp; Global Solution Architect at Dassault Systèmes.</strong> I lead technical sales and production deployments of engineering software for aerospace, automotive, and AI infrastructure teams. I also build and test AI agents for engineering simulation.
         </p>
         <button onClick={() => window.print()} className="mt-4 px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded hover:bg-primary-700 transition print:hidden">
           Print Resume
@@ -93,8 +96,8 @@ function App() {
       <section className="mb-6">
         <div className="flex flex-wrap gap-2 text-sm">
           <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">LLM Agents</span>
-          <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">RAG / Hybrid Search</span>
-          <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">Edge / Local LLMs</span>
+          <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">PLM Integration</span>
+          <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">MBSE / SysML</span>
           <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">PyTorch</span>
           <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">Python</span>
           <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full font-medium">CUDA / CuPy</span>
@@ -117,10 +120,11 @@ function App() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">July 2018 – Present</span>
           </div>
           <ul className="list-disc pl-4 space-y-1 text-slate-800 dark:text-slate-300 text-sm">
-            <li><strong>Agentic AI for engineering:</strong> Driving agentic-readiness and the dev/test of engineering agents that plan, execute, and verify engineering and simulation tasks on the 3DEXPERIENCE platform.</li>
-            <li><strong>NVIDIA DSX AI Factory :</strong> Global Architect for the virtual twin of next-generation AI-factory data centers leveraging MBSE (CatiaMAGIC).</li>
-            <li><strong>Boeing (3 yrs, embedded):</strong> Supported digital transformation through engineering-process modernization, automation, and platform adoption.Compliance and Certification.</li>
-            <li><strong>Strategic customers:</strong> Solution architecture across simulation, systems modeling, and enterprise integration for Tesla, Rivian, Textron Aviation, and the U.S. Air Force.</li>
+            <li><strong>Technical sales and delivery.</strong> Managed teams of 10 solution architects and helped close enterprise software deals.</li>
+            <li><strong>NVIDIA DSX.</strong> Lead virtual twin architecture for AI data centers using MBSE in CATIA Magic.</li>
+            <li><strong>Engineering agents.</strong> Build and test agents that plan, run, and verify simulations on 3DEXPERIENCE.</li>
+            <li><strong>Boeing.</strong> Embedded with Boeing for three years to automate engineering workflows and support certification.</li>
+            <li><strong>Enterprise integration.</strong> Designed simulation and systems modeling solutions for Tesla, Rivian, Textron Aviation, and the U.S. Air Force.</li>
           </ul>
         </div>
 
@@ -172,20 +176,20 @@ function App() {
         <div className="mb-3">
            <div className="flex justify-between items-baseline mb-1">
             <div>
-              <h3 className="font-bold text-lg">M.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a></h3>
+              <h3 className="font-bold text-lg">M.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita, KS</a></h3>
             </div>
             <span className="text-sm text-slate-500 dark:text-slate-400">May 2024</span>
           </div>
           <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
              <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, validated against lab data.</li>
-             <li><strong>Graduate coursework:</strong> Flight dynamics &amp; control, incl. nonlinear dynamics and control.</li>
+             <li><strong>Graduate coursework:</strong> Flight dynamics, nonlinear dynamics, and control.</li>
           </ul>
         </div>
 
          <div className="mb-3">
            <div className="flex justify-between items-baseline mb-1">
             <div>
-              <h3 className="font-bold text-lg">B.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a></h3>
+              <h3 className="font-bold text-lg">B.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita, KS</a></h3>
             </div>
             <span className="text-sm text-slate-500 dark:text-slate-400">May 2012</span>
           </div>
@@ -198,13 +202,30 @@ function App() {
       {/* INTERACTIVE PORTFOLIO */}
       <section className="mb-12 print:hidden">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-3">Personal Research</h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base max-w-2xl">
-            A live demonstration of AI-guided flight: an LLM-flown Cessna 172 in a physics-based simulator.
-          </p>
+          <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-3">Independent Engineering Projects</h2>
         </div>
 
         <div className="grid grid-cols-1 gap-5">
+          {/* PackScale */}
+          <div className="group relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-slate-800 dark:to-slate-800 rounded-2xl p-6 border border-teal-200 dark:border-slate-700 hover:shadow-xl hover:border-teal-400 dark:hover:border-teal-500 transition-all duration-300">
+            <div className="flex flex-col md:flex-row md:items-start gap-6">
+              <div className="flex-shrink-0">
+                <div className="h-16 w-16 bg-teal-100 dark:bg-teal-900/50 rounded-xl flex items-center justify-center text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform duration-300">
+                  <Layers size={32} />
+                </div>
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <h3 className="font-bold text-xl text-slate-900 dark:text-white">PackScale</h3>
+                  <span className="px-2 py-0.5 text-xs font-medium bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300 rounded-full">Engineering Software</span>
+                </div>
+                <p className="text-base text-slate-600 dark:text-slate-400 mb-4">
+                  {packScaleSummary}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">{packScaleStack}</p>
+              </div>
+            </div>
+          </div>
           {/* AIDA */}
           <div className="group relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-slate-800 dark:to-slate-800 rounded-2xl p-6 border border-teal-200 dark:border-slate-700 hover:shadow-xl hover:border-teal-400 dark:hover:border-teal-500 transition-all duration-300">
             <div className="flex flex-col md:flex-row md:items-start gap-6">
@@ -214,12 +235,12 @@ function App() {
                 </div>
               </div>
               <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
+                <div className="flex flex-wrap items-center gap-3 mb-2">
                   <h3 className="font-bold text-xl text-slate-900 dark:text-white">AIDA: LLM-Guided Flight</h3>
                   <span className="px-2 py-0.5 text-xs font-medium bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300 rounded-full">Personal Research</span>
                 </div>
                 <p className="text-base text-slate-600 dark:text-slate-400 mb-4">
-                  In simulation, a Cessna 172 completed the full 31&nbsp;nm SN65→KHUT cross-country under natural-language command. A quantized model (Salesforce xLAM-2-8B) acts as a function-calling copilot, translating pilot intent into heading, altitude, and landing commands over WebSocket. The flight stack runs a CUDA 6-DOF model (RK4, ~577M steps/s), a 17-phase finite-state autopilot with residual-PPO corrections, entropy-modulated Control Barrier Functions for flight-envelope safety, and Bayesian intent inference.
+                  A simulated Cessna 172 flew 31 nautical miles from SN65 to KHUT under natural-language guidance. The language model (xLAM-2-8B) translated pilot instructions into commands over WebSocket. A 17-phase autopilot executed the commands using a CUDA flight model with six degrees of freedom, residual PPO corrections, and control barrier functions for flight envelope protection.
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Python, CUDA C++, llama.cpp, PyTorch, Three.js, WebSocket</p>
                 <div className="flex flex-wrap items-center gap-5">
@@ -237,14 +258,19 @@ function App() {
       </section>
 
       {/* PRINTABLE PORTFOLIO */}
-      <section className="hidden print:block print-portfolio">
-        <h2 className="text-2xl font-bold text-primary-600 border-b border-slate-200 pb-2 mb-4">Personal Research</h2>
+      <section className="hidden print:block print-portfolio break-inside-avoid">
+        <h2 className="text-2xl font-bold text-primary-600 border-b border-slate-200 pb-2 mb-4">Independent Engineering Projects</h2>
 
         <div className="print-portfolio-grid">
+          <div className="print-portfolio-card break-inside-avoid">
+            <h3>PackScale <span className="badge">Engineering Software</span></h3>
+            <p>Built a prototype connecting AI agents to requirements, CAD geometry, and simulation workflows with OpenFOAM, CalculiX, and OpenModelica.</p>
+            <p className="tech">{packScaleStack}</p>
+          </div>
           {/* AIDA */}
-          <div className="print-portfolio-card featured">
+          <div className="print-portfolio-card break-inside-avoid">
             <h3>AIDA: LLM-Guided Flight <span className="badge">Personal Research</span></h3>
-            <p>An LLM flew a simulated Cessna 172 through a full cross-country (SN65→KHUT) by natural-language command, over a CUDA 6-DOF model with PPO-augmented control, Control Barrier Functions, and Bayesian intent inference.</p>
+            <p>A language model translated pilot instructions into commands for a 17-phase autopilot. The simulated Cessna 172 completed a 31-nautical-mile flight from SN65 to KHUT.</p>
             <p className="tech">Python, CUDA C++, llama.cpp, PyTorch, Three.js</p>
           </div>
         </div>
