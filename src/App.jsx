@@ -1,3 +1,4 @@
+import Work from './Work'
 import { useState, useEffect } from 'react';
 import { Linkedin, X, ArrowRight, Brain, Layers, Sun, Moon, Play, Github } from 'lucide-react';
 import UniversalModal from './components/UniversalModal';
@@ -31,7 +32,9 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-300">
+    <>
+    <Work />
+    <div className="hidden print:block min-h-screen bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-300">
       <div className="max-w-4xl mx-auto px-8 py-6 font-sans resume-shell text-base print:max-w-5xl print:px-8 print:pt-8">
 
       {/* HEADER */}
@@ -290,6 +293,7 @@ function App() {
       />
     </div>
   </div>
+    </>
   );
 }
 
