@@ -175,6 +175,11 @@
     color: #1e293b !important;
   }
 
+  .mb-3 h3 a {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+  }
+
   .mb-4 h3 span, .mb-3 h3 span {
     font-size: 10pt !important;
     color: #475569 !important;

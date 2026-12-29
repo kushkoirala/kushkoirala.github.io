@@ -168,30 +168,43 @@ function App() {
       {/* EDUCATION */}
       <section className="mb-8 break-inside-avoid">
         <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 border-b border-slate-200 dark:border-slate-700 pb-1 mb-4">Education</h2>
-        
-        <div className="mb-3">
-           <div className="flex justify-between items-baseline mb-1">
-            <div>
-              <h3 className="font-bold text-lg">M.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a></h3>
-            </div>
-            <span className="text-sm text-slate-500 dark:text-slate-400">May 2024</span>
-          </div>
-          <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
-             <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, validated against lab data.</li>
-             <li><strong>Graduate coursework:</strong> Flight dynamics &amp; control, incl. nonlinear dynamics and control.</li>
-          </ul>
-        </div>
 
-         <div className="mb-3">
-           <div className="flex justify-between items-baseline mb-1">
+        <div className="mb-3">
+          <div className="flex justify-between items-baseline mb-1">
             <div>
-              <h3 className="font-bold text-lg">B.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a></h3>
+              <h3 className="font-bold text-lg">
+                <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a>
+              </h3>
             </div>
-            <span className="text-sm text-slate-500 dark:text-slate-400">May 2012</span>
           </div>
-          <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
-             <li><strong>Capstone:</strong> <a href="#" onClick={(e) => openPdf(e, 'Final Report-PropShox.pdf', 'Udaan Aircraft')} className="text-primary-600 dark:text-primary-400 hover:underline">Udaan</a>: designed, built, and flew the aircraft, with wind-tunnel testing and propulsion integration.</li>
-          </ul>
+
+          <div className="mb-3">
+            <h3 className="font-bold text-lg">Doctoral study (PhD), Nonlinear Dynamics and Flight Control (degree not completed)</h3>
+          </div>
+
+          <div className="mb-3">
+            <div className="flex justify-between items-baseline mb-1">
+              <div>
+                <h3 className="font-bold text-lg">M.S. Aerospace Engineering</h3>
+              </div>
+              <span className="text-sm text-slate-500 dark:text-slate-400">May 2024</span>
+            </div>
+            <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
+              <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, validated against lab data.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="flex justify-between items-baseline mb-1">
+              <div>
+                <h3 className="font-bold text-lg">B.S. Aerospace Engineering</h3>
+              </div>
+              <span className="text-sm text-slate-500 dark:text-slate-400">May 2012</span>
+            </div>
+            <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
+              <li><strong>Capstone:</strong> <a href="#" onClick={(e) => openPdf(e, 'Final Report-PropShox.pdf', 'Udaan Aircraft')} className="text-primary-600 dark:text-primary-400 hover:underline">Udaan</a>: designed, built, and flew the aircraft, with wind-tunnel testing and propulsion integration.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
