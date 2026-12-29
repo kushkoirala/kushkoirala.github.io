@@ -118,7 +118,7 @@ function App() {
           </div>
           <ul className="list-disc pl-4 space-y-1 text-slate-800 dark:text-slate-300 text-sm">
             <li><strong>Vertiv AI Factory :</strong> Global Architect for the virtual twin of the SmartRun and OneCore AI Factory.</li>
-            <li><strong>NVIDIA DSX AI Factory :</strong> Global Architect for the virtual twin of next-generation AI-factory data centers leveraging MBSE (CatiaMAGIC).</li>
+            <li><strong>NVIDIA DSX AI Factory :</strong> Global Architect for the virtual twin of the next-generation DSX Vera Rubin AI Factories.</li>
             <li><strong>Boeing (3 yrs, embedded):</strong> Supported digital transformation through engineering-process modernization, automation, and platform adoption.Compliance and Certification.</li>
             <li><strong>Strategic customers:</strong> Solution architecture across simulation, systems modeling, and enterprise integration for Tesla, Rivian, Textron Aviation, and the U.S. Air Force.</li>
           </ul>
