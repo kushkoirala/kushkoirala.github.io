@@ -5,6 +5,7 @@ export default {
   darkMode: 'class',
   content: [
     "./index.html",
+    "./academic.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

@@ -222,6 +222,8 @@ function App() {
           {' and '}
           <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">AIDA</a>
           )
+          {' · '}
+          <a href="/academic/" className="text-primary-600 dark:text-primary-400 hover:underline">Academic work</a>
         </p>
       </section>
 
