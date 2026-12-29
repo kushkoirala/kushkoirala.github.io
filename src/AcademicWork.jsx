@@ -171,14 +171,14 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">M.S. project</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            For my M.S. project I modeled takeoff jet noise for the Garrett TFE731-3. I used a modified Brayton cycle to estimate core and fan exhaust velocities from 3,700 lb thrust, a 28.2 in fan diameter, and a bypass ratio of 2.8. I then converted those velocities and nozzle areas to sound intensity at a 450 m sideline reference, varying fan pressure ratio from 1.5 to 2.0.
+            For my M.S. project I reverse-engineered an analytical cycle and jet-noise model for the Garrett TFE731-3 from basic engine specs, because no engineering model of the engine was available. I varied fan pressure ratio and compared the analytical takeoff noise with measured takeoff noise from Garrett&apos;s 1981 test report, Noise Characteristics of the Garrett TFE731-3A. The goal was to see how far my analytical model was from the measured test data.
           </p>
           <p className="text-sm leading-relaxed mb-3">
             <strong>Tools:</strong> Python.{' '}
             <a href="/AcousticsAnalysisTFE731.pdf" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Project PDF</a>
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> The lowest analytical sound intensity was 88.7 dB at a fan pressure ratio of 1.9, compared with Garrett&apos;s published takeoff value of 84 EPNdB for the TFE731-3A in a Learjet 50.
+            <strong>Key result:</strong> My model predicted a low of 88.7 dB at a fan pressure ratio of 1.9, against 84 EPNdB measured at takeoff in Garrett&apos;s test report.
           </p>
           <figure className="academic-figure">
             <img
