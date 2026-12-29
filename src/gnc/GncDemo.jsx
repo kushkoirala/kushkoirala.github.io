@@ -6,6 +6,9 @@ import { CFG, RPM, MODES, LOGIC, DEFAULT_GAINS, D2R, sigma } from './sim.js';
 import { norm } from './math.js';
 import { plot, nice, sym, AXC, WHC } from './charts.js';
 import Notes from './Notes.jsx';
+import parity from './fswParity.json';
+
+const PARITY = Math.max(...parity.rows.map((r) => r.err));
 
 const Report = lazy(() => import('../GncPage.jsx'));
 const WARPS = [1, 10, 30, 100, 200, 500];
@@ -20,7 +23,7 @@ function Chart({ spec, small, label }) {
 }
 const Legend = ({ items }) => <span className="leg">{items.map(([n, c]) => <span key={n}><i style={{ background: c }} />{n}</span>)}</span>;
 const XYZ = ['X', 'Y', 'Z'].map((n, i) => [n, AXC[i]]);
-const Blk = ({ name, hz, children, cls = '' }) => <div className={'blk ' + cls}><b>{name}<em>{hz}</em></b>{children}</div>;
+const Blk = ({ name, hz, children, cls = '', cpp }) => <div className={'blk ' + cls}><b><span>{name}{cpp && <i className="cpp">C++</i>}</span><em>{hz}</em></b>{children}</div>;
 
 function summarize(runs, gains) {
   const n = runs.length, T = MC.horizon / MC.every + 1;
@@ -158,7 +161,7 @@ export default function GncDemo() {
               </div>
             );
           })}
-          <p className="sm mu">FDIR latency: <span className="mono">{s.latency === null ? '—' : s.latency.toFixed(1) + ' s'}</span> · threshold {(LOGIC.fdirThr * 1e3).toFixed(2)} mN·m for {LOGIC.fdirHold} s</p>
+          <p className="sm mu">FDIR latency: <span className="mono">{s.latency === null ? '—' : s.latency.toFixed(1) + ' s'}</span> · threshold {(LOGIC.fdirFast * 1e3).toFixed(1)} mN·m for {LOGIC.fdirFastHold} s</p>
           <h3>Inject</h3>
           <div className="bar">
             <button onClick={() => en.kick(0.3)}>Disturb 0.3°/s</button>
@@ -178,14 +181,16 @@ export default function GncDemo() {
         <span className="arr">→</span>
         <div className="zone fsw"><p>Flight software · measurements only · commands return to plant with 1-frame delay</p>
           <div className="blks">
-            <Blk name="Estimation" hz="4 Hz" cls={f.kf.aligned ? '' : 'off'}>{f.kf.aligned ? (f.stAge > 2 ? 'Gyro prop. ' + f.stAge.toFixed(0) + ' s' : 'MEKF, 6 states') : 'Awaiting fix'}</Blk>
-            <Blk name="Guidance" hz="4 Hz" cls={nom ? '' : 'off'}>{nom ? f.target : 'Idle'}</Blk>
-            <Blk name="Control" hz="4 Hz">{mag ? 'B-dot' : nom ? 'PID, 1°/s cap' : 'Sun pointing'}</Blk>
-            <Blk name="Allocation" hz="4 Hz" cls={mag ? 'off' : ''}>{mag ? 'Wheels off' : 'pinv, ' + (4 - nIso) + ' wheels'}</Blk>
-            <Blk name="FDIR" hz="4 Hz" cls={nIso || f.mode === 'SAFE' ? 'alert' : ''}>{f.mode === 'SAFE' ? 'SAFE' : nIso ? nIso + ' isolated' : 'Monitoring'}</Blk>
+            <Blk cpp name="Estimation" hz="4 Hz" cls={f.kf.aligned ? '' : 'off'}>{f.kf.aligned ? (f.stAge > 2 ? 'Gyro prop. ' + f.stAge.toFixed(0) + ' s' : 'MEKF, 6 states') : 'Awaiting fix'}</Blk>
+            <Blk cpp name="Guidance" hz="4 Hz" cls={nom ? '' : 'off'}>{nom ? f.target : 'Idle'}</Blk>
+            <Blk cpp={nom} name="Control" hz="4 Hz">{mag ? 'B-dot' : nom ? 'PID, 1°/s cap' : 'Sun pointing'}</Blk>
+            <Blk cpp name="Allocation" hz="4 Hz" cls={mag ? 'off' : ''}>{mag ? 'Wheels off' : 'pinv, ' + (4 - nIso) + ' wheels'}</Blk>
+            <Blk cpp name="FDIR" hz="4 Hz" cls={nIso || f.mode === 'SAFE' ? 'alert' : ''}>{f.mode === 'SAFE' ? 'SAFE' : nIso ? nIso + ' isolated' : 'Monitoring'}</Blk>
           </div>
         </div>
       </div>
+
+      <p className="sm mu fswnote">C++17 core (WebAssembly). Plant and sensors are JavaScript. Max controller and MEKF difference from the Python reference: <span className="mono">{PARITY === 0 ? '0 (bit-identical)' : PARITY.toExponential(1)}</span> over {parity.steps.toLocaleString('en-US')} open-loop steps and two 4000 s closed-loop runs.</p>
 
       <div className="g c3">
         <div className="pn"><h3>Body rate, °/s <Legend items={XYZ} /></h3>

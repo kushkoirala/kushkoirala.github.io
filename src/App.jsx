@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Linkedin, X, Sun, Moon, Github } from 'lucide-react';
+import { X, Sun, Moon, Github } from 'lucide-react';
 import UniversalModal from './components/UniversalModal';
 
 function App() {
@@ -38,15 +38,6 @@ function App() {
             <h1 className="text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">Kushal Koirala</h1>
             {/* Social Media Icons */}
             <div className="flex gap-3 mt-2">
-              <a
-                href="https://linkedin.com/in/kushal-koirala-250125341"
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 bg-primary-100 dark:bg-primary-900 text-primary-600 dark:text-primary-300 rounded-lg hover:bg-primary-200 dark:hover:bg-primary-800 transition"
-                title="LinkedIn"
-              >
-                <Linkedin size={16} />
-              </a>
               <a
                 href="https://github.com/kushkoirala"
                 target="_blank"

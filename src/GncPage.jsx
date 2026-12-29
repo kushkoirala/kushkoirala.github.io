@@ -294,7 +294,7 @@ export default function GncPage() {
             <button key={k} type="button" onClick={() => seekTo(v)} className="rounded-md border border-slate-300 dark:border-slate-600 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800">{k}</button>
           ))}
         </div>
-        <p className={cap}>Recorded attitude at 120× speed. The orange axis should face the Sun. Shape is illustrative.</p>
+        <p className={cap}>Recorded attitude at 120× speed. The orange axis should face the Sun.</p>
       </div>
 
       <div className={card + ' mb-8'}>
@@ -338,7 +338,7 @@ export default function GncPage() {
         </div>
         <p className={cap}>The other three wheels take over at once. The failed wheel coasts down on friction, and the rest hold balancing momentum.</p>
       </div>
-      <p className="text-sm text-slate-600 dark:text-slate-400">Simulation only. The allocator is told of the failure at once; detection is not modeled. Dynamics checked against Basilisk reference cases.</p>
+      <p className="text-sm text-slate-600 dark:text-slate-400">The allocator is told of the failure at once; detection is not modeled. Dynamics checked against Basilisk reference cases.</p>
     </>
   );
 }

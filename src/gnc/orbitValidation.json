@@ -1,0 +1,245 @@
+[
+ {
+  "group": "published",
+  "name": "2D Pc, 53 NASA CARA conjunctions",
+  "err": 4.602334854031974e-08,
+  "unit": "rel",
+  "tol": 1e-05,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "published",
+  "name": "2D Pc, 11 Alfano (2009) cases",
+  "err": 0.0001114594252408673,
+  "unit": "rel",
+  "tol": 0.00022,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "published",
+  "name": "2D Pc, CARA unit test",
+  "err": 2.879678169479636e-06,
+  "unit": "rel",
+  "tol": 0.00022,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "library",
+  "name": "Orekit 3-day low-thrust arc: position",
+  "err": 2.58633058823232,
+  "unit": "m",
+  "tol": 50.0,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "library",
+  "name": "Orekit 3-day low-thrust arc: velocity",
+  "err": 0.0028243528942545975,
+  "unit": "m/s",
+  "tol": 0.055,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "library",
+  "name": "Orekit 3-day low-thrust arc: a rise",
+  "err": 1.5116511679823227e-07,
+  "unit": "rel",
+  "tol": 0.001,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "library",
+  "name": "Orekit 3-day low-thrust arc: mass",
+  "err": 1.9093931769020855e-08,
+  "unit": "kg",
+  "tol": 2.06e-05,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "closed form",
+  "name": "Pc, centred isotropic Gaussian",
+  "err": 4.0658597916213446e-16,
+  "unit": "rel",
+  "tol": 1e-08,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "closed form",
+  "name": "Edelbaum dv, ungated raise without drag",
+  "err": 0.0006554018537920486,
+  "unit": "rel",
+  "tol": 0.01,
+  "ok": true,
+  "note": "83.41 vs 83.47 m/s"
+ },
+ {
+  "group": "closed form",
+  "name": "J2 node drift over 10 days",
+  "err": 0.0003495858248177666,
+  "unit": "rel",
+  "tol": 0.01,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "closed form",
+  "name": "Along-track shift 3 dv t, 12 h lead",
+  "err": 0.0010644567656408128,
+  "unit": "rel",
+  "tol": 0.02,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "closed form",
+  "name": "Along-track shift 3 dv t, 24 h lead",
+  "err": 0.004240342977814959,
+  "unit": "rel",
+  "tol": 0.02,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "closed form",
+  "name": "erfc, x = 0.5 to 10",
+  "err": 5.210398822555241e-14,
+  "unit": "rel",
+  "tol": 1e-13,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "Density, analytic atmosphere, 300-700 km",
+  "err": 1.7860188130543113e-16,
+  "unit": "rel",
+  "tol": 1e-12,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "Density, browser 1 km log table",
+  "err": 9.525886165886486e-06,
+  "unit": "rel",
+  "tol": 0.002,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "Gated raise with drag, 1 day: position",
+  "err": 43.543347384606186,
+  "unit": "m",
+  "tol": 200.0,
+  "ok": true,
+  "note": "switched thrust vs per-step thrust share"
+ },
+ {
+  "group": "reference",
+  "name": "Gated raise with drag, 1 day: dv",
+  "err": 0.00010787471532047732,
+  "unit": "m/s",
+  "tol": 0.01,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "Gated raise with drag, 1 day: propellant",
+  "err": 0.00018289808068061575,
+  "unit": "g",
+  "tol": 0.01,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "Full raise, mean solar activity, 2 mN: duration",
+  "err": 0.06979977286918762,
+  "unit": "h",
+  "tol": 2.0,
+  "ok": true,
+  "note": "16.95 vs 16.95 d"
+ },
+ {
+  "group": "reference",
+  "name": "Full raise, mean solar activity, 2 mN: dv",
+  "err": 7.901216388760029e-06,
+  "unit": "rel",
+  "tol": 0.005,
+  "ok": true,
+  "note": "84.05 vs 84.04 m/s"
+ },
+ {
+  "group": "reference",
+  "name": "Full raise, high solar activity, 4 mN: duration",
+  "err": 0.002743149651958245,
+  "unit": "h",
+  "tol": 2.0,
+  "ok": true,
+  "note": "8.57 vs 8.57 d"
+ },
+ {
+  "group": "reference",
+  "name": "Full raise, high solar activity, 4 mN: dv",
+  "err": 1.9101725060194236e-05,
+  "unit": "rel",
+  "tol": 0.005,
+  "ok": true,
+  "note": "84.95 vs 84.95 m/s"
+ },
+ {
+  "group": "reference",
+  "name": "Conjunction Pc before avoidance, 3 cases",
+  "err": 5.962907935282909e-11,
+  "unit": "rel",
+  "tol": 1e-06,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "48 h J2 propagation",
+  "err": 0.3764366958230375,
+  "unit": "m",
+  "tol": 1.0,
+  "ok": true,
+  "note": "RK4 at 10 s; burns use differences, so this mostly cancels"
+ },
+ {
+  "group": "reference",
+  "name": "Avoidance burn state at TCA, 27 burns",
+  "err": 0.04426376133746731,
+  "unit": "m",
+  "tol": 0.5,
+  "ok": true,
+  "note": "RTN finite burns 2-24 h ahead; 0.02 m/s each"
+ },
+ {
+  "group": "reference",
+  "name": "Miss distance before and after, 30 cases",
+  "err": 0.04222257082392389,
+  "unit": "m",
+  "tol": 0.5,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "reference",
+  "name": "Pc after avoidance, burns with Pc > 1e-12",
+  "err": 0.0004651109239156073,
+  "unit": "rel",
+  "tol": 0.01,
+  "ok": true,
+  "note": ""
+ }
+]

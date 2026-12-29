@@ -41,14 +41,14 @@ function earthTexture() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export function createScene(el) {
+export function createScene(el, clean = false) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x05080f);
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
-  cam.position.set(8.6, 3.0, 6.3);
+  cam.position.set(7.4, 1.65, 4.9);
   // The world is drawn in a local-vertical frame (zenith up, Sun azimuth fixed) so the horizon stays level.
   const world = new THREE.Group(); scene.add(world);
   const ctl = new OrbitControls(cam, renderer.domElement);
@@ -91,22 +91,45 @@ export function createScene(el) {
     const t = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.08, 0.3, 16), new THREE.MeshStandardMaterial({ color: 0x111827 }));
     t.position.copy(V(b)).multiplyScalar(0.55); t.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), V(b)); sat.add(t);
   }
-  sat.add(triad(2.4, false));
+  // Separate collector and backing, with bus ribbons, rails and outboard hinges.
+  for (const sign of [-1,1]) {
+    box(1.52,.88,.025,0x8397aa,1.35*sign,0,.568);
+    for(let i=0;i<=12;i++)box(.006,.851,.008,0x779fc3,(.6+i*.125)*sign,0,.624);
+    for(let i=0;i<=6;i++)box(1.502,.008,.009,0x7290b0,1.35*sign,-.425+i*.85/6,.626);
+    for(const j of [-1,1]){
+      box(1.535,.024,.054,0xc8d8e7,1.35*sign,.44*j,.60);
+      box(.038,.04,1.22,0xd4d9db,.45*sign,.45*j,0);
+      box(.20,.055,.075,0xe9c490,.54*sign,.29*j,.59);
+      box(.039,.036,1.18,0xe2c582,.453*sign,.30*j,0);
+    }
+    box(.019,.55,.54,0xa0afc2,.46*sign,0,.13);
+    for(let i=0;i<8;i++)box(.025,.48,.016,0x3f4952,.472*sign,0,-.055+i*.055);
+    box(.44,.025,.47,0x233959,0,.46*sign,.16);
+    for(let i=0;i<=5;i++)box(.44,.03,.006,0x7191ab,0,.462*sign,-.066+i*.09);
+  }
+  box(.58,.58,.12,0xb8b8b9,0,0,-.62);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.215,.215,.04,32),new THREE.MeshStandardMaterial({color:0x101b32,roughness:.16,metalness:.6}));
+  lens.rotation.x=Math.PI/2; lens.position.z=-.965; sat.add(lens);
+  scene.add(new THREE.HemisphereLight(0xd8e6ff,0xa5bfd2,1.05));
+  if (!clean) sat.add(triad(2.4, false));
+  if(clean){ sunLab.visible=false; nad.visible=false; world.children.forEach(o=>{if(o instanceof THREE.ArrowHelper)o.visible=false}); }
+
   const cmd = triad(3.0, true); world.add(cmd);
 
   const resize = () => {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
   };
-  const ro = new ResizeObserver(resize); ro.observe(el); resize();
+  ctl.addEventListener("change", () => renderer.render(scene,cam)); const ro = new ResizeObserver(() => {resize(); renderer.render(scene,cam)}); ro.observe(el); resize();
   const M = new THREE.Matrix4(), X = new THREE.Vector3(), Z = new THREE.Vector3();
   return {
     draw(sim) {
+      ctl.update();
       const up = V(unit(sim.eph.r));
       X.crossVectors(up, sun).normalize(); Z.crossVectors(X, up);
       world.quaternion.setFromRotationMatrix(M.makeBasis(X, up, Z)).invert();
       setQ(sat, sim.q);
-      cmd.visible = !!sim.fsw.cmd; if (sim.fsw.cmd) setQ(cmd, sim.fsw.cmd.q);
+      cmd.visible = !clean && !!sim.fsw.cmd; if (sim.fsw.cmd) setQ(cmd, sim.fsw.cmd.q);
       earth.position.copy(up).multiplyScalar(-D);
       earth.rotation.z = ENV.gmst0 + ENV.we * sim.t;
       nad.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up.clone().negate());

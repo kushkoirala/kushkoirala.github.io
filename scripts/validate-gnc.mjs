@@ -1,8 +1,8 @@
-// Compares the browser port (src/gnc/core.js, mekf.js) with reference outputs from attitudekit.
+// Compares the browser port (src/gnc/core.js in JS, controller and MEKF in C++/WebAssembly) with reference outputs from attitudekit.
 // usage: node scripts/validate-gnc.mjs <reference.json> [out.json]
 import fs from 'node:fs';
-import { makeBody, integrate, makeController, control, makeAllocator, allocate, A_of, makeBdot, bdot, makeSunLaw, sunLaw, unload, magField, gravityGradient } from '../src/gnc/core.js';
-import { makeMekf, mekfStep, sigma } from '../src/gnc/mekf.js';
+import { makeBody, integrate, makeAllocator, allocate, A_of, makeBdot, bdot, makeSunLaw, sunLaw, unload, magField, gravityGradient } from '../src/gnc/core.js';
+import { createFsw, makeController, control, makeMekf, mekfStep, sigma } from '../src/gnc/fsw.js';
 import { qdcm } from '../src/gnc/math.js';
 
 const R = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
@@ -11,7 +11,8 @@ const diff = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
 const qdiff = (a, b) => Math.min(diff(a, b), diff(a, b.map((x) => -x)));
 
 const body = makeBody(J, axes, Js);
-const c = makeController({ J, bw: 0.03, zeta: 0.7, Ti: 60, iLim: 1e-3, tLim: 4e-3, dt });
+const fsw = createFsw();
+const c = makeController(fsw, { J, bw: 0.03, zeta: 0.7, Ti: 60, iLim: 1e-3, tLim: 4e-3, dt });
 const al = makeAllocator(axes, 5e-3, 0.1, dt);
 let y = R.y0.slice(), dq = 0, dw = 0, dh = 0;
 for (let k = 0; k < 800; k++) {
@@ -25,7 +26,7 @@ let db = 0; for (const [B, m] of R.bdot) db = Math.max(db, diff(bdot(b, B), m));
 const L = makeSunLaw({ J, bw: 0.03, zeta: 0.7, maxRate: 0.015, searchRate: 0.005, tLim: 4e-3, tau: 5, dt });
 let ds = 0; for (const [m, T] of R.sun) ds = Math.max(ds, diff(sunLaw(L, m, [0.004, -0.003, 0.002], [0.01, 0, -0.01]), T));
 const du = diff(unload(R.unload.hb, R.unload.B, 0.005, 5), R.unload.m);
-const f = makeMekf({ sv: 5e-6, su: 2e-7, st: [5e-5, 5e-5, 3e-4], s0: 3e-4, b0: 5e-5, dt });
+const f = makeMekf(fsw, { sv: 5e-6, su: 2e-7, cross: 5e-5, roll: 3e-4, s0: 3e-4, b0: 5e-5, dt });
 let kq = 0, kb = 0, ks = 0;
 for (const [g, m, q, o] of R.mekf) {
   mekfStep(f, g, m);
