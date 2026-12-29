@@ -79,7 +79,7 @@ function AcademicWork() {
           </div>
           <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-3">Academic work</h2>
           <p className="text-base leading-relaxed text-slate-700 dark:text-slate-400 max-w-3xl">
-            I trained in flight dynamics and optimal control, and I now build AI systems and digital twins for physical engineering. These notes cover that coursework and the 2025 AIDA proposal I later built on.
+            Graduate work in flight dynamics, optimal control, and acoustics.
           </p>
         </header>
 
@@ -89,13 +89,13 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">2025</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            I stabilized the longitudinal model of an unstable canard fighter from Roskam, which has an open-loop pole at 2.9. I designed an LQR to trim the aircraft in cruise, then a linear quadratic tracker to follow a constant 10 ft/s speed offset. I also set up a finite-time intercept of a 100 ft/s speed change with Pontryagin&apos;s minimum principle.
+            LQR stabilization, LQT tracking, and finite-time optimal control of an unstable canard fighter model.
           </p>
           <p className="text-sm leading-relaxed mb-3">
             <strong>Tools:</strong> MATLAB
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> Closed-loop LQR poles all moved into the left half-plane, and the tracker settled within 10 seconds.
+            <strong>Key result:</strong> Stabilized an open-loop pole at 2.9; the tracker settled on a 10 ft/s speed reference within 10 s.
           </p>
           <figure className="academic-figure">
             <img
@@ -104,7 +104,7 @@ function AcademicWork() {
               className="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              LQT response tracking a 10 ft/s speed reference.
+              LQT tracking response.
             </figcaption>
           </figure>
         </section>
@@ -115,13 +115,13 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">2024</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            I solved a minimum-fuel powered-descent problem for a Mars lander. I wrote the necessary conditions from Pontryagin&apos;s principle, including bang-bang thrust, then solved the free-final-time problem with trapezoidal collocation and <code className="text-[0.85em]">fmincon</code>. The lander starts at 1,500 m with a wet mass of 1,905 kg, and I constrained altitude to stay at or above zero.
+            Minimum-fuel descent from 1,500 m, formulated with Pontryagin&apos;s principle and solved with trapezoidal collocation.
           </p>
           <p className="text-sm leading-relaxed mb-3">
             <strong>Tools:</strong> MATLAB Optimization Toolbox
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> The numerical solution landed in 75 s with 46 kg of fuel remaining.
+            <strong>Key result:</strong> Landed in 75 s with 46 kg of fuel remaining.
           </p>
           <figure className="academic-figure">
             <img
@@ -130,28 +130,28 @@ function AcademicWork() {
               className="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Altitude-constrained landing trajectory.
+              Landing trajectory.
             </figcaption>
           </figure>
         </section>
 
         <section className="mb-10 academic-project">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-2">
-            <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">AIDA research proposal</h2>
+            <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">AIDA</h2>
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">2025</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            In 2025 I wrote a research proposal for AIDA, an LLM co-pilot with retrieval against flight manuals and procedures and a rule-based safety layer. I later built{' '}
+            Proposed an LLM co-pilot with a safety layer, then built{' '}
             <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">AIDA</a>
-            {' '}as a simulation framework in which a local LLM issues flight commands, Bayesian intent checks those commands, and control barrier functions enforce envelope limits. I also built{' '}
+            {' '}as a simulation framework. Separately built{' '}
             <a href="https://github.com/kushkoirala/FlightMind" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">FlightMind</a>
-            , a from-scratch aviation language model.
+            , an aviation language model trained from scratch.
           </p>
           <p className="text-sm leading-relaxed mb-3">
-            <strong>Tools:</strong> Python, CUDA flight dynamics, and a 3D viewer for AIDA; a custom tokenizer, pretraining, and multi-GPU training for FlightMind.
+            <strong>Tools:</strong> Python, CUDA
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> AIDA completed simulated cross-country flights from SN65 to KHUT.
+            <strong>Key result:</strong> Completed simulated cross-country flights from SN65 to KHUT.
           </p>
           <figure className="academic-figure">
             <img
@@ -160,7 +160,7 @@ function AcademicWork() {
               className="w-full max-w-xl mx-auto h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              AIDA proposal structure.
+              AIDA proposal architecture.
             </figcaption>
           </figure>
         </section>
@@ -171,14 +171,14 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">M.S. project</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            For my M.S. project I reverse-engineered an analytical cycle and jet-noise model for the Garrett TFE731-3 from basic engine specs, because no engineering model of the engine was available. I varied fan pressure ratio and compared the analytical takeoff noise with measured takeoff noise from Garrett&apos;s 1981 test report, Noise Characteristics of the Garrett TFE731-3A. The goal was to see how far my analytical model was from the measured test data.
+            Reverse-engineered an analytical cycle and noise model of the Garrett TFE731-3 and compared it with measured data from Garrett&apos;s 1981 test report.
           </p>
           <p className="text-sm leading-relaxed mb-3">
-            <strong>Tools:</strong> Python.{' '}
+            <strong>Tools:</strong> Python{' '}
             <a href="/AcousticsAnalysisTFE731.pdf" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Project PDF</a>
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> My model predicted a low of 88.7 dB at a fan pressure ratio of 1.9, against 84 EPNdB measured at takeoff in Garrett&apos;s test report.
+            <strong>Key result:</strong> 88.7 dB predicted at a fan pressure ratio of 1.9, versus 84 EPNdB measured.
           </p>
           <figure className="academic-figure">
             <img
@@ -187,7 +187,7 @@ function AcademicWork() {
               className="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Analytical sound intensity versus fan pressure ratio.
+              Predicted noise versus fan pressure ratio.
             </figcaption>
           </figure>
         </section>
