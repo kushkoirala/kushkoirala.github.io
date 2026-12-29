@@ -92,7 +92,7 @@ const slope=Math.tan(4*D2R);
 const mag=(u)=>Math.hypot(...u);
 // Exact constant-vector thrust segment with linearly decreasing mass.
 // Expansion avoids cancellation in the second integral at short event steps.
-function propagate(y,force,h){
+export function propagate(y,force,h){
   const m=y[6], x=descent.alpha*mag(force)*h/m;
   const I=h/m*(x<1e-5?1+x/2+x*x/3:-Math.log1p(-x)/x);
   const K=h*h/m*(x<1e-3?.5+x/6+x*x/12+x**3/20:(x+(1-x)*Math.log1p(-x))/(x*x));

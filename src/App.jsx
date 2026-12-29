@@ -119,7 +119,7 @@ function App() {
         <div className="mb-6 break-inside-avoid">
           <div className="flex justify-between items-baseline mb-1">
             <div>
-              <h3 className="font-bold text-lg">Engineering Drafter → Lead Engineer → Solution Architect <span className="font-normal text-slate-600 dark:text-slate-400 ml-1">@ SAFRAN (Zodiac Aerospace)</span></h3>
+              <h3 className="font-bold text-lg">Engineering Drafter → Lead Engineer → Solution Architect <span className="font-normal text-slate-600 dark:text-slate-400 ml-1">@ SAFRAN</span></h3>
             </div>
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">Dec 2012 – July 2018</span>
           </div>

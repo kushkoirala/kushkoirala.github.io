@@ -1,4 +1,5 @@
 import {mission,flex,landing} from './experiments.js';
+import {plan,REFERENCE} from './descent.js';
 
 export const offsets = [0,10,40,80,120,180,240];
 export function* wheelChecks(){
@@ -21,6 +22,7 @@ export function benchmarks(){
     ['Half-step change in peak bending', Math.abs(a.filtered.max-b.filtered.max), .0005,'°'],
     ['Reintegrated descent position error', Math.hypot(l.last.range,l.last.z), .001,'m'],
     ['Descent propellant vs reference solution',Math.abs(l.fuel-361.00532191773164), .001,'kg'],
+    ['Live descent solver propellant vs stored solution',Math.abs(plan(REFERENCE).fuel-361.00532191773164), .5,'kg'],
     ['SAFE held until recovery command', Number(!safeThroughCommand || t.end!=='NOMINAL'),0,''],
     ['Two wheel losses enter safe mode',Number(double.end!=='SAFE'||double.iso!==2),0,'']
   ].map(([name,err,tol,unit])=>({name,err,tol,unit,ok:err<=tol}));

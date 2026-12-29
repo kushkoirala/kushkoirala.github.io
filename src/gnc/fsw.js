@@ -51,3 +51,27 @@ export function mekfStep(f, gyro, meas) {
 
 export function covariance({ fsw }) { fsw.call('mekf_covariance'); return fsw.buf; }
 export const sigma = (f, i) => f.sig[i];
+
+let descentBuf = null;
+/** C++ descent guidance. Layout follows fsw_descent_solve in capi.h. */
+export function loadDescent() {
+  if (!descentBuf) {
+    module ??= new WebAssembly.Module(Uint8Array.from(atob(wasm), (c) => c.charCodeAt(0)));
+    const x = new WebAssembly.Instance(module, {}).exports;
+    x._initialize();
+    descentBuf = { x, buf: new Float64Array(x.memory.buffer, x.fsw_descent_buffer(), 32) };
+  }
+}
+export function solveDescent(input) {
+  loadDescent();
+  const { x, buf } = descentBuf;
+  buf.fill(0); buf.set(input);
+  x.fsw_descent_solve();
+  const o = Array.from(buf.slice(0, 22));
+  const segments = [];
+  for (let k = 0; k < 36; k++) {
+    x.fsw_descent_segment(k);
+    if (buf[0] > 0) segments.push({ h: buf[0], u: [buf[1], buf[2], buf[3]], phase: Math.floor(k / 12) });
+  }
+  return { code: o[0], t1: o[1], t2: o[2], tf: o[3], fuel: o[4], touch: o[5], margin: o[6], iterations: o[7], seed: o.slice(8), segments };
+}

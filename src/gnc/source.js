@@ -16,7 +16,7 @@ export const SOURCES = {
   computer: { links: [SUP, CTL, KF, cpp('C interface', 'include/fsw/capi.h'), js('bridge', 'fsw.js')] },
   faults: { links: [SUP, CTL, SIM, EXP] },
   flex: { links: [js('flex()', 'experiments.js')], note: 'JavaScript only; no C++ or Python version.' },
-  landing: { links: [js('landing()', 'experiments.js'), js('thrust schedule', 'descent.json')], note: 'JavaScript only. The thrust schedule comes from an offline optimizer that is not included.' },
+  landing: { links: [cpp('solver', 'src/descent.cpp'), py('reference', 'flightdyn/descent.py'), js('closed loop', 'descent.js'), js('stored solution', 'descent.json')], note: 'Python is the reference model.' },
   architecture: { links: [{ lang: 'Doc', label: 'ARCHITECTURE.md', path: 'ARCHITECTURE.md' }, cpp('flight software', 'src/'), py('reference', '')] },
   verification: { links: [cpp('tests', 'tests/'), py('tests', 'python/tests/'), py('SIL', 'python/validation/fsw_sil.py'), py('validation', 'python/validation/'), js('campaigns', 'campaign.js')] },
 };

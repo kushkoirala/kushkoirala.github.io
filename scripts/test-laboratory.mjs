@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {flex,landing,mission} from '../src/gnc/experiments.js';
 import {wheelChecks,benchmarks} from '../src/gnc/campaign.js';
+import {plan,fly,storedPlan,phases,REFERENCE} from '../src/gnc/descent.js';
 import {Sim} from '../src/gnc/sim.js';
 import {determine,forecast,OD0} from '../src/gnc/od.js';
 import {catalogue,screen,SCR0} from '../src/gnc/screen.js';
@@ -34,6 +35,26 @@ for(const p of [{freq:.3,r:.8,bw:.32},{freq:1.5,r:.65,bw:.07}]) {
 assert.ok(landing().ok && !landing({loss:5}).ok);
 assert.ok(landing({bias:-8}).last.z>0);
 assert.ok(Math.abs(landing({loss:5}).rows[0].thrust/landing().rows[0].thrust-.95)<1e-9);
+{
+  const live=plan(REFERENCE), old=storedPlan();
+  assert.ok(live.ok);
+  for(const k of ['t1','t2','tf','fuel']) assert.ok(Math.abs(live[k]-old[k])<.5,k);
+  const nominal=fly(REFERENCE,live);
+  assert.ok(nominal.ok && nominal.replans===0);
+  assert.deepEqual(phases(nominal.rows).map(q=>q.phase),[0,1,2]);
+  for(const d of [{wind:5},{loss:5}]){
+    const r=fly(REFERENCE,live,d);
+    assert.ok(r.ok && r.replans>0 && !fly(REFERENCE,live,{...d,feedback:false}).ok, JSON.stringify(d));
+  }
+  assert.ok(!fly(REFERENCE,live,{bias:-6}).ok);
+  const drop={...REFERENCE,range:0,vh:0,vz:-40}, dp=plan(drop);
+  assert.ok(dp.ok && fly(drop,dp).ok);
+  assert.equal(plan({...REFERENCE,tmax:7000}).code,2);
+  assert.equal(plan({...REFERENCE,alt:100}).code,3);
+  const none=plan({...REFERENCE,alt:400,vz:-110});
+  assert.ok(!none.ok && none.reason);
+  console.log('Live descent: t1',live.t1.toFixed(2),'t2',live.t2.toFixed(2),'tf',live.tf.toFixed(2),'fuel',live.fuel.toFixed(2));
+}
 const rows=[...wheelChecks()];
 assert.equal(rows.length,84);assert.ok(rows.every(row=>row.detection));
 assert.equal(rows.filter(row=>!row.ok).length,0);

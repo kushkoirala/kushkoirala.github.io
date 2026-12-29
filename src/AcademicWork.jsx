@@ -274,7 +274,7 @@ function Pioneer({ go, onEnlarge }) {
       >
         <span>
           <span className="block text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">GNC demonstrator</span>
-          <span className={'font-semibold ' + linkCls}>Powered descent replay</span>
+          <span className={'font-semibold ' + linkCls}>Powered descent guidance</span>
         </span>
         <ChevronRight size={18} className="text-slate-400" />
       </a>

@@ -12,8 +12,8 @@ export const DIAGRAMS = [
     zones: [
       { name: 'Offline · Python and native C++', blocks: [
         b('ref', 'Attitude reference', 'Independent commissioning simulation: scheduler, plant, devices, algorithms', [p('gnc/'), p('simcore/')], 'attitude-control'),
-        b('fd', 'Ground analysis reference', 'Raising, OD, screening, Pc, avoidance', [p('flightdyn/')], 'orbit'),
-        b('fsw', 'Flight software', 'C++17, fixed step, no heap', [c('src/')], 'computer'),
+        b('fd', 'Ground analysis reference', 'Raising, OD, screening, Pc, avoidance, descent', [p('flightdyn/')], 'orbit'),
+        b('fsw', 'Flight software', 'C++17, no heap: ADCS and descent guidance', [c('src/')], 'computer'),
         b('val', 'Validation', 'Parity, SIL, browser comparisons', [p('python/validation/'), c('tests/')], 'verification'),
       ] },
       { name: 'Browser', blocks: [
@@ -22,12 +22,12 @@ export const DIAGRAMS = [
         b('orb', 'Orbit models', 'Reduced live models; OD and screening in a worker', [j('orbit.js'), j('od.worker.js')], 'orbit'),
         b('exp', 'Replay and campaigns', 'Seeded scenarios and scoring', [j('experiments.js'), j('campaign.js')], 'faults'),
         b('flex', 'Flexible body', 'JavaScript only. One mode, PD and notch', [j('experiments.js')], 'flex'),
-        b('land', 'Powered descent', 'JavaScript only. Fixed thrust schedule from an offline optimizer, not included', [j('experiments.js'), j('descent.json')], 'landing'),
+        b('land', 'Powered descent', 'C++ minimum-fuel bang-bang guidance in a worker; closed loop in JS', [c('src/descent.cpp'), p('flightdyn/descent.py'), j('descent.js')], 'landing'),
       ] },
     ],
     edges: [['fsw', 'wasm', 'compiled'], ['wasm', 'plant', 'commands'], ['plant', 'wasm', 'measurements'], ['exp', 'plant', 'drives'],
-      ['ref', 'val', ''], ['fd', 'val', ''], ['val', 'fsw', 'checks', 1], ['val', 'plant', 'checks', 1], ['val', 'orb', 'checks', 1]],
-    at: { ref: [0, 1], fd: [0, 2], fsw: [1, 0], val: [1, 1], wasm: [2, 0], plant: [2, 1], orb: [2, 2], exp: [3, 1], flex: [3, 0], land: [3, 2] },
+      ['wasm', 'land', 'plan'], ['ref', 'val', ''], ['fd', 'val', ''], ['val', 'fsw', 'checks', 1], ['val', 'plant', 'checks', 1], ['val', 'orb', 'checks', 1]],
+    at: { ref: [0, 1], fd: [0, 2], fsw: [1, 0], val: [1, 1], wasm: [2, 0], plant: [2, 1], orb: [2, 2], exp: [3, 1], flex: [3, 2], land: [3, 0] },
   },
   {
     key: 'onboard', title: 'Onboard data flow',
@@ -102,7 +102,7 @@ export const DIAGRAMS = [
         b('py', 'Python reference', 'Regression and closed-form tests', [p('python/tests/')], 'verification'),
       ] },
       { name: 'Comparisons', blocks: [
-        b('open', 'Open-loop parity', '2500 steps, controller and MEKF', [p('python/validation/fsw_vectors.py'), c('tests/test_parity.cpp')], 'verification'),
+        b('open', 'Open-loop parity', '2500 steps of controller and MEKF; descent plans', [p('python/validation/fsw_vectors.py'), c('tests/test_parity.cpp'), p('python/validation/descent_vectors.py'), c('tests/test_descent.cpp')], 'verification'),
         b('sil', 'Software in the loop', 'C++ controller and MEKF inside the Python simulation', [p('python/validation/fsw_sil.py')], 'verification'),
         b('unit', 'C++ unit tests', 'Behavior, no allocation, sanitizers', [c('tests/')], 'verification'),
         b('wpar', 'Native vs WebAssembly', 'Same inputs to both supervisor builds', [['Python', 'scripts/check-supervisor.py']], 'verification'),
