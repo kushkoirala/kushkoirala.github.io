@@ -216,4 +216,38 @@
     font-weight: 600 !important;
     color: #2563eb !important;
   }
+
+  /* Academic page print: keep readable type and figures */
+  .academic-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .academic-shell h1 {
+    font-size: 18pt !important;
+    color: #1e40af !important;
+  }
+
+  .academic-shell h2 {
+    font-size: 13pt !important;
+    color: #1e40af !important;
+  }
+
+  .academic-shell p,
+  .academic-shell li,
+  .academic-shell figcaption {
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    color: #334155 !important;
+  }
+
+  .academic-project {
+    margin-bottom: 1rem !important;
+  }
+
+  .academic-figure img {
+    max-height: 3.6in;
+    object-fit: contain;
+    background: white !important;
+  }
 }
