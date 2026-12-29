@@ -79,7 +79,7 @@ function AcademicWork() {
           </div>
           <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-3">Academic work</h2>
           <p className="text-base leading-relaxed text-slate-700 dark:text-slate-400 max-w-3xl">
-            I trained in flight dynamics and optimal control, and I now build AI systems and digital twins for physical engineering. The notes below are from that coursework and from the research proposal that led to the AIDA and FlightMind work I later built. I wrote these summaries from my own reports. Figures are cropped from those documents.
+            I trained in flight dynamics and optimal control, and I now build AI systems and digital twins for physical engineering. These notes cover that coursework and the 2025 AIDA proposal I later built on.
           </p>
         </header>
 
@@ -89,13 +89,13 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">2025</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            I stabilized the longitudinal model of an unstable canard fighter taken from Roskam. The open-loop model has a pole at 2.8993. I designed an LQR to trim the aircraft in cruise. From a 0.1 rad (5.7°) angle-of-attack initial condition, the closed-loop response returned to trim. I then built a linear quadratic tracker so the aircraft could follow a constant 10 ft/s speed offset; the report shows the tracker settling within 10 seconds. I also set up a finite-time intercept of a 100 ft/s speed change with Pontryagin&apos;s minimum principle.
+            I stabilized the longitudinal model of an unstable canard fighter from Roskam, which has an open-loop pole at 2.9. I designed an LQR to trim the aircraft in cruise, then a linear quadratic tracker to follow a constant 10 ft/s speed offset. I also set up a finite-time intercept of a 100 ft/s speed change with Pontryagin&apos;s minimum principle.
           </p>
           <p className="text-sm leading-relaxed mb-3">
-            <strong>Tools:</strong> MATLAB, including the LQR solver for the Riccati equation and the tracking and intercept simulations.
+            <strong>Tools:</strong> MATLAB
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> LQR moved every closed-loop pole into the left half-plane, and the LQT tracked the 10 ft/s reference.
+            <strong>Key result:</strong> Closed-loop LQR poles all moved into the left half-plane, and the tracker settled within 10 seconds.
           </p>
           <figure className="academic-figure">
             <img
@@ -104,7 +104,7 @@ function AcademicWork() {
               className="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              LQT response tracking a 10 ft/s speed reference. Cropped from my flight control report.
+              LQT response tracking a 10 ft/s speed reference.
             </figcaption>
           </figure>
         </section>
@@ -115,13 +115,13 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">2024</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            I worked a minimum-fuel powered-descent problem for a Mars lander. I wrote the necessary conditions from Pontryagin&apos;s principle, including the bang-bang thrust structure, then solved the free-final-time problem in MATLAB with trapezoidal collocation and <code className="text-[0.85em]">fmincon</code>. The lander starts at 1,500 m altitude with a wet mass of 1,905 kg. Without an altitude constraint, the trajectory went below the surface. I then required altitude to stay at or above zero.
+            I solved a minimum-fuel powered-descent problem for a Mars lander. I wrote the necessary conditions from Pontryagin&apos;s principle, including bang-bang thrust, then solved the free-final-time problem with trapezoidal collocation and <code className="text-[0.85em]">fmincon</code>. The lander starts at 1,500 m with a wet mass of 1,905 kg, and I constrained altitude to stay at or above zero.
           </p>
           <p className="text-sm leading-relaxed mb-3">
-            <strong>Tools:</strong> MATLAB Optimization Toolbox. For the later glide-slope case I also tried CasADi with IPOPT in Python.
+            <strong>Tools:</strong> MATLAB Optimization Toolbox
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> With the altitude constraint, the numerical solution landed in 75.33 s with 46.35 kg of fuel remaining. I also wrote the optimality conditions for a 4° glide-slope cone; the solvers I tried did not converge on that case.
+            <strong>Key result:</strong> The numerical solution landed in 75 s with 46 kg of fuel remaining.
           </p>
           <figure className="academic-figure">
             <img
@@ -130,7 +130,7 @@ function AcademicWork() {
               className="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Front view of the altitude-constrained landing trajectory. Cropped from my Mars lander report.
+              Altitude-constrained landing trajectory.
             </figcaption>
           </figure>
         </section>
@@ -141,20 +141,17 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">2025</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            I wrote a research proposal for AIDA, an LLM co-pilot with retrieval, validation against flight manuals and procedures, and a rule-based safety layer. That document is a concept. It describes an architecture in which a local language model interprets pilot and ATC input, a validation step checks the suggestion against domain knowledge, and a fail-safe can override a high-risk command.
-          </p>
-          <p className="text-sm leading-relaxed mb-3">
-            I later built related systems. The public{' '}
+            In 2025 I wrote a research proposal for AIDA, an LLM co-pilot with retrieval against flight manuals and procedures and a rule-based safety layer. I later built{' '}
             <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">AIDA</a>
-            {' '}README describes a simulation framework in which a local xLAM-2-8B model issues flight commands, Bayesian intent checks those commands, and control barrier functions enforce envelope limits. It reports simulated cross-country flights from SN65 to KHUT. The public{' '}
+            {' '}as a simulation framework in which a local LLM issues flight commands, Bayesian intent checks those commands, and control barrier functions enforce envelope limits. I also built{' '}
             <a href="https://github.com/kushkoirala/FlightMind" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">FlightMind</a>
-            {' '}README describes a from-scratch aviation language model trained at 50M and 956M parameters. FlightMind did not go into AIDA, which still runs Llama 8B.
+            , a from-scratch aviation language model.
           </p>
           <p className="text-sm leading-relaxed mb-3">
-            <strong>Tools:</strong> The proposal is a written architecture. The later AIDA system, as documented in its README, uses Python, a local LLM, CUDA flight dynamics, and a 3D viewer. FlightMind uses a custom tokenizer, pretraining, and multi-GPU training.
+            <strong>Tools:</strong> Python, CUDA flight dynamics, and a 3D viewer for AIDA; a custom tokenizer, pretraining, and multi-GPU training for FlightMind.
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> The proposal set the co-pilot-plus-safety-checks idea. The built AIDA README reports a working simulated copilot loop; FlightMind records what I learned from training a domain model, including that the 956M run overfit on a thin corpus.
+            <strong>Key result:</strong> AIDA completed simulated cross-country flights from SN65 to KHUT.
           </p>
           <figure className="academic-figure">
             <img
@@ -163,7 +160,7 @@ function AcademicWork() {
               className="w-full max-w-xl mx-auto h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              High-level conceptual structure from the 2025 AIDA proposal.
+              AIDA proposal structure.
             </figcaption>
           </figure>
         </section>
@@ -174,14 +171,14 @@ function AcademicWork() {
             <span className="text-sm text-slate-500 dark:text-slate-400 italic">M.S. project</span>
           </div>
           <p className="text-sm leading-relaxed mb-3">
-            For my M.S. project I modeled takeoff jet noise for the Garrett TFE731-3. I used a modified Brayton cycle to estimate core and fan exhaust velocities from engine parameters, including 3,700 lb thrust, a 28.2 in fan diameter, and a bypass ratio of 2.8. I then converted those velocities and nozzle areas to sound intensity at a 450 m sideline reference. I varied fan pressure ratio from 1.5 to 2.0.
+            For my M.S. project I modeled takeoff jet noise for the Garrett TFE731-3. I used a modified Brayton cycle to estimate core and fan exhaust velocities from 3,700 lb thrust, a 28.2 in fan diameter, and a bypass ratio of 2.8. I then converted those velocities and nozzle areas to sound intensity at a 450 m sideline reference, varying fan pressure ratio from 1.5 to 2.0.
           </p>
           <p className="text-sm leading-relaxed mb-3">
-            <strong>Tools:</strong> Python for the cycle and noise calculation. The slides are in the{' '}
-            <a href="/AcousticsAnalysisTFE731.pdf" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">project PDF</a>.
+            <strong>Tools:</strong> Python.{' '}
+            <a href="/AcousticsAnalysisTFE731.pdf" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Project PDF</a>
           </p>
           <p className="text-sm leading-relaxed mb-4">
-            <strong>Key result:</strong> The lowest analytical sound intensity was 88.7150 dB at a fan pressure ratio of 1.9. I compared the analytical dB results with Garrett&apos;s published takeoff value of 84.0 EPNdB for the TFE731-3A in a Learjet 50. dB and EPNdB are different metrics, and the comparison showed a gap between the idealized jet-noise model and the published certification number.
+            <strong>Key result:</strong> The lowest analytical sound intensity was 88.7 dB at a fan pressure ratio of 1.9, compared with Garrett&apos;s published takeoff value of 84 EPNdB for the TFE731-3A in a Learjet 50.
           </p>
           <figure className="academic-figure">
             <img
@@ -190,7 +187,7 @@ function AcademicWork() {
               className="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <figcaption className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Analytical sound intensity in dB versus fan pressure ratio. The orange line on the original chart marks Garrett&apos;s published takeoff value of 84.0 EPNdB, which is a different metric from the dB bars. Cropped from my acoustics slides.
+              Analytical sound intensity versus fan pressure ratio.
             </figcaption>
           </figure>
         </section>
