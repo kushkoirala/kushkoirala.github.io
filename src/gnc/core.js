@@ -1,5 +1,5 @@
 // Port of the attitudekit models: rigid body with reaction wheels, environment, and the control laws.
-import { add, sub, mul, axpy, dot, cross, norm, unit, clamp, mv, inv3, limitAxes, limitNorm, qerr, qdcm, qfromrot, qnorm } from './math.js';
+import { add, sub, mul, axpy, dot, cross, norm, unit, clamp, mv, inv3, limitAxes, limitNorm, qdcm, qfromrot, qnorm } from './math.js';
 
 export const ENV = {
   mu: 3.986004418e14, re: 6378137, we: 7.292115e-5,
@@ -84,33 +84,6 @@ export function makeOrbit(alt, inc, raan, u0) {
 }
 
 /* ---------------- control laws ---------------- */
-
-const colScale = (J, s) => J.map((x, i) => x * s[i % 3]);
-
-/** PID attitude controller. maxRate (optional) caps the implied rate command (Kp/Kd) e. */
-export function makeController({ J, bw, zeta, Ti, iLim, tLim, dt, maxRate = Infinity }) {
-  const wc = 2 * Math.PI * bw;
-  const Kp = colScale(J, [wc * wc, wc * wc, wc * wc]);
-  const Kd = colScale(J, [2 * zeta * wc, 2 * zeta * wc, 2 * zeta * wc]);
-  const ke = wc / (2 * zeta);
-  return { J, Kp, Kd, KiT: Kp.map((x) => (Ti ? (x / Ti) * dt : 0)), iLim, tLim, ke, maxRate, I: [0, 0, 0] };
-}
-export function control(c, q, w, qc, wc, hb) {
-  const dq = qerr(q, qc);
-  let e = [2 * dq[1], 2 * dq[2], 2 * dq[3]];
-  const wcb = mv(qdcm(dq), wc);
-  const we = sub(w, wcb);
-  let sat = false;
-  if (c.maxRate < Infinity) {
-    const lim = c.maxRate / c.ke;
-    if (norm(e) > lim) { e = limitNorm(qrotv(dq), lim); sat = true; }
-  }
-  if (!sat) { const dI = mv(c.KiT, e); c.I = c.I.map((x, i) => clamp(x + dI[i], -c.iLim, c.iLim)); }
-  const fb = sub(sub(mul(mv(c.Kp, e), -1), mv(c.Kd, we)), c.I);
-  const ff = cross(wcb, add(mv(c.J, wcb), hb));
-  return limitAxes(add(fb, ff), c.tLim);
-}
-const qrotv = (e) => [2 * e[1], 2 * e[2], 2 * e[3]];
 
 /** Minimum-norm allocation -pinv(A) T with direction-preserving scaling. */
 export function makeAllocator(axes, tmax, hmax, dt) {

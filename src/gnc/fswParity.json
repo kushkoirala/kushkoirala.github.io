@@ -1,0 +1,82 @@
+{
+ "steps": 2500,
+ "rows": [
+  {
+   "name": "Controller torque",
+   "err": 0,
+   "unit": "N·m",
+   "tol": 1e-14,
+   "ok": true
+  },
+  {
+   "name": "Controller error",
+   "err": 0,
+   "unit": "rad",
+   "tol": 1e-13,
+   "ok": true
+  },
+  {
+   "name": "Controller flags",
+   "err": 0,
+   "unit": "",
+   "tol": 0,
+   "ok": true
+  },
+  {
+   "name": "MEKF quaternion",
+   "err": 0,
+   "unit": "",
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "name": "MEKF rate and bias",
+   "err": 0,
+   "unit": "rad/s",
+   "tol": 1e-13,
+   "ok": true
+  },
+  {
+   "name": "MEKF 1σ (relative)",
+   "err": 0,
+   "unit": "",
+   "tol": 1e-9,
+   "ok": true
+  },
+  {
+   "name": "MEKF flags",
+   "err": 0,
+   "unit": "",
+   "tol": 0,
+   "ok": true
+  },
+  {
+   "name": "SIL: Pointing error",
+   "err": 0,
+   "unit": "rad",
+   "tol": 1e-8,
+   "ok": true
+  },
+  {
+   "name": "SIL: Body rate",
+   "err": 0,
+   "unit": "rad/s",
+   "tol": 1e-9,
+   "ok": true
+  },
+  {
+   "name": "SIL: Estimated quaternion",
+   "err": 0,
+   "unit": "",
+   "tol": 1e-9,
+   "ok": true
+  },
+  {
+   "name": "SIL: Estimated gyro bias",
+   "err": 0,
+   "unit": "rad/s",
+   "tol": 1e-11,
+   "ok": true
+  }
+ ]
+}

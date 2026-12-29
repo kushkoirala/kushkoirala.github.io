@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import val from './validation.json';
 import bsk from './basilisk.json';
+import parity from './fswParity.json';
 
 const fmt = (x) => (x === 0 ? '0' : x.toExponential(1));
 function VTable({ rows }) {
@@ -24,6 +25,14 @@ export default function Notes({ onClose }) {
       <aside className="drawer" role="dialog" aria-modal="true" aria-label="Design notes">
         <div className="bar" style={{ justifyContent: 'space-between' }}><strong style={{ fontSize: 16 }}>Design notes</strong><button onClick={onClose} autoFocus>Close</button></div>
 
+        <h4>C++ flight software</h4>
+        <ul>
+          <li>MEKF, PID, guidance, allocation, B-dot, Sun acquisition, modes and FDIR are C++17 compiled to WebAssembly. Plant, sensors and scoring are JavaScript. The comparison below covers the controller and MEKF.</li>
+          <li>Fixed step and fixed-size state, no heap allocation, exceptions or RTTI. Invalid inputs are rejected with a status code.</li>
+        </ul>
+        <VTable rows={parity.rows} />
+        <p className="sm mu">Against the Python reference. Open-loop rows: this WebAssembly build. SIL rows: the native build called each cycle by the Python simulation, 4000 s nominal and wheel-failure runs.</p>
+
         <h4>Architecture</h4>
         <ul>
           <li>Flight software receives one measurement packet per frame (gyro, star tracker, Sun sensor, magnetometer, tachometers, ephemeris) and returns wheel torques and dipole. It has no reference to truth.</li>
@@ -44,6 +53,7 @@ export default function Notes({ onClose }) {
         <ul>
           <li>Gyro ARW 5e-6 rad/s^½, RRW 2e-7 rad/s^(3/2), turn-on bias 5e-5 rad/s (1σ).</li>
           <li>Two star tracker heads, 1e-4 rad (21″) 1σ per axis at 1 Hz. Exclusion 35° from Sun, 15° from Earth limb, 1.5°/s.</li>
+          <li>Covariance in U-D factored form (Thornton time update, Bierman measurement update).</li>
           <li>NIS averaged over the last 100 updates, tested against the 99 % χ² interval.</li>
         </ul>
 
@@ -55,9 +65,10 @@ export default function Notes({ onClose }) {
         </ul>
 
         <h4>FDIR and modes</h4>
-        <pre>{'r = LPF(u_cmd − Δh/Δt, τ = 4 s); isolate if |r| > 0.15 mN·m for 3 s'}</pre>
+        <pre>{'r = u_cmd − Δh/Δt\nfast: |r| > 0.2 mN·m, same sign, 2 consecutive frames\nslow: LPF(r, τ = 4 s) > 0.15 mN·m for 3 s'}</pre>
         <ul>
           <li>With four healthy wheels, a ±0.4 mN·m null-space square wave (zero net body torque) keeps a dead motor observable at rest. With three wheels there is no null space, so a second failure is seen only once that wheel is commanded.</li>
+          <li>The fast test must also hold with one extra frame of latency. After a fast isolation in NOMINAL, the measured impulse deficit is repaid at up to 0.5 mN·m per axis.</li>
           <li>DETUMBLE → SUN ACQ below 0.35°/s for 10 s; back above 2°/s. SUN ACQ → NOMINAL within 2° for 20 s with a tracker fix.</li>
           <li>One wheel out: reallocate. Two out: SAFE, magnetic damping. No fix for 120 s: SAFE, Sun hold on Sun sensor and gyro. Exit from SAFE needs a ground command.</li>
         </ul>
@@ -71,7 +82,7 @@ export default function Notes({ onClose }) {
 
         <h4>Validation against attitudekit (Python reference)</h4>
         <VTable rows={val} />
-        <p className="sm mu">The slew cap, command delay, mode logic and FDIR are specific to this demonstrator and are outside the comparison.</p>
+        <p className="sm mu">The slew cap, command delay, mode logic and FDIR are outside this comparison.</p>
 
         <h4>Validation against Basilisk 2.12.2</h4>
         <VTable rows={bsk} />
@@ -84,7 +95,6 @@ export default function Notes({ onClose }) {
           <li>Isotropic star tracker noise and zero measurement latency. Full-sky Sun sensing.</li>
           <li>Margins are linear and SISO; they exclude saturation, coupling and estimator dynamics.</li>
           <li>Settling time is measured from a mode entry, target change or injected disturbance until the error stays within 0.1° for 10 s.</li>
-          <li>Requirements are illustrative. The 3D view is not to scale.</li>
         </ul>
       </aside>
     </>

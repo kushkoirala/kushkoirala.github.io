@@ -43,21 +43,21 @@
  },
  {
   "name": "MEKF quaternion",
-  "err": 2.220446049250313e-16,
+  "err": 0,
   "unit": "",
   "tol": 1e-10,
   "ok": true
  },
  {
   "name": "MEKF gyro bias",
-  "err": 1.2791891569434444e-17,
+  "err": 0,
   "unit": "rad/s",
   "tol": 1e-12,
   "ok": true
  },
  {
   "name": "MEKF 1σ (relative)",
-  "err": 5.995204332975845e-15,
+  "err": 0,
   "unit": "",
   "tol": 0.000001,
   "ok": true

@@ -1,8 +1,10 @@
 // Closed-loop simulation. Truth (plant, sensors, actuators) and flight software are separate objects:
 // FlightSoftware.step receives only the measurement packet and returns only actuator commands.
 import { add, mul, cross, norm, unit, clamp, angle, mv, inv3, qmul, qnorm, qerr, qangle, qrot, qfromrot, qdcm, frameZX, rng } from './math.js';
-import { ENV, A_of, makeBody, integrate, wheelTorque, gravityGradient, magField, makeOrbit, makeController, control, makeAllocator, allocate, makeBdot, bdot, unload, makeSunLaw, sunLaw } from './core.js';
-import { makeMekf, mekfStep, sigma } from './mekf.js';
+import { ENV, A_of, makeBody, integrate, wheelTorque, gravityGradient, magField, makeOrbit } from './core.js';
+import { createFsw, makeController, retune, makeMekf, mekfStep, covariance, sigma } from './fsw.js';
+
+const ctlConfig = (g) => ({ J: CFG.J, ...g, Ti: CFG.Ti, iLim: CFG.iLim, tLim: CFG.tLim, dt: CFG.dt, maxRate: CFG.slew });
 
 const D2R = Math.PI / 180;
 const C = Math.sqrt(2 / 3), S = Math.sqrt(1 / 3);
@@ -25,10 +27,10 @@ export const MODES = ['DETUMBLE', 'SUN ACQ', 'NOMINAL', 'SAFE'];
 export const LOGIC = {
   detExit: 0.35 * D2R, detHold: 10, detEnter: 2.0 * D2R, detEnterHold: 2,
   sunExit: 2 * D2R, sunHold: 20, stLoss: 120,
-  fdirThr: 1.5e-4, fdirTau: 4, fdirHold: 3, fdirProbe: 4e-4,
+  fdirFast: 2e-4, fdirFastHold: 0.5, fdirThr: 1.5e-4, fdirTau: 4, fdirHold: 3, fdirProbe: 4e-4,
 };
 export const ORBIT = makeOrbit(550e3, 97.6 * D2R, 55 * D2R, -40 * D2R);
-const NULL = [1, -1, 1, -1];
+
 
 /* ---------------- flight software ---------------- */
 
@@ -43,68 +45,42 @@ export function targetAttitude(kind, eph, held) {
 }
 
 export class FlightSoftware {
-  constructor(gains, log) {
+  constructor(gains, log, start) {
     this.log = log;
     this.mode = 'DETUMBLE'; this.tMode = 0; this.hold = 0; this.hold2 = 0;
-    this.kf = makeMekf({ sv: CFG.sv, su: CFG.su, st: [CFG.st, CFG.st, CFG.st], s0: CFG.st, b0: CFG.bias0, dt: CFG.dt });
-    this.al = makeAllocator(CFG.axes, CFG.tmax, CFG.hmax, CFG.dt);
-    this.gains = { ...gains }; this.resetLaws();
+    this.core = createFsw();   // Separate controller, filter and supervisor per vehicle
+    this.ctl = makeController(this.core, ctlConfig(gains));
+    this.kf = makeMekf(this.core, { sv: CFG.sv, su: CFG.su, cross: CFG.st, roll: CFG.st, s0: CFG.st, b0: CFG.bias0, dt: CFG.dt });
+    this.core.action(start === "nominal" ? 1 : 0);
+    this.gains = { ...gains };
     this.target = 'sun'; this.held = [1, 0, 0, 0]; this.cmd = null;
     this.iso = [false, false, false, false]; this.res = [0, 0, 0, 0]; this.cnt = [0, 0, 0, 0];
     this.hPrev = null; this.uPrev = [0, 0, 0, 0]; this.uNext = [0, 0, 0, 0]; this.T = [0, 0, 0]; this.m = [0, 0, 0];
     this.stAge = Infinity; this.safeWhy = ''; this.nisAvg = 3; this.nisN = 0; this.nisBuf = []; this.nisSum = 0; this.settledFor = 0; this.tTarget = 0;
   }
-  resetLaws() {
-    this.ctl = makeController({ J: CFG.J, ...this.gains, Ti: CFG.Ti, iLim: CFG.iLim, tLim: CFG.tLim, dt: CFG.dt, maxRate: CFG.slew });
-    this.bd = makeBdot({ k: CFG.kB, mmax: CFG.mmax, tau: 2, dt: CFG.dt });
-    const s = this.sun?.s ?? null;
-    this.sun = makeSunLaw({ J: CFG.J, bw: 0.03, zeta: 0.7, maxRate: CFG.slew, searchRate: 0.5 * D2R, tLim: CFG.tLim, tau: 5, dt: CFG.dt });
-    this.sun.s = s;
-  }
-  setGains(g) { this.gains = { ...g }; const I = this.ctl.I; this.ctl = makeController({ J: CFG.J, ...g, Ti: CFG.Ti, iLim: CFG.iLim, tLim: CFG.tLim, dt: CFG.dt, maxRate: CFG.slew }); this.ctl.I = I; }
-  go(mode, t, why, level = 'info') {
-    if (mode === this.mode) return;
-    this.log(t, 'FSW', `${this.mode} → ${mode}: ${why}`, level);
-    this.mode = mode; this.tMode = t; this.hold = 0; this.hold2 = 0; this.settledFor = 0; this.tTarget = t;
-    this.resetLaws();
-  }
+  setGains(g) { this.gains = { ...g }; retune(this.ctl, ctlConfig(g)); }
   setTarget(kind, t) {
-    if (kind === 'inertial') this.held = this.kf.q.slice();
-    this.target = kind; this.tTarget = t; this.settledFor = 0; this.ctl.I = [0, 0, 0];
-    this.log(t, 'CMD', `Target: ${kind}`);
+    const id = ['sun', 'nadir', 'inertial'].indexOf(kind);
+    if (id < 0) throw new Error('Invalid pointing reference');
+    this.core.buf.set(this.kf.q);
+    if (this.core.action(id + 2)) throw new Error('Command rejected');
+    this.target = kind; this.tTarget = t;
+    this.log(t, 'CMD', 'Target: ' + kind);
   }
-  clearWheel(i, t) { this.iso[i] = false; this.res[i] = 0; this.cnt[i] = 0; this.log(t, 'CMD', `RW${i + 1} isolation cleared`); }
+  clearWheel(i, t) {
+    if (!Number.isInteger(i) || i < 0 || i >= 4 || this.core.action(5+i)) return;
+    this.iso[i] = false; this.res[i] = 0;
+    this.log(t, 'CMD', 'Ground cleared RW' + (i+1) + ' isolation');
+  }
   recover(t) {
     if (this.mode !== 'SAFE') return;
-    if (this.nIso() > 1) return this.log(t, 'CMD', 'Recovery rejected: fewer than 3 wheels', 'warn');
-    if (this.stAge > 5) return this.log(t, 'CMD', 'Recovery rejected: no star tracker fix', 'warn');
-    this.go('NOMINAL', t, 'ground recovery command');
+    if (this.core.action(9)) return this.log(t,'CMD',this.blocked ? 'Saturation latched, reset scenario' : this.nIso()>1 ? 'Recovery rejected, fewer than 3 wheels' : 'Recovery rejected, no recent tracker fix','warn');
+    this.mode='NOMINAL'; this.tMode=this.tTarget=t;
+    this.log(t,'FSW','SAFE → NOMINAL by ground command');
   }
   nIso() { return this.iso.filter(Boolean).length; }
-  persist(key, cond, dur) { this[key] = cond ? this[key] + CFG.dt : 0; return this[key] >= dur; }
-
-  fdir(h, t) {
-    if (this.hPrev) {
-      const a = 1 - Math.exp(-CFG.dt / LOGIC.fdirTau);
-      for (let i = 0; i < 4; i++) {
-        if (this.iso[i]) continue;
-        const meas = (h[i] - this.hPrev[i]) / CFG.dt;
-        this.res[i] += a * (this.uPrev[i] - meas - this.res[i]);
-        this.cnt[i] = Math.abs(this.res[i]) > LOGIC.fdirThr ? this.cnt[i] + CFG.dt : 0;
-        if (this.cnt[i] >= LOGIC.fdirHold) {
-          this.iso[i] = true;
-          this.log(t, 'FDIR', `RW${i + 1} torque residual ${(this.res[i] * 1e3).toFixed(2)} mN·m: isolated`, 'bad');
-          if (this.nIso() > 1) { this.safeWhy = 'wheels'; this.go('SAFE', t, 'two wheels isolated, magnetic damping only', 'bad'); }
-          else this.log(t, 'FDIR', 'Allocation reconfigured for 3 wheels', 'warn');
-        }
-      }
-    }
-    this.hPrev = h;
-  }
-
   step(z) {
     const { t, gyro, st, B, sun, h, eph } = z;
-    this.fdir(h, t);
     mekfStep(this.kf, gyro, st);
     if (st) {
       this.stAge = 0;
@@ -115,36 +91,32 @@ export class FlightSoftware {
       }
       this.kfFresh = true;
     } else this.stAge += CFG.dt;
-    const w = this.kf.w, rate = norm(w), hb = A_of(CFG.axes, h);
-
-    // mode logic
-    if (this.mode === 'DETUMBLE') { if (this.persist('hold', rate < LOGIC.detExit, LOGIC.detHold)) this.go('SUN ACQ', t, 'rate < 0.35°/s for 10 s'); }
-    else if (this.persist('hold2', rate > LOGIC.detEnter && this.nIso() < 2, LOGIC.detEnterHold)) this.go('DETUMBLE', t, 'rate > 2°/s', 'warn');
-    else if (this.mode === 'SUN ACQ') {
-      if (this.persist('hold', this.sun.s && this.sun.angle < LOGIC.sunExit && this.kf.aligned && this.stAge < 5, LOGIC.sunHold)) this.go('NOMINAL', t, 'Sun acquired, MEKF aligned', 'good');
-    } else if (this.mode === 'NOMINAL' && this.stAge > LOGIC.stLoss) { this.safeWhy = 'st'; this.go('SAFE', t, 'no star tracker fix for 120 s', 'bad'); }
-
-    let T = [0, 0, 0], m = [0, 0, 0];
-    const sunT = sunLaw(this.sun, sun, w, hb);   // Sun line is tracked in every mode
-    this.cmd = null;
-    if (this.mode === 'DETUMBLE' || (this.mode === 'SAFE' && this.nIso() > 1)) m = bdot(this.bd, B);
-    else if (this.mode === 'NOMINAL') {
-      this.cmd = targetAttitude(this.target, eph, this.held);
-      T = control(this.ctl, this.kf.q, w, this.cmd.q, this.cmd.w, hb);
-      m = unload(add(hb, mv(CFG.J, this.cmd.w)), B, CFG.kU, CFG.mmax);
-      this.settledFor = qangle(qerr(this.kf.q, this.cmd.q)) < 0.1 * D2R ? this.settledFor + CFG.dt : 0;
-    } else { T = sunT; m = unload(hb, B, CFG.kU, CFG.mmax); }
-
-    let u = allocate(this.al, T, h, this.iso);
-    if (this.mode !== 'DETUMBLE' && this.nIso() === 0) {
-      // null-space excitation for FDIR observability: zero net body torque
-      const p = LOGIC.fdirProbe * (Math.floor((t + 15) / 30) % 2 ? -1 : 1);
-      const v = u.map((x, i) => x + p * NULL[i]);
-      if (v.every((x) => Math.abs(x) <= CFG.tmax)) u = v;
+    // Fixed packet. Fault truth and the scoring state stay on the host.
+    const { buf, call } = this.core;
+    buf.set([t,...this.kf.q,...this.kf.w,...B,...(sun || [0,0,0]),...eph.r,...eph.v,
+      ...ENV.sun,...h,Number(this.kf.aligned),Number(!!st),Number(!!sun)]);
+    call('sup_step');
+    const part=(i,n)=>Array.from(buf.subarray(i,i+n));
+    const u=part(0,4);
+    this.uPrev=u;
+    this.res=part(4,4); this.m=part(8,3); this.T=part(11,3);
+    this.stAge=buf[22];
+    for (let i=0;i<4;i++) {
+      const now=!!(buf[23] & (1<<i));
+      if (now && !this.iso[i]) {
+        this.log(t,'FDIR','RW'+(i+1)+' torque residual '+(this.res[i]*1000).toFixed(2)+' mN·m, isolated','bad');
+      }
+      this.iso[i]=now;
     }
-    // one-frame computation delay on wheel commands
-    const out = this.uNext; this.uNext = u; this.uPrev = out; this.T = T; this.m = m;
-    return { u: out, m };
+    this.blocked=!!buf[25]; const mode=MODES[buf[24]];
+    if (mode!==this.mode) {
+      const why = mode==='SAFE' ? (this.blocked ? 'wheel saturation, no torque authority' : this.nIso()>1 ? 'insufficient wheels' : 'tracker timeout') :
+        mode==='NOMINAL' ? 'Sun acquired and attitude aligned' : mode==='DETUMBLE' ? 'high body rate' : 'rate settled';
+      this.log(t,'FSW',this.mode+' → '+mode+' · '+why,mode==='SAFE'?'bad':'good');
+      this.mode=mode;this.tMode=this.tTarget=t;
+    }
+    this.cmd=mode==='NOMINAL' ? {q:part(14,4),w:part(18,3)} : null;
+    return {u,m:this.m};
   }
 }
 
@@ -161,7 +133,7 @@ export class Sim {
     this.bias = this.r.n3(CFG.bias0);
     this.failed = [false, false, false, false]; this.tFail = [0, 0, 0, 0]; this.stOff = false;
     this.latency = null;
-    this.fsw = new FlightSoftware(o.gains ?? DEFAULT_GAINS, (t, src, msg, lvl) => this.log(t, src, msg, lvl));
+    this.fsw = new FlightSoftware(o.gains ?? DEFAULT_GAINS, (t, src, msg, lvl) => this.log(t, src, msg, lvl), o.start);
     this.eph = ORBIT.at(0);
     if (o.start === 'nominal') {
       const g = targetAttitude('sun', this.eph);
@@ -218,13 +190,14 @@ export class Sim {
     const q = this.q, w = this.w, h = this.h, Cm = qdcm(q);
     this.eph = ORBIT.at(this.t);
     const B = magField(this.eph.r, this.t);
-    const { u, m } = this.fsw.step(this.sense(q, w, h, Cm, B));
+    this.packet = this.sense(q, w, h, Cm, B);
+    const { u, m } = this.fsw.step(this.packet);
     // evaluation only (never fed back)
     this.qEval = q;
     this.evalErr = this.fsw.cmd ? qangle(qerr(q, this.fsw.cmd.q)) : angle([0, 0, 1], mv(Cm, ENV.sun));
     this.estErr = this.fsw.kf.aligned ? qrot(qerr(q, this.fsw.kf.q)) : null;
     if (this.estErr) {
-      const P = this.fsw.kf.P, e = this.estErr, v = mv(inv3([P[0], P[1], P[2], P[6], P[7], P[8], P[12], P[13], P[14]]), e);
+      const P = covariance(this.fsw.kf), e = this.estErr, v = mv(inv3([P[0], P[1], P[2], P[6], P[7], P[8], P[12], P[13], P[14]]), e);
       this.nees = e[0] * v[0] + e[1] * v[1] + e[2] * v[2];
     }
     const T = add(add(gravityGradient(this.eph.r, Cm, this.J), cross(m, mv(Cm, B))), CFG.disturb);

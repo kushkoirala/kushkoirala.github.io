@@ -1,28 +1,36 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
-import { Linkedin, X, Sun, Moon, Github, ArrowLeft, Menu, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { X, Sun, Moon, Github, ArrowLeft, Menu, ChevronLeft, ChevronRight, ZoomIn, Home, PanelLeftClose } from 'lucide-react';
 
-const GncPage = lazy(() => import('./gnc/GncDemo.jsx'));
+import { rooms, route } from './gnc/routes.js';
+const Laboratory = lazy(() => import('./gnc/Laboratory.jsx'));
 
 /* Wiki-style academic work page. Each view has its own path under /academic/. */
 
-const PAGES = [
-  { slug: '', label: 'Overview' },
-  { slug: 'flight-control', label: 'Flight control design', year: '2025' },
-  { slug: 'mars-lander', label: 'Mars lander powered descent', year: '2024' },
-  { slug: 'mars-lander/pioneer', label: 'Pioneer powered landing', year: '2026', parent: 'mars-lander' },
-  { slug: 'aida', label: 'AIDA', year: '2025' },
-  { slug: 'jet-noise', label: 'Turbofan takeoff jet noise', year: 'M.S. project' },
-  { slug: 'gnc/attitude-control', label: 'Attitude control and wheel failure', year: '2026', group: 'GNC demonstrator' },
+const PROJECTS = [
+  { slug: 'flight-control', nav: 'Flight control', label: 'Flight control design', year: '2025', img: '/academic/flight-lqt.png', text: 'LQR, LQT, and finite-time optimal control of an unstable canard fighter.' },
+  { slug: 'mars-lander', nav: 'Mars descent', label: 'Mars lander powered descent', year: '2024', img: '/academic/mars-trajectory.png', text: 'Minimum-fuel Mars descent, solved with trapezoidal collocation.' },
+  { slug: 'mars-lander/pioneer', nav: 'Pioneer landing', label: 'Pioneer powered landing', year: '2026', img: '/academic/pioneer-landing-clip-poster.jpg', text: 'Continuation of the Mars descent: constrained guidance flown in a 6-DOF simulation.' },
+  { slug: 'aida', nav: 'AIDA', label: 'AIDA', year: '2025', img: '/academic/aida-structure.png', text: 'LLM co-pilot proposal, the AIDA simulation framework, and FlightMind.' },
+  { slug: 'jet-noise', nav: 'Jet noise', label: 'Turbofan takeoff jet noise', year: 'M.S. project', img: '/academic/acoustics-prf.png', text: 'Analytical TFE731-3 noise model compared with measured test data.' },
+].map((p) => ({ ...p, section: 'projects' }));
+const GNC = rooms.map(([, nav, label, text, group], i) => ({ slug: route(i), nav, label, text, group, year: '2026', section: 'gnc-demonstrator' }));
+
+// One structure drives the sidebar, the breadcrumb, the overview and previous/next.
+const SECTIONS = [
+  { id: 'projects', label: 'Projects', groups: [{ label: '', pages: PROJECTS }] },
+  { id: 'gnc-demonstrator', label: 'GNC demonstrator', groups: [...new Set(GNC.map((p) => p.group))].map((g) => ({ label: g, pages: GNC.filter((p) => p.group === g) })) },
 ];
+const PAGES = [{ slug: '', nav: 'Overview', label: 'Overview' }, ...PROJECTS, ...GNC];
 
 const ORDER = PAGES.map((p) => p.slug);
 const hrefFor = (slug) => (slug ? '/academic/' + slug + '/' : '/academic/');
 
 function slugFromLocation() {
   const hash = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '');
-  if (hash) return hash;
   const path = window.location.pathname.replace(/^\/academic(\.html)?\/?/, '').replace(/\/+$/, '');
-  return path === 'index.html' ? '' : path;
+  const slug = path === 'index.html' ? '' : path;
+  // Legacy hash routes; other hashes are anchors within the page.
+  return !slug && hash && ORDER.includes(hash) ? hash : slug;
 }
 
 const linkCls = 'text-primary-600 dark:text-primary-400 hover:underline';
@@ -65,53 +73,56 @@ function PageTitle({ title, year }) {
   );
 }
 
+const cardCls = 'rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary-400 hover:shadow-sm transition';
+
 function Overview({ go }) {
-  const cards = [
-    { slug: 'flight-control', img: '/academic/flight-lqt.png', text: 'LQR, LQT, and finite-time optimal control of an unstable canard fighter.' },
-    { slug: 'mars-lander', img: '/academic/mars-trajectory.png', text: 'Minimum-fuel Mars descent, continued with the Pioneer powered landing.' },
-    { slug: 'aida', img: '/academic/aida-structure.png', text: 'LLM co-pilot proposal, the AIDA simulation framework, and FlightMind.' },
-    { slug: 'jet-noise', img: '/academic/acoustics-prf.png', text: 'Analytical TFE731-3 noise model compared with measured test data.' },
-  ];
+  const [projects, gnc] = SECTIONS;
+  const heading = (s) => <h3 id={s.id} className="scroll-mt-6 mb-4 text-xl font-semibold text-slate-800 dark:text-slate-100">{s.label}</h3>;
   return (
     <section className="academic-project">
       <PageTitle title="Academic work" />
-      <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
+      <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 mb-8">
         Graduate work in flight dynamics, optimal control, and acoustics.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {cards.map((c) => {
-          const page = PAGES.find((p) => p.slug === c.slug);
-          return (
-            <a
-              key={c.slug}
-              href={hrefFor(c.slug)}
-              onClick={(e) => go(e, c.slug)}
-              className="block rounded-xl border border-slate-200 dark:border-slate-700 p-3 hover:border-primary-400 hover:shadow-sm transition"
-            >
-              <div className="aspect-[16/9] overflow-hidden rounded-lg bg-white border border-slate-100 dark:border-slate-700 mb-3 flex items-center justify-center">
-                <img src={c.img} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
-              </div>
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className={'font-semibold ' + linkCls}>{page.label}</h3>
-                <span className="text-xs text-slate-500 dark:text-slate-400 italic">{page.year}</span>
-              </div>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{c.text}</p>
-            </a>
-          );
-        })}
+      {heading(projects)}
+      <div className="grid gap-4 sm:grid-cols-2 mb-10">
+        {projects.groups[0].pages.map((p, i, all) => {
+            const last = i === all.length - 1 && all.length % 2 === 1;
+            return (
+          <a key={p.slug} href={hrefFor(p.slug)} onClick={(e) => go(e, p.slug)} className={'block p-3 ' + cardCls + (last ? ' sm:col-span-2 sm:grid sm:grid-cols-2 sm:items-center sm:gap-10' : '')}>
+            <div className={'aspect-[16/9] overflow-hidden rounded-lg bg-white border border-slate-100 dark:border-slate-700 mb-3 flex items-center justify-center' + (last ? ' sm:mb-0' : '')}>
+              <img src={p.img} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+            </div>
+            <div>
+            <div className="flex items-baseline justify-between gap-2">
+              <h4 className={'font-semibold ' + linkCls}>{p.label}</h4>
+              <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400 italic">{p.year}</span>
+            </div>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{p.text}</p>
+            </div>
+          </a>
+            );
+          })}
       </div>
-      <p className="mt-8 mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">GNC demonstrator</p>
-      <a
-        href={hrefFor('gnc/attitude-control')}
-        onClick={(e) => go(e, 'gnc/attitude-control')}
-        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 p-4 hover:border-primary-400 hover:shadow-sm transition"
-      >
-        <span>
-          <span className={'block font-semibold ' + linkCls}>Attitude control and wheel failure</span>
-          <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">Live closed-loop ADCS simulation: estimation, control, fault isolation and Monte Carlo.</span>
-        </span>
-        <ChevronRight size={18} className="shrink-0 text-slate-400" />
-      </a>
+      {heading(gnc)}
+      <div className="space-y-5">
+        {gnc.groups.map((g) => (
+          <div key={g.label} className="sm:grid sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
+            <h4 className="mb-2 sm:mb-0 sm:pt-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{g.label}</h4>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {g.pages.map((p) => (
+                <a key={p.slug} href={hrefFor(p.slug)} onClick={(e) => go(e, p.slug)} className={'flex items-center justify-between gap-3 px-4 py-3 ' + cardCls + (g.pages.length === 1 ? ' sm:col-span-2' : '')}>
+                  <span>
+                    <span className={'block font-semibold ' + linkCls}>{p.nav}</span>
+                    <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">{p.text}</span>
+                  </span>
+                  <ChevronRight size={18} className="shrink-0 text-slate-400" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -180,6 +191,7 @@ function Pioneer({ go, onEnlarge }) {
   return (
     <section className="academic-project">
       <p className="text-sm mb-2">
+        Continues{' '}
         <a href={hrefFor('mars-lander')} onClick={(e) => go(e, 'mars-lander')} className={linkCls}>
           Mars lander powered descent
         </a>
@@ -255,6 +267,17 @@ function Pioneer({ go, onEnlarge }) {
           </figcaption>
         </figure>
       </div>
+      <a
+        href={hrefFor('gnc/landing')}
+        onClick={(e) => go(e, 'gnc/landing')}
+        className="mt-8 flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 p-4 hover:border-primary-400 transition"
+      >
+        <span>
+          <span className="block text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">GNC demonstrator</span>
+          <span className={'font-semibold ' + linkCls}>Powered descent replay</span>
+        </span>
+        <ChevronRight size={18} className="text-slate-400" />
+      </a>
     </section>
   );
 }
@@ -316,60 +339,59 @@ function JetNoise({ onEnlarge }) {
   );
 }
 
-function Gnc() {
-  return (
-    <section className="academic-project">
-      <PageTitle title="Attitude control and wheel failure" year="2026" />
-      <Suspense fallback={<p className="text-sm text-slate-500">Loading…</p>}>
-        <GncPage />
-      </Suspense>
-    </section>
-  );
-}
-
-function Sidebar({ slug, go, onNavigate }) {
-  const item = (p, nested = false) => {
+function Sidebar({ slug, go }) {
+  const current = PAGES.find((p) => p.slug === slug)?.section;
+  // On a page, only its own section starts open.
+  const [toggled, setToggled] = useState({});
+  const isOpen = (id) => toggled[current + id] ?? (!current || current === id);
+  const item = (p, icon) => {
     const active = slug === p.slug;
     return (
-      <li key={p.slug || 'overview'}>
-        <a
-          href={hrefFor(p.slug)}
-          onClick={(e) => { go(e, p.slug); onNavigate && onNavigate(); }}
-          aria-current={active ? 'page' : undefined}
-          className={
-            'block rounded-md py-1.5 pr-2 text-sm transition ' +
-            (nested ? 'pl-6 ' : 'pl-3 ') +
-            (active
-              ? 'bg-primary-50 dark:bg-primary-900/40 font-semibold text-primary-700 dark:text-primary-300 border-l-2 border-primary-500'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-l-2 border-transparent')
-          }
-        >
-          {p.label}
-        </a>
-      </li>
+      <a
+        key={p.slug || 'home'}
+        href={hrefFor(p.slug)}
+        onClick={(e) => go(e, p.slug)}
+        aria-current={active ? 'page' : undefined}
+        className={
+          'flex items-center gap-2 rounded-md border-l-2 py-1.5 pl-2.5 pr-2 text-sm transition ' +
+          (active
+            ? 'bg-primary-50 dark:bg-primary-900/40 font-semibold text-primary-700 dark:text-primary-300 border-primary-500'
+            : (icon ? 'font-medium ' : '') + 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-transparent')
+        }
+      >
+        {icon}{p.nav}
+      </a>
     );
   };
-  const top = PAGES.filter((p) => !p.parent && !p.group);
-  const groups = [...new Set(PAGES.filter((p) => p.group).map((p) => p.group))];
   return (
-    <nav aria-label="Academic projects">
-      <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Projects</p>
-      <ul className="space-y-0.5">
-        {top.map((p) => (
-          <li key={p.slug || 'overview'}>
-            <ul className="space-y-0.5">
-              {item(p)}
-              {PAGES.filter((c) => c.parent === p.slug).map((c) => item(c, true))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-      {groups.map((g) => (
-        <div key={g} className="mt-6">
-          <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{g}</p>
-          <ul className="space-y-0.5">{PAGES.filter((p) => p.group === g).map((p) => item(p))}</ul>
-        </div>
-      ))}
+    <nav aria-label="Academic work">
+      {item(PAGES[0], <Home size={15} className="shrink-0" />)}
+      {SECTIONS.map((s) => {
+        const open = isOpen(s.id);
+        return (
+          <div key={s.id} className="mt-4">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setToggled({ ...toggled, [current + s.id]: !open })}
+              className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              <ChevronRight size={14} className={'shrink-0 transition-transform ' + (open ? 'rotate-90' : '')} />
+              {s.label}
+            </button>
+            {open && (
+              <div className="ml-3.5 mt-1 border-l border-slate-200 dark:border-slate-700 pl-2 space-y-2.5">
+                {s.groups.map((g) => (
+                  <div key={g.label || s.id} role={g.label ? 'group' : undefined} aria-label={g.label || undefined}>
+                    {g.label && g.pages.length > 1 && <p className="pl-1 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{g.label}</p>}
+                    <ul className={'space-y-0.5' + (g.label ? ' pl-1.5' : '')}>{g.pages.map((p) => <li key={p.slug}>{item(p)}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 }
@@ -378,6 +400,7 @@ function AcademicWork() {
   const [theme, setTheme] = useState('dark');
   const [slug, setSlug] = useState(() => slugFromLocation());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [treeHidden, setTreeHidden] = useState(false);
   const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
@@ -409,14 +432,21 @@ function AcademicWork() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
 
-  const go = useCallback((e, next) => {
+  const [jump, setJump] = useState(() => ({ anchor: window.location.hash.slice(1) }));
+
+  const go = useCallback((e, next, anchor = '') => {
     if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
     if (e) e.preventDefault();
-    window.history.pushState({}, '', hrefFor(next));
+    window.history.pushState({}, '', hrefFor(next) + (anchor ? '#' + anchor : ''));
     setSlug(next);
     setMenuOpen(false);
-    window.scrollTo({ top: 0 });
+    if (anchor) setJump({ anchor });
+    else window.scrollTo({ top: 0 });
   }, []);
+
+  useEffect(() => {
+    if (SECTIONS.some((s) => s.id === jump.anchor)) document.getElementById(jump.anchor)?.scrollIntoView();
+  }, [jump]);
 
   const idx = ORDER.indexOf(slug);
   const prev = idx > 0 ? PAGES[idx - 1] : null;
@@ -436,47 +466,68 @@ function AcademicWork() {
   else if (slug === 'mars-lander') body = <MarsLander go={go} onEnlarge={onEnlarge} />;
   else if (slug === 'mars-lander/pioneer') body = <Pioneer go={go} onEnlarge={onEnlarge} />;
   else if (slug === 'aida') body = <Aida onEnlarge={onEnlarge} />;
-  else if (slug === 'gnc/attitude-control') body = <Gnc />;
+  else if (page.section === 'gnc-demonstrator') body = (
+    <section className="academic-project">
+      <PageTitle title={page.label} year={page.year} />
+      <Suspense fallback={<p className="text-sm text-slate-500">Loading…</p>}>
+        <Laboratory slug={slug} />
+      </Suspense>
+    </section>
+  );
   else body = <JetNoise onEnlarge={onEnlarge} />;
-  const wide = slug === 'gnc/attitude-control';
+  const wide = Boolean(page && page.section === 'gnc-demonstrator');
+  const section = page && SECTIONS.find((s) => s.id === page.section);
+  const docked = !(wide && treeHidden);
+  const chip = 'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition whitespace-nowrap ';
+  const chipPlain = chip + 'border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
+  const chipHome = chip + 'border-primary-300 dark:border-primary-700 bg-primary-50 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/70';
+  const sep = <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">/</span>;
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-300">
-      <div className={(wide ? 'max-w-[1600px]' : 'max-w-6xl') + ' mx-auto px-4 sm:px-8 py-5 font-sans academic-shell text-base'}>
+      <div className={(wide ? 'max-w-[1760px]' : 'max-w-6xl') + ' mx-auto px-4 sm:px-8 py-5 font-sans academic-shell text-base'}>
 
-        <header className="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4">
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <a
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            >
-              <ArrowLeft size={15} /> Resume
-            </a>
-            <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
-              <a href="https://linkedin.com/in/kushal-koirala-250125341" target="_blank" rel="noreferrer" className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" title="LinkedIn"><Linkedin size={16} /></a>
+        <header className="mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+            <nav aria-label="Breadcrumb" className="order-3 col-span-2 min-w-0 text-sm lg:order-1 lg:col-span-1">
+              <ol className={'flex flex-wrap items-center gap-x-2 gap-y-2' + (section ? " max-sm:after:basis-full max-sm:after:-mt-2 max-sm:after:content-['']" : '')}>
+                <li><a href="/" className={chipPlain}><ArrowLeft size={15} /> Resume</a></li>
+                <li className="flex items-center gap-2">
+                  {sep}
+                  <a href="/academic/" onClick={(e) => go(e, '')} aria-current={slug === '' ? 'page' : undefined} className={chipHome}><Home size={15} /> Academic work</a>
+                </li>
+                {section && (
+                  <li className="flex items-center gap-2 max-sm:order-1">
+                    <span className="hidden sm:inline">{sep}</span>
+                    <a href={'/academic/#' + section.id} onClick={(e) => go(e, '', section.id)} className={'font-medium whitespace-nowrap ' + linkCls}>{section.label}</a>
+                  </li>
+                )}
+                {slug !== '' && (
+                  <li className="flex items-center gap-2 min-w-0 max-sm:order-2">
+                    {sep}
+                    <span aria-current="page" className="text-slate-600 dark:text-slate-300">{page ? page.nav : 'Page not found'}</span>
+                  </li>
+                )}
+              </ol>
+            </nav>
+            <div className="order-2 flex items-center gap-0 sm:gap-2 -mr-2 sm:mr-0 text-slate-500 dark:text-slate-400 text-sm">
               <a href="https://github.com/kushkoirala" target="_blank" rel="noreferrer" className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" title="GitHub"><Github size={16} /></a>
               <a href="https://x.com/kushkoirala" target="_blank" rel="noreferrer" className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" title="X"><X size={16} /></a>
               <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition print:hidden" aria-label="Toggle theme">
                 {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               </button>
             </div>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-primary-600 dark:text-primary-400">Kushal Koirala</h1>
-          <p className="text-base text-slate-600 dark:text-slate-400 mt-1">
-            <a href="/academic/" onClick={(e) => go(e, '')} className="hover:underline">Academic work</a>
-            {page && page.slug && <span> / {page.parent ? 'Mars lander powered descent / ' : ''}{page.label}</span>}
-          </p>
+          <h1 className="order-1 lg:order-3 lg:col-span-2 text-2xl sm:text-4xl font-bold text-primary-600 dark:text-primary-400">Kushal Koirala</h1>
         </header>
 
-        <div className="lg:hidden mb-5 print:hidden">
+        <div className={(wide ? (docked ? 'xl:hidden ' : '') : 'lg:hidden ') + 'mb-5 print:hidden'}>
           <button
             type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => { if (wide && !docked && window.matchMedia('(min-width: 1280px)').matches) setTreeHidden(false); else setMenuOpen(!menuOpen); }}
             aria-expanded={menuOpen}
-            className="flex w-full items-center justify-between rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm font-medium"
+            className={'flex w-full items-center justify-between gap-3 rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm font-medium' + (docked ? '' : ' xl:w-auto')}
           >
-            <span className="inline-flex items-center gap-2"><Menu size={16} /> {page ? page.label : 'Projects'}</span>
-            <span className="text-slate-500">{menuOpen ? 'Hide' : 'All projects'}</span>
+            <span className="inline-flex items-center gap-2"><Menu size={16} /> {menuOpen ? 'Hide contents' : 'Contents'}</span>
+            <span className="truncate font-normal text-slate-500 dark:text-slate-400">{page ? page.nav : ''}</span>
           </button>
           {menuOpen && (
             <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-700 p-2">
@@ -485,10 +536,15 @@ function AcademicWork() {
           )}
         </div>
 
-        <div className={wide ? '' : 'lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10'}>
-          <aside className={wide ? 'hidden' : 'hidden lg:block print:hidden'}>
-            <div className="sticky top-6">
+        <div className={wide ? (docked ? 'xl:grid xl:grid-cols-[200px_minmax(0,1fr)] xl:gap-6' : '') : 'lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10'}>
+          <aside className={(wide ? (docked ? 'hidden xl:block' : 'hidden') : 'hidden lg:block') + ' print:hidden'}>
+            <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
               <Sidebar slug={slug} go={go} />
+              {wide && (
+                <button type="button" onClick={() => setTreeHidden(true)} className="mt-5 inline-flex items-center gap-1.5 px-3 py-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+                  <PanelLeftClose size={14} /> Hide sidebar
+                </button>
+              )}
             </div>
           </aside>
 
@@ -500,19 +556,20 @@ function AcademicWork() {
                 {prev ? (
                   <a href={hrefFor(prev.slug)} onClick={(e) => go(e, prev.slug)} className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">
                     <ChevronLeft size={18} className="text-slate-400" />
-                    <span><span className="block text-xs text-slate-500">Previous</span><span className={'text-sm font-medium ' + linkCls}>{prev.label}</span></span>
+                    <span><span className="block text-xs text-slate-500">Previous</span><span className={'text-sm font-medium ' + linkCls}>{prev.nav}</span></span>
                   </a>
                 ) : <span />}
                 {next ? (
                   <a href={hrefFor(next.slug)} onClick={(e) => go(e, next.slug)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-right hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <span><span className="block text-xs text-slate-500">Next</span><span className={'text-sm font-medium ' + linkCls}>{next.label}</span></span>
+                    <span><span className="block text-xs text-slate-500">Next</span><span className={'text-sm font-medium ' + linkCls}>{next.nav}</span></span>
                     <ChevronRight size={18} className="text-slate-400" />
                   </a>
                 ) : <span />}
               </nav>
             )}
 
-            <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500 dark:text-slate-400 print:hidden">
+              {slug !== '' && <a href="/academic/" onClick={(e) => go(e, '')} className={linkCls}>Back to academic work</a>}
               <a href="/" className={linkCls}>Back to resume</a>
             </p>
           </main>
