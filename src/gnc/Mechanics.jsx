@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { flex, landing } from './experiments.js';
-import { Knob, Measures, Player, Trace, Export, Toggle, Shell, Tag } from './Instruments.jsx';
+import { flex } from './experiments.js';
+import { Knob, Measures, Player, Trace, Export, Shell } from './Instruments.jsx';
+import Descent from './Descent.jsx';
 
-const blue = '#38bdf8', amber = '#fbbf24', grey = '#94a3b8';
+const blue = '#38bdf8', grey = '#94a3b8';
 export default function Mechanics({ landingMode }) {
   return landingMode ? <Descent /> : <Flexible />;
 }
@@ -94,85 +95,3 @@ function Flexible() {
   );
 }
 
-const base = { loss: 0, wind: 0, bias: 0, feedback: true };
-const preset = [['Nominal', base], ['Lateral Δv', { ...base, wind: 5 }], ['Thrust loss', { ...base, loss: 5 }], ['Altimeter bias', { ...base, bias: -6 }]];
-function Descent() {
-  const [options, set] = useState(base);
-  const [clock, seek] = useState(0);
-  const result = useMemo(() => landing(options), [options]);
-  const reference = useMemo(() => landing().rows, []);
-  const { last, rows } = result;
-  const plotRows = useMemo(() => rows.map((r) => ({ t: r.t, margin: r.margin, kn: r.thrust / 1000 })), [rows]);
-  const t = Math.min(clock, last.t);
-  const p = rows[Math.min(rows.length - 1, Math.round(t / rows[1].t))];
-  const range = Math.max(3150, ...rows.map((s) => s.range));
-  const ymax = Math.max(1650, ...rows.map((s) => s.z));
-  const X = (x) => 55 + 555 * x / range, Y = (y) => 306 - 263 * y / ymax;
-  const path = (x, y, a) => a.map((q, j) => (j ? 'L' : 'M') + X(q[x]).toFixed(2) + ' ' + Y(q[y]).toFixed(2)).join('');
-  const reset = (v) => { set(v); seek(0); };
-  return (
-    <Shell view="landing" bar={<>
-      <span className="mu sm">Scenario</span>
-      {preset.map(([name, v]) => <button key={name} className={options === v ? 'on' : ''} onClick={() => reset(v)}>{name}</button>)}
-      <Export rows={rows} file="descent-enu" />
-    </>} notes={<>
-      <h4>Model</h4>
-      <pre>{'ṁ = −α |T|,  α = 4.53e-4 s/m,  g = 3.7114 m/s²\nT = T_ref + m (0.15 (r_ref − r) + 0.75 (v_ref − v))'}</pre>
-      <ul>
-        <li>Minimum-fuel descent from 1500 m at 1905 kg. The 240 thrust segments come from an offline optimizer that is not included here.</li>
-        <li>Each segment is integrated exactly with constant thrust and falling mass. Commanded thrust is held within 5.0–13.3 kN.</li>
-        <li>Pass: contact within 5 m, below 2 m/s, and above the 4° glide slope (1 mm tolerance).</li>
-      </ul>
-      <h4>Limits</h4>
-      <ul>
-        <li>Point mass with a fixed schedule; no re-planning.</li>
-        <li>No attitude, thrust pointing limit, terrain or contact dynamics. See the <a href="/academic/mars-lander/">Mars lander</a> and <a href="/academic/mars-lander/pioneer/">Pioneer</a> pages.</li>
-      </ul>
-    </>}>
-      <Player start={0} end={last.t} t={t} seek={seek} speed={4} autoplay />
-      <div className="g top">
-        <div className="view stage">
-          <svg viewBox="0 0 650 370" role="img" aria-label="Powered descent in altitude and horizontal range">
-            
-            {[0,500,1000,1500].map(z=><g key={z}><path d={'M55 '+Y(z)+'H610'} stroke="#ffffff22"/><text fill={grey} x="47" y={Y(z)+4} textAnchor="end">{z}</text></g>)}
-            <text x="23" y="26" fill={grey}>Altitude, m</text>
-            <text x="610" y="26" textAnchor="end" fill={blue}>{p.speed.toFixed(1)} m/s</text>
-            <path d={'M55 306 L610 '+Y(range*Math.tan(4*Math.PI/180))+' V306 Z'} fill="#fbbf2418" stroke="#fbbf24" strokeDasharray="4 5"/>
-            <path d="M0 306H650V370H0Z" fill="#1c1917"/>
-            <path d="M0 306H650" stroke={amber}/>
-            {[0,1,2,3].map(i=><text key={i} fill={grey} x={X(1000*i)} y="327" textAnchor="middle">{i} km</text>)}
-            <path d={path('refRange','refZ',reference)} fill="none" stroke="#d5d6eb" strokeDasharray="5 4"/>
-            <path d={path('range','z',rows.filter(s=>s.t<=p.t))} fill="none" stroke={blue} strokeWidth="2.5"/>
-            <g transform={'translate('+X(p.range)+' '+(Y(p.z)-10)+')'}>
-              {t<last.t&&<path d={'M-3 5L0 '+(10+p.thrust/900)+' L3 5Z'} fill={amber}/>}
-              <path d="M-8 -4L-4 -10H4L8 -4V4H-8Z" fill="#e9e2d2" stroke="#543a2c"/>
-              <path d="M-5 3L-12 10H-16 M5 3L12 10H16" fill="none" stroke="#ffc28b" strokeWidth="2"/>
-            </g>
-            <circle cx={X(0)} cy={306} r="3" fill={blue}/>
-          </svg>
-          <div className="hud" style={{ bottom: 8, right: 10 }}>Dashed: reference · Amber: 4° glide slope</div>
-        </div>
-        <div className="pn">
-          <h3>State <span>{result.status}</span></h3>
-          <Measures rows={[['Alt, m', p.z.toFixed(0)], ['Vz, m/s', p.vz.toFixed(1)], ['Thrust, kN', (p.thrust / 1000).toFixed(1)]]} />
-          <h3>Disturbances</h3>
-          <Knob name="Thrust loss" unit="%" value={options.loss} set={(loss) => reset({ ...options, loss })} min={0} max={15} />
-          <Knob name="Δv east at 30 s" unit="m/s" min={-10} max={10} value={options.wind} set={(wind) => reset({ ...options, wind })} />
-          <Knob name="Altimeter bias" unit="m" min={-15} max={15} value={options.bias} set={(bias) => reset({ ...options, bias })} />
-          <Toggle label="Tracking mode" value={options.feedback} set={(feedback) => reset({ ...options, feedback })} items={[[true, 'Feedback'], [false, 'Open loop']]} />
-          <h3>Touchdown <span><Tag ok={result.ok} /></span></h3>
-          <table><tbody>
-            <tr><td>Miss</td><td>&lt; 5 m</td><td>{last.range.toFixed(2)} m</td><td><Tag ok={last.range < 5} /></td></tr>
-            <tr><td>Speed</td><td>&lt; 2 m/s</td><td>{last.speed.toFixed(2)} m/s</td><td><Tag ok={last.speed < 2} /></td></tr>
-            <tr><td>Glide margin</td><td>≥ 0 m</td><td>{result.minimum.toFixed(3)} m</td><td><Tag ok={result.minimum >= -0.001} /></td></tr>
-            <tr><td>Propellant</td><td /><td>{result.fuel.toFixed(1)} kg</td><td /></tr>
-          </tbody></table>
-        </div>
-      </div>
-      <div className="g c2">
-        <Trace label="Glide margin, m" data={plotRows} cursor={t} seek={seek} limit={0} lines={[['margin', blue, 'Margin']]} />
-        <Trace label="Thrust, kN" data={plotRows} cursor={t} seek={seek} lines={[['kn', blue, '|T|']]} />
-      </div>
-    </Shell>
-  );
-}

@@ -7,7 +7,7 @@ export const rooms = [
   ['computer', 'Flight software', 'Flight software frames', 'Frame-by-frame inputs and outputs of the C++ flight software.', 'Attitude'],
   ['orbit', 'Orbit and avoidance', 'Orbit raising and collision avoidance', 'Live low-thrust raise, orbit determination, conjunction screening and avoidance burn design.', 'Orbit'],
   ['flex', 'Flexible body', 'Flexible body and notch filter', 'One flexible mode under PD control, with and without a notch filter.', 'Other studies'],
-  ['landing', 'Powered descent', 'Powered descent replay', 'Mars descent under thrust loss, disturbance and altimeter bias.', 'Other studies'],
+  ['landing', 'Powered descent', 'Powered descent guidance', 'Live minimum-fuel bang-bang Mars descent, replanned in flight under disturbances.', 'Other studies'],
   ['verification', 'Verification', 'Verification', 'Wheel failure and commissioning campaigns, with stored validation results.', 'Verification'],
 ];
 export const route = (i) => 'gnc' + (rooms[i][0] ? '/' + rooms[i][0] : '');

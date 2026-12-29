@@ -122,7 +122,7 @@ const ticks = (lo, hi, n) => {
 };
 
 /** Chart panel on the shared canvas plotter. Click to seek. */
-export function Trace({ label, data, lines, domain, cursor, seek, limit, logx = false, y }) {
+export function Trace({ label, data, lines, domain, cursor, seek, limit, logx = false, y, marks = [], bands = [] }) {
   const [lo, hi] = domain ?? [data[0].t, data.at(-1).t];
   let yr = y;
   if (!yr) {
@@ -135,10 +135,11 @@ export function Trace({ label, data, lines, domain, cursor, seek, limit, logx = 
   const x = data.map((r) => r.t);
   const spec = {
     x: [lo, hi], y: yr, logx, yt: ticks(yr[0], yr[1], 5), xt: logx ? [0.05, 0.1, 0.2, 0.5, 1, 2] : ticks(lo, hi, 6),
-    hl: limit != null ? [{ v: limit, color: '#fbbf24' }] : [], vl: cursor != null ? [{ v: cursor, color: '#e2e8f0' }] : [],
-    series: lines.map(([k, color, , dash]) => {
+    hl: limit != null ? [{ v: limit, color: '#fbbf24' }] : [], vl: [...marks, ...(cursor != null ? [{ v: cursor, color: '#e2e8f0' }] : [])],
+    bands: bands.map(([a, b, color]) => ({ x: [a, b], lo: [yr[0], yr[0]], hi: [yr[1], yr[1]], color })),
+    series: lines.map(([k, color, , dash, width]) => {
       const d = data.some((r) => r[k] === undefined) ? data.filter((r) => r[k] !== undefined) : data;
-      return { x: d === data ? x : d.map((r) => r.t), y: d.map((r) => r[k]), color, dash };
+      return { x: d === data ? x : d.map((r) => r.t), y: d.map((r) => r[k]), color, dash, width };
     }),
   };
   const click = (e) => {

@@ -1,7 +1,7 @@
 // Replays the C++ core's reference vectors through the WebAssembly build.
 // usage: node scripts/validate-fsw.mjs <fsw>/tests/data [sil.json out.json]
 import fs from 'node:fs';
-import { createFsw } from '../src/gnc/fsw.js';
+import { createFsw, solveDescent } from '../src/gnc/fsw.js';
 
 const { buf, call } = createFsw();
 const ops = { C: 'ctl_configure', c: 'ctl_step', F: 'mekf_configure', f: 'mekf_step' };
@@ -31,4 +31,14 @@ if (process.argv[4]) {
     .map(([k, name, unit]) => ({ name: 'SIL: ' + name, err: worst(k), unit, tol: sil.tolerance[k], ok: worst(k) <= sil.tolerance[k] }));
   fs.writeFileSync(process.argv[4], JSON.stringify({ steps, rows: [...rows, ...loop] }, null, 1));
 }
+let dt = 0, df = 0, bad = 0;
+for (const line of fs.readFileSync(process.argv[2] + '/descent.txt', 'utf8').trim().split('\n')) {
+  const [l, r] = line.slice(2).split('|').map((s) => s.trim().split(/\s+/).map(Number));
+  const p = solveDescent(l);
+  if (p.code !== r[0]) bad++;
+  dt = Math.max(dt, Math.abs(p.t1 - r[1]), Math.abs(p.t2 - r[2]), Math.abs(p.tf - r[3]));
+  df = Math.max(df, Math.abs(p.fuel - r[4]));
+}
+console.log('Descent: max error', dt.toExponential(1), 's,', df.toExponential(1), 'kg,', bad, 'mismatched results');
+if (bad || !(dt <= 0.2 && df <= 0.2)) process.exit(1);
 if (!steps || rows.some((r) => !r.ok)) process.exit(1);
