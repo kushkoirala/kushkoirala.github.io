@@ -1,0 +1,58 @@
+[
+ {
+  "name": "Torque-free tumble, 600 s: body rate",
+  "err": 1.650134022479488e-14,
+  "unit": "rad/s",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "Torque-free tumble, 600 s: DCM",
+  "err": 1.3110484919920395e-12,
+  "unit": "",
+  "tol": 1e-8,
+  "ok": true
+ },
+ {
+  "name": "Torque-free tumble, 600 s: momentum",
+  "err": 5.9756644077424426e-12,
+  "unit": "N·m·s",
+  "tol": 6.191308423911701e-8,
+  "ok": true
+ },
+ {
+  "name": "Wheel momentum exchange, 200 s: body rate",
+  "err": 3.2677749395304545e-12,
+  "unit": "rad/s",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "Wheel momentum exchange, 200 s: DCM",
+  "err": 2.2138346711386703e-11,
+  "unit": "",
+  "tol": 1e-8,
+  "ok": true
+ },
+ {
+  "name": "Wheel momentum exchange, 200 s: wheel speed",
+  "err": 3.453237695794087e-12,
+  "unit": "rad/s",
+  "tol": 1e-7,
+  "ok": true
+ },
+ {
+  "name": "Wheel momentum exchange, 200 s: momentum",
+  "err": 6.693312570860144e-12,
+  "unit": "N·m·s",
+  "tol": 1.3125070000162547e-7,
+  "ok": true
+ },
+ {
+  "name": "Gravity gradient: torque at recorded states",
+  "err": 2.2768245622195593e-18,
+  "unit": "N·m",
+  "tol": 9.979580319522396e-13,
+  "ok": true
+ }
+]

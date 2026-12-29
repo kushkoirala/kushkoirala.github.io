@@ -7,6 +7,11 @@
     <script>
       (function () {
         var path = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (path.indexOf('/academic/') === 0) {
+          var rest = path.slice('/academic/'.length);
+          window.location.replace('/academic/' + window.location.search + (rest ? '#/' + rest : ''));
+          return;
+        }
         if (path === '/academic' || path === '/academic.html' || path === '/academic/index.html') {
           window.location.replace('/academic/' + window.location.search + window.location.hash);
         }
