@@ -260,3 +260,19 @@
     background: white !important;
   }
 }
+
+/* Larger one-page resume print sizes */
+@media print {
+  .resume-shell header h1 { font-size: 20pt !important; }
+  .resume-shell h2 { font-size: 13pt !important; }
+  .resume-shell .mb-6.break-inside-avoid h3,
+  .resume-shell .mb-3 h3 { font-size: 11.5pt !important; }
+  .resume-shell .mb-6.break-inside-avoid h3 span { font-size: 10pt !important; }
+  .resume-shell header p { font-size: 10.5pt !important; }
+  .resume-shell header .flex.gap-3 a,
+  .resume-shell .mb-6.break-inside-avoid .text-sm.italic,
+  .resume-shell .education-academic-link { font-size: 10pt !important; }
+  .resume-shell ul.list-disc li,
+  .resume-shell .flex-wrap.gap-2 span,
+  .resume-shell .personal-projects p { font-size: 10pt !important; }
+}
