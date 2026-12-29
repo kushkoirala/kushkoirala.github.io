@@ -4,7 +4,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(root, 'dist/academic.html');
-const destination = resolve(root, 'dist/academic/index.html');
 
-mkdirSync(dirname(destination), { recursive: true });
-copyFileSync(source, destination);
+// One static page per academic wiki view, so direct loads and refreshes work on GitHub Pages.
+const routes = ['', 'flight-control', 'mars-lander', 'mars-lander/pioneer', 'aida', 'jet-noise', 'gnc/attitude-control'];
+
+for (const route of routes) {
+  const destination = resolve(root, 'dist/academic', route, 'index.html');
+  mkdirSync(dirname(destination), { recursive: true });
+  copyFileSync(source, destination);
+}

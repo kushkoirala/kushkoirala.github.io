@@ -1,0 +1,79 @@
+[
+ {
+  "name": "Closed loop, 200 s (plant + PID + allocation, wheel dropped at 100 s): quaternion",
+  "err": 3.3306690738754696e-16,
+  "unit": "",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "Closed loop: body rate",
+  "err": 3.5223018078622825e-17,
+  "unit": "rad/s",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "Closed loop: wheel momentum",
+  "err": 5.984795992119984e-17,
+  "unit": "N·m·s",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "B-dot dipole",
+  "err": 0,
+  "unit": "A·m²",
+  "tol": 0.000001,
+  "ok": true
+ },
+ {
+  "name": "Sun acquisition torque",
+  "err": 4.336808689942018e-18,
+  "unit": "N·m",
+  "tol": 1e-12,
+  "ok": true
+ },
+ {
+  "name": "Momentum unloading dipole",
+  "err": 2.220446049250313e-16,
+  "unit": "A·m²",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "MEKF quaternion",
+  "err": 2.220446049250313e-16,
+  "unit": "",
+  "tol": 1e-10,
+  "ok": true
+ },
+ {
+  "name": "MEKF gyro bias",
+  "err": 1.2791891569434444e-17,
+  "unit": "rad/s",
+  "tol": 1e-12,
+  "ok": true
+ },
+ {
+  "name": "MEKF 1σ (relative)",
+  "err": 5.995204332975845e-15,
+  "unit": "",
+  "tol": 0.000001,
+  "ok": true
+ },
+ {
+  "name": "Magnetic field",
+  "err": 7.724069424157581e-13,
+  "unit": "T",
+  "tol": 1e-9,
+  "ok": true
+ },
+ {
+  "name": "Gravity-gradient torque",
+  "err": 0,
+  "unit": "N·m",
+  "tol": 1e-15,
+  "ok": true
+ }
+]

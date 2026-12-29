@@ -167,7 +167,15 @@ function App() {
 
       {/* EDUCATION */}
       <section className="mb-8 break-inside-avoid">
-        <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 border-b border-slate-200 dark:border-slate-700 pb-1 mb-4">Education</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-1 mb-4">
+          <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">Education</h2>
+          <a
+            href="/academic/"
+            className="education-academic-link inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 transition"
+          >
+            Academic work <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
 
         <div className="mb-3">
           <div className="flex justify-between items-baseline mb-1">
@@ -222,8 +230,6 @@ function App() {
           {' and '}
           <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">AIDA</a>
           )
-          {' · '}
-          <a href="/academic/" className="text-primary-600 dark:text-primary-400 hover:underline">Academic work</a>
         </p>
       </section>
 

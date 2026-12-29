@@ -217,6 +217,15 @@
     color: #2563eb !important;
   }
 
+  .education-academic-link {
+    font-size: 9pt !important;
+    padding: 1pt 6pt !important;
+    border: 1px solid #2563eb !important;
+    background: #ffffff !important;
+    color: #2563eb !important;
+    box-shadow: none !important;
+  }
+
   /* Academic page print: keep readable type and figures */
   .academic-shell {
     max-width: 100% !important;

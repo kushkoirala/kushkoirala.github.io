@@ -9,7 +9,7 @@ function academicRewrite() {
   const rewrite = (req, _res, next) => {
     const url = req.url || ''
     const path = url.split('?')[0]
-    if (path === '/academic' || path === '/academic/') {
+    if (path === '/academic' || path === '/academic/' || (path.startsWith('/academic/') && !/\.[a-z0-9]+$/i.test(path))) {
       const query = url.includes('?') ? url.slice(url.indexOf('?')) : ''
       req.url = '/academic.html' + query
     }
