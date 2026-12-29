@@ -10,7 +10,7 @@
   }
 }
 
-/* Print Styles - Compact 2-page resume + portfolio */
+/* Print Styles - Compact one-page resume */
 @media print {
   @page {
     size: letter;
@@ -175,6 +175,11 @@
     color: #1e293b !important;
   }
 
+  .mb-3 h3 a {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+  }
+
   .mb-4 h3 span, .mb-3 h3 span {
     font-size: 10pt !important;
     color: #475569 !important;
@@ -192,85 +197,22 @@
     text-decoration: none !important;
   }
 
-  /* Portfolio section - compact horizontal layout for page 2 */
-  .print-portfolio {
+  /* Personal projects line */
+  .personal-projects {
     margin-top: 0.18rem !important;
+    margin-bottom: 0 !important;
     padding-top: 0.15rem !important;
     border-top: 1px solid #cbd5e1 !important;
   }
 
-  .print-portfolio h2 {
-    font-size: 12pt !important;
-    margin-bottom: 0.18rem !important;
-    color: #1e40af !important;
-    border-bottom: none !important;
-    padding-bottom: 0 !important;
-  }
-
-  .print-portfolio > p {
-    display: none !important;
-  }
-
-  .print-portfolio-grid {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 0.4rem !important;
-  }
-
-  .print-portfolio-card {
-    flex: 1 1 calc(50% - 0.25rem) !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 6px !important;
-    padding: 0.25rem 0.35rem !important;
-    background: #fafbfc !important;
-  }
-
-  .print-portfolio-card.featured {
-    flex: 1 1 100% !important;
-  }
-
-  .print-portfolio-card h3 {
-    font-size: 10.5pt !important;
-    font-weight: 600 !important;
-    color: #1e293b !important;
-    margin-bottom: 0.2rem !important;
-    display: flex !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 0.3rem !important;
-  }
-
-  .print-portfolio-card .badge {
-    font-size: 7pt !important;
-    padding: 0.1rem 0.35rem !important;
-    background: #dbeafe !important;
-    color: #1d4ed8 !important;
-    border-radius: 3px !important;
-    margin-left: 0 !important;
-    font-weight: 500 !important;
-  }
-
-  .print-portfolio-card p {
+  .personal-projects p {
     font-size: 8.5pt !important;
     line-height: 1.2 !important;
-    color: #475569 !important;
-    margin-bottom: 0.1rem !important;
+    color: #334155 !important;
+    margin: 0 !important;
   }
 
-  .print-portfolio-card .tech {
-    font-size: 8pt !important;
-    color: #64748b !important;
-    font-style: italic !important;
-  }
-
-  .print-portfolio-url {
-    text-align: center !important;
-    margin-top: 0.15rem !important;
-    font-size: 8pt !important;
-    color: #475569 !important;
-  }
-
-  .print-portfolio-url a {
+  .personal-projects a {
     font-weight: 600 !important;
     color: #2563eb !important;
   }

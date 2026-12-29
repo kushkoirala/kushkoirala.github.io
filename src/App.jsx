@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Linkedin, X, ArrowRight, Brain, Sun, Moon, Play, Github } from 'lucide-react';
+import { Linkedin, X, Sun, Moon, Github } from 'lucide-react';
 import UniversalModal from './components/UniversalModal';
 
 function App() {
@@ -168,91 +168,61 @@ function App() {
       {/* EDUCATION */}
       <section className="mb-8 break-inside-avoid">
         <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 border-b border-slate-200 dark:border-slate-700 pb-1 mb-4">Education</h2>
-        
+
         <div className="mb-3">
-           <div className="flex justify-between items-baseline mb-1">
+          <div className="flex justify-between items-baseline mb-1">
             <div>
-              <h3 className="font-bold text-lg">M.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a></h3>
+              <h3 className="font-bold text-lg">
+                <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a>
+              </h3>
             </div>
-            <span className="text-sm text-slate-500 dark:text-slate-400">May 2024</span>
           </div>
-          <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
-             <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, validated against lab data.</li>
-             <li><strong>Graduate coursework:</strong> Flight dynamics &amp; control, incl. nonlinear dynamics and control.</li>
-          </ul>
-        </div>
 
-         <div className="mb-3">
-           <div className="flex justify-between items-baseline mb-1">
-            <div>
-              <h3 className="font-bold text-lg">B.S. Aerospace Engineering <a href="https://www.wichita.edu" target="_blank" rel="noreferrer" className="font-normal text-slate-600 dark:text-slate-400 ml-2 text-sm hover:text-primary-600 dark:hover:text-primary-400 hover:underline">Wichita State University, Wichita KS</a></h3>
-            </div>
-            <span className="text-sm text-slate-500 dark:text-slate-400">May 2012</span>
+          <div className="mb-3">
+            <h3 className="font-bold text-lg">Doctoral study (PhD), Nonlinear Dynamics and Flight Control (degree not completed)</h3>
+            <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
+              <li><strong>Coursework:</strong> Flight Control Systems Design II, Linear Systems, Optimal Control, Complex/Vector Analysis.</li>
+            </ul>
           </div>
-          <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
-             <li><strong>Capstone:</strong> <a href="#" onClick={(e) => openPdf(e, 'Final Report-PropShox.pdf', 'Udaan Aircraft')} className="text-primary-600 dark:text-primary-400 hover:underline">Udaan</a>: designed, built, and flew the aircraft, with wind-tunnel testing and propulsion integration.</li>
-          </ul>
-        </div>
-      </section>
 
-      {/* INTERACTIVE PORTFOLIO */}
-      <section className="mb-12 print:hidden">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-3">Personal Research</h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base max-w-2xl">
-            A live demonstration of AI-guided flight: an LLM-flown Cessna 172 in a physics-based simulator.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5">
-          {/* AIDA */}
-          <div className="group relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-slate-800 dark:to-slate-800 rounded-2xl p-6 border border-teal-200 dark:border-slate-700 hover:shadow-xl hover:border-teal-400 dark:hover:border-teal-500 transition-all duration-300">
-            <div className="flex flex-col md:flex-row md:items-start gap-6">
-              <div className="flex-shrink-0">
-                <div className="h-16 w-16 bg-teal-100 dark:bg-teal-900/50 rounded-xl flex items-center justify-center text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform duration-300">
-                  <Brain size={32} />
-                </div>
+          <div className="mb-3">
+            <div className="flex justify-between items-baseline mb-1">
+              <div>
+                <h3 className="font-bold text-lg">M.S. Aerospace Engineering, Flight Dynamics &amp; Control</h3>
               </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="font-bold text-xl text-slate-900 dark:text-white">AIDA: LLM-Guided Flight</h3>
-                  <span className="px-2 py-0.5 text-xs font-medium bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300 rounded-full">Personal Research</span>
-                </div>
-                <p className="text-base text-slate-600 dark:text-slate-400 mb-4">
-                  In simulation, a Cessna 172 completed the full 31&nbsp;nm SN65→KHUT cross-country under natural-language command. A quantized model (Salesforce xLAM-2-8B) acts as a function-calling copilot, translating pilot intent into heading, altitude, and landing commands over WebSocket. The flight stack runs a CUDA 6-DOF model (RK4, ~577M steps/s), a 17-phase finite-state autopilot with residual-PPO corrections, entropy-modulated Control Barrier Functions for flight-envelope safety, and Bayesian intent inference.
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Python, CUDA C++, llama.cpp, PyTorch, Three.js, WebSocket</p>
-                <div className="flex flex-wrap items-center gap-5">
-                  <a href="https://www.youtube.com/watch?v=NKPKqAlc9Z4" target="_blank" rel="noreferrer" className="flex items-center text-teal-600 dark:text-teal-400 text-base font-medium hover:translate-x-1 transition-transform">
-                    <Play size={16} className="mr-2" /> Watch the flight
-                  </a>
-                  <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="flex items-center text-slate-600 dark:text-slate-300 text-base font-medium hover:translate-x-1 transition-transform">
-                    View on GitHub <ArrowRight size={16} className="ml-2" />
-                  </a>
-                </div>
-              </div>
+              <span className="text-sm text-slate-500 dark:text-slate-400">May 2024</span>
             </div>
+            <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
+              <li><strong>Coursework:</strong> Modern Flight Control System Design I, Advanced Flight Dynamics I, Neural Networks Modeling &amp; Control, Applied Jet Propulsion, and Guidance, Navigation &amp; Control.</li>
+              <li><strong>Project:</strong> <a href="#" onClick={(e) => openPdf(e, 'AcousticsAnalysisTFE731.pdf', 'Acoustic Analysis')} className="text-primary-600 dark:text-primary-400 hover:underline">Jet noise prediction model</a> (Python/MATLAB) for turbofan takeoff acoustics, validated against lab data.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="flex justify-between items-baseline mb-1">
+              <div>
+                <h3 className="font-bold text-lg">B.S. Aerospace Engineering</h3>
+              </div>
+              <span className="text-sm text-slate-500 dark:text-slate-400">May 2012</span>
+            </div>
+            <ul className="list-disc pl-4 mt-1 text-sm text-slate-800 dark:text-slate-300 space-y-1">
+              <li><strong>Capstone:</strong> <a href="#" onClick={(e) => openPdf(e, 'Final Report-PropShox.pdf', 'Udaan Aircraft')} className="text-primary-600 dark:text-primary-400 hover:underline">Udaan</a>: designed, built, and flew the aircraft, with wind-tunnel testing and propulsion integration.</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* PRINTABLE PORTFOLIO */}
-      <section className="hidden print:block print-portfolio">
-        <h2 className="text-2xl font-bold text-primary-600 border-b border-slate-200 pb-2 mb-4">Personal Research</h2>
-
-        <div className="print-portfolio-grid">
-          {/* AIDA */}
-          <div className="print-portfolio-card featured">
-            <h3>AIDA: LLM-Guided Flight <span className="badge">Personal Research</span></h3>
-            <p>An LLM flew a simulated Cessna 172 through a full cross-country (SN65→KHUT) by natural-language command, over a CUDA 6-DOF model with PPO-augmented control, Control Barrier Functions, and Bayesian intent inference.</p>
-            <p className="tech">Python, CUDA C++, llama.cpp, PyTorch, Three.js</p>
-          </div>
-        </div>
-
-        <div className="print-portfolio-url">
-          Interactive resume: <a href="https://kushkoirala.github.io">kushkoirala.github.io</a> &middot;{' '}
-          Flight demo: <a href="https://www.youtube.com/watch?v=NKPKqAlc9Z4">youtube.com/watch?v=NKPKqAlc9Z4</a>
-        </div>
+      {/* PERSONAL PROJECTS */}
+      <section className="mb-8 personal-projects">
+        <p className="text-sm text-slate-700 dark:text-slate-300">
+          Personal projects:{' '}
+          <a href="https://github.com/kushkoirala" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">github.com/kushkoirala</a>
+          {' '}(
+          <a href="https://github.com/kushkoirala/FlightMind" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">FlightMind</a>
+          {' and '}
+          <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">AIDA</a>
+          )
+        </p>
       </section>
 
       {/* MODAL */}
