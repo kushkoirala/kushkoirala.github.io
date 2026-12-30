@@ -16,6 +16,8 @@ function Viewer({ design }) {
   const [status, setStatus] = useState('wait');
   const [progress, setProgress] = useState(0);
   const [full, setFull] = useState(false);
+  const [pmiOn, setPmiOn] = useState(false);
+  const [pmi, setPmi] = useState(null);
   const frame = useRef(null);
   const latest = useRef(state);
 
@@ -25,8 +27,8 @@ function Viewer({ design }) {
     const start = () => import('./viewer.js').then(({ createViewer }) => {
       if (gone) return;
       api.current = createViewer(el, {
-        url: design.model, view: design.view, analyzedParts: design.analyzedParts,
-        onProgress: setProgress, onLoad: () => setStatus('ready'), onError: () => setStatus('error'),
+        url: design.model, view: design.view, analyzedParts: design.analyzedParts, pmiUrl: design.pmi,
+        onPmi: setPmi, onProgress: setProgress, onLoad: () => setStatus('ready'), onError: () => setStatus('error'),
       });
       api.current.set(latest.current);
     }).catch(() => { if (!gone) setStatus('error'); });
@@ -36,7 +38,16 @@ function Viewer({ design }) {
     return () => { gone = true; io.disconnect(); api.current?.dispose(); api.current = null; };
   }, [design]);
 
-  const change = (next) => { latest.current = next; set(next); api.current?.set(next); };
+  const change = (next) => {
+    const merged = design.pmi ? { ...next, pmi: Boolean(latest.current.pmi) } : next;
+    latest.current = merged; set(merged); api.current?.set(merged);
+  };
+  const togglePmi = () => {
+    const on = !pmiOn;
+    setPmiOn(on);
+    const merged = { ...latest.current, pmi: on };
+    latest.current = merged; set(merged); api.current?.set(merged);
+  };
   useEffect(() => {
     const onFs = () => setFull(Boolean(document.fullscreenElement) || frame.current?.classList.contains('oc-full'));
     document.addEventListener('fullscreenchange', onFs);
@@ -70,6 +81,7 @@ function Viewer({ design }) {
           const on = same(state, fromPreset(p, design));
           return <button key={p[0]} type="button" disabled={off} className={on ? 'on' : ''} aria-pressed={on} onClick={() => change(fromPreset(p, design))}>{p[0]}</button>;
         })}
+        {design.pmi && <button type="button" disabled={off} className={pmiOn ? 'on' : ''} aria-pressed={pmiOn} onClick={togglePmi}>PMI</button>}
         <span style={{ flex: 1 }} />
         <button type="button" disabled={off} aria-label="Zoom in" onClick={() => api.current.zoom(0.8)}><Plus size={14} /></button>
         <button type="button" disabled={off} aria-label="Zoom out" onClick={() => api.current.zoom(1.25)}><Minus size={14} /></button>
@@ -106,6 +118,34 @@ function Viewer({ design }) {
           </div>
         </div>
       </div>
+      {design.pmi && pmiOn && pmi && (
+        <div className="oc-pmi-panel">
+          <p className="oc-pmi-count">
+            {state.explode > 0.02
+              ? 'PMI labels are hidden while the model is exploded.'
+              : pmi.labels.length + ' labels on the model: ' + (pmi.counts?.shown_by_kind?.dimension || 0) + ' dimensions, ' + (pmi.counts?.shown_by_kind?.gdt || 0) + ' GD&T, ' + (pmi.counts?.shown_by_kind?.datum || 0) + ' datums.'}
+          </p>
+          {pmi.general?.length > 0 && (
+            <details>
+              <summary>Notes ({pmi.general.length})</summary>
+              <div className="oc-pmi-groups">
+                {[['joints', 'Joints'], ['notes', 'Notes']].map(([key, title]) => {
+                  const items = pmi.general.filter((g) => (g.group || 'notes') === key);
+                  return items.length > 0 && (
+                    <section key={key}>
+                      <h4>{title} ({items.length})</h4>
+                      <ul>{items.map((g) => {
+                        const m = g.text.match(/^((?:Open|Bonded|Brazed|Welded|Permanent|Keyed|Bolted|Vacuum brazed)[^.:]{0,40}[.:])\s+(.+)$/);
+                        return <li key={g.text}>{m ? <><strong>{m[1]}</strong> {m[2]}</> : g.text}</li>;
+                      })}</ul>
+                    </section>
+                  );
+                })}
+              </div>
+            </details>
+          )}
+        </div>
+      )}
     </div>
   );
 }
