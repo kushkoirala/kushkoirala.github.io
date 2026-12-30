@@ -83,7 +83,7 @@ function Notes() {
     </ul>
     <h4>Limits</h4>
     <ul>
-      <li>No attitude, tilt limit, terrain, noise or contact dynamics. See the <a href="/academic/mars-lander/">Mars lander</a> and <a href="/academic/mars-lander/pioneer/">Pioneer</a> pages.</li>
+      <li>No attitude, tilt limit, terrain, noise or contact dynamics. See the <a href="/projects/mars-lander/">Mars lander</a> and <a href="/projects/mars-lander/pioneer/">Pioneer</a> pages.</li>
       <li>Delivered thrust is assumed measured. An altimeter bias is invisible to guidance.</li>
       <li>The 24 m/s cross-range speed of the reference case is kept for every start.</li>
     </ul>

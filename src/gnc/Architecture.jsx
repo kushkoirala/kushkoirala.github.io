@@ -4,7 +4,7 @@ import { DIAGRAMS, isSite } from './architecture.js';
 import { sourceUrl, sourcesAvailable } from './source.js';
 import { SourceLinks } from './Instruments.jsx';
 
-const demo = (v) => { const [k, q] = v.split('?'); return '/academic/gnc/' + k + '/' + (q ? '?' + q : ''); };
+const demo = (v) => { const [k, q] = v.split('?'); return '/projects/gnc/' + k + '/' + (q ? '?' + q : ''); };
 const short = (p) => p.replace(/\/$/, '').split('/').pop() + (p.endsWith('/') ? '/' : '');
 
 // Orthogonal wires on the grid. Each returns a list of points.

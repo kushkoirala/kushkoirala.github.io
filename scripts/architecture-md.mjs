@@ -2,7 +2,7 @@
 import { DIAGRAMS, isSite } from '../src/gnc/architecture.js';
 import { SITE_REPO, SITE_BRANCH } from '../src/gnc/sourceConfig.js';
 
-const SITE = 'https://kushkoirala.github.io/academic/gnc/';
+const SITE = 'https://kushkoirala.github.io/projects/gnc/';
 const demo = (v) => { const [k, q] = v.split('?'); return SITE + k + '/' + (q ? '?' + q : ''); };
 const src = ([lang, p]) => '[' + lang + ' ' + p.replace('python/src/attitudekit/', '') + '](' + (isSite(p) ? SITE_REPO + '/blob/' + SITE_BRANCH + '/' + p : p) + ')';
 const q = (s) => s.replace(/"/g, "'").replace(/</g, '&lt;').replace(/>/g, '&gt;');

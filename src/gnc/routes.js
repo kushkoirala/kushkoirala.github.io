@@ -11,4 +11,4 @@ export const rooms = [
   ['verification', 'Verification', 'Verification', 'Wheel failure and commissioning campaigns, with stored validation results.', 'Verification'],
 ];
 export const route = (i) => 'gnc' + (rooms[i][0] ? '/' + rooms[i][0] : '');
-export const url = (key) => '/academic/gnc/' + (key ? key + '/' : '');
+export const url = (key) => '/projects/gnc/' + (key ? key + '/' : '');

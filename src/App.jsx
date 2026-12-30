@@ -75,6 +75,17 @@ function App() {
         <p className="text-base leading-relaxed text-slate-700 dark:text-slate-400 max-w-2xl">
           <strong>Aerospace Engineer &amp; Global Solution Architect at Dassault Systèmes.</strong> Building virtual twins of Aircrafts, Cars and AI Factories & operating agents inside those twins.
         </p>
+        <a
+          href="/projects/"
+          className="research-callout mt-4 flex items-center justify-between gap-4 rounded-xl border-2 border-primary-600 bg-primary-50 dark:bg-primary-900/30 px-5 py-3 text-primary-700 dark:text-primary-300 shadow-sm hover:bg-primary-100 dark:hover:bg-primary-900/50 transition print:mt-2 print:py-1 print:px-3 print:rounded-md print:shadow-none"
+        >
+          <span className="print:flex print:items-baseline print:gap-2">
+            <span className="block text-lg font-bold print:inline print:text-sm">Research &amp; projects:</span>
+            <span className="block text-sm text-slate-700 dark:text-slate-300 print:hidden">Interactive GNC and flight software lab, orbital compute satellites in 3D, graduate work.</span>
+            <span className="hidden print:inline text-sm">kushkoirala.github.io/projects</span>
+          </span>
+          <span aria-hidden="true" className="text-2xl font-bold print:hidden">&rarr;</span>
+        </a>
         <button onClick={() => window.print()} className="mt-4 px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded hover:bg-primary-700 transition print:hidden">
           Print Resume
         </button>
@@ -161,10 +172,10 @@ function App() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-1 mb-4">
           <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">Education</h2>
           <a
-            href="/academic/"
+            href="/projects/"
             className="education-academic-link inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 transition"
           >
-            Academic work <span aria-hidden="true">&rarr;</span>
+            Research &amp; projects <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
@@ -211,18 +222,6 @@ function App() {
         </div>
       </section>
 
-      {/* PERSONAL PROJECTS */}
-      <section className="mb-8 personal-projects">
-        <p className="text-sm text-slate-700 dark:text-slate-300">
-          Personal projects:{' '}
-          <a href="https://github.com/kushkoirala" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">github.com/kushkoirala</a>
-          {' '}(
-          <a href="https://github.com/kushkoirala/FlightMind" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">FlightMind</a>
-          {' and '}
-          <a href="https://github.com/kushkoirala/AIDA" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">AIDA</a>
-          )
-        </p>
-      </section>
 
       {/* MODAL */}
       <UniversalModal 
