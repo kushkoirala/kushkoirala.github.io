@@ -22,6 +22,14 @@
         var push = history.pushState;
         history.pushState = function () { push.apply(this, arguments); setTimeout(count, 50); };
         window.addEventListener('popstate', function () { setTimeout(count, 50); });
+        // One site-wide event per visitor; GoatCounter counts it once per session (8 h),
+        // so its total is the number of unique visitors across all pages.
+        (function uniq(n) {
+          if (window.goatcounter && window.goatcounter.count) {
+            if (window.goatcounter.filter && window.goatcounter.filter()) return;
+            window.goatcounter.count({ path: 'unique-visitor', title: 'Unique visitor (site-wide)', event: true });
+          } else if (n < 40) { setTimeout(function () { uniq(n + 1); }, 250); }
+        })(0);
       })();
     </script>
   </head>
