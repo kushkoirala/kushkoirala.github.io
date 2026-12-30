@@ -113,6 +113,7 @@ function Viewer({ design }) {
 export default function Design({ design }) {
   return (
     <>
+      {design.wip && <p className="oc-wip" role="note">{design.wip}</p>}
       <p className="text-base leading-relaxed mb-5 max-w-4xl">{design.intro}</p>
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px] items-start">
         <div className="min-w-0 print:hidden"><Viewer design={design} /></div>
@@ -126,7 +127,8 @@ export default function Design({ design }) {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{design.note}</p>
+          {design.saved && <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{design.saved}</p>}
+          <p className={(design.saved ? 'mt-2' : 'mt-4') + ' text-sm text-slate-500 dark:text-slate-400'}>{design.note}</p>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Built in a personal experimental tool.</p>
         </div>
       </div>
