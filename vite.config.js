@@ -9,11 +9,18 @@ import { SOURCE_REPO } from './src/gnc/sourceConfig.js'
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
 
 function academicRewrite() {
-  const rewrite = (req, _res, next) => {
+  const rewrite = (req, res, next) => {
     const url = req.url || ''
     const path = url.split('?')[0]
-    if (path === '/academic' || path === '/academic/' || (path.startsWith('/academic/') && !/\.[a-z0-9]+$/i.test(path))) {
-      const query = url.includes('?') ? url.slice(url.indexOf('?')) : ''
+    const query = url.includes('?') ? url.slice(url.indexOf('?')) : ''
+    if (path === '/academic' || path === '/academic.html' || path.indexOf('/academic/') === 0) {
+      const rest = path.replace(/^\/academic(\.html)?/, '')
+      res.statusCode = 302
+      res.setHeader('Location', '/projects' + (rest && rest !== '/' ? rest : '/') + query)
+      res.end()
+      return
+    }
+    if (path === '/projects' || path === '/projects/' || (path.startsWith('/projects/') && !/\.[a-z0-9]+$/i.test(path))) {
       req.url = '/academic.html' + query
     }
     next()

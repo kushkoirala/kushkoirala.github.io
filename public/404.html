@@ -7,13 +7,19 @@
     <script>
       (function () {
         var path = window.location.pathname.replace(/\/+$/, '') || '/';
-        if (path.indexOf('/academic/') === 0) {
-          var rest = path.slice('/academic/'.length);
-          window.location.replace('/academic/' + window.location.search + (rest ? '#/' + rest : ''));
+        // Old /academic/... links go to the same page under /projects/.
+        if (path === '/academic' || path === '/academic.html' || path === '/academic/index.html' || path.indexOf('/academic/') === 0) {
+          var rest = path.replace(/^\/academic(\.html)?/, '').replace(/^\/index\.html$/, '');
+          window.location.replace('/projects' + (rest || '/') + window.location.search + window.location.hash);
           return;
         }
-        if (path === '/academic' || path === '/academic.html' || path === '/academic/index.html') {
-          window.location.replace('/academic/' + window.location.search + window.location.hash);
+        if (path.indexOf('/projects/') === 0) {
+          var tail = path.slice('/projects/'.length);
+          window.location.replace('/projects/' + window.location.search + (tail ? '#/' + tail : ''));
+          return;
+        }
+        if (path === '/projects' || path === '/projects.html' || path === '/projects/index.html') {
+          window.location.replace('/projects/' + window.location.search + window.location.hash);
         }
       })();
     </script>

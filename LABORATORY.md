@@ -1,6 +1,6 @@
 # GNC demonstrator
 
-Interactive GNC pages under `/academic/gnc/`.
+Interactive GNC pages under `/projects/gnc/`.
 
 | Path | Role |
 |---|---|

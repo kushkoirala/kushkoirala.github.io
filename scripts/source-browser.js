@@ -8,7 +8,7 @@ const page = (title, body) => `<!doctype html><meta charset="utf-8"><meta name="
 <style>body{background:#0b1220;color:#dbe4f0;font:14px system-ui;margin:0;padding:16px 24px}a{color:#38bdf8;text-decoration:none}a:hover{text-decoration:underline}
 pre{background:#070c17;border:1px solid #263449;border-radius:8px;padding:12px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace}
 pre span{display:block}pre i{display:inline-block;width:4em;color:#64748b;font-style:normal;user-select:none}li{margin:4px 0;font-family:ui-monospace,monospace}small{color:#8fa0b8}</style>
-<p><a href="/academic/gnc/">← GNC demonstrator</a> <small>· local source preview</small></p>${body}`;
+<p><a href="/projects/gnc/">← GNC demonstrator</a> <small>· local source preview</small></p>${body}`;
 
 export function sourceBrowser(roots) {
   return (req, res, next) => {

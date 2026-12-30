@@ -2,32 +2,36 @@ import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { X, Sun, Moon, Github, ArrowLeft, Menu, ChevronLeft, ChevronRight, ZoomIn, Home, PanelLeftClose } from 'lucide-react';
 
 import { rooms, route } from './gnc/routes.js';
+import { designs } from './orbital/designs.js';
 const Laboratory = lazy(() => import('./gnc/Laboratory.jsx'));
+const Design = lazy(() => import('./orbital/Design.jsx'));
 
-/* Wiki-style academic work page. Each view has its own path under /academic/. */
+/* Wiki-style academic work page. Each view has its own path under /projects/. */
 
 const PROJECTS = [
-  { slug: 'flight-control', nav: 'Flight control', label: 'Flight control design', year: '2025', img: '/academic/flight-lqt.png', text: 'LQR, LQT, and finite-time optimal control of an unstable canard fighter.' },
-  { slug: 'mars-lander', nav: 'Mars descent', label: 'Mars lander powered descent', year: '2024', img: '/academic/mars-trajectory.png', text: 'Minimum-fuel Mars descent, solved with trapezoidal collocation.' },
-  { slug: 'mars-lander/pioneer', nav: 'Pioneer landing', label: 'Pioneer powered landing', year: '2026', img: '/academic/pioneer-landing-clip-poster.jpg', text: 'Continuation of the Mars descent: constrained guidance flown in a 6-DOF simulation.' },
-  { slug: 'aida', nav: 'AIDA', label: 'AIDA', year: '2025', img: '/academic/aida-structure.png', text: 'LLM co-pilot proposal, the AIDA simulation framework, and FlightMind.' },
-  { slug: 'jet-noise', nav: 'Jet noise', label: 'Turbofan takeoff jet noise', year: 'M.S. project', img: '/academic/acoustics-prf.png', text: 'Analytical TFE731-3 noise model compared with measured test data.' },
+  { slug: 'flight-control', nav: 'Flight control', label: 'Flight control design', year: '2025', img: '/projects/flight-lqt.png', text: 'LQR, LQT, and finite-time optimal control of an unstable canard fighter.' },
+  { slug: 'mars-lander', nav: 'Mars descent', label: 'Mars lander powered descent', year: '2024', img: '/projects/mars-trajectory.png', text: 'Minimum-fuel Mars descent, solved with trapezoidal collocation.' },
+  { slug: 'mars-lander/pioneer', nav: 'Pioneer landing', label: 'Pioneer powered landing', year: '2026', img: '/projects/pioneer-landing-clip-poster.jpg', text: 'Continuation of the Mars descent: constrained guidance flown in a 6-DOF simulation.' },
+  { slug: 'aida', nav: 'AIDA', label: 'AIDA', year: '2025', img: '/projects/aida-structure.png', text: 'LLM co-pilot proposal, the AIDA simulation framework, and FlightMind.' },
+  { slug: 'jet-noise', nav: 'Jet noise', label: 'Turbofan takeoff jet noise', year: 'M.S. project', img: '/projects/acoustics-prf.png', text: 'Analytical TFE731-3 noise model compared with measured test data.' },
 ].map((p) => ({ ...p, section: 'projects' }));
 const GNC = rooms.map(([, nav, label, text, group], i) => ({ slug: route(i), nav, label, text, group, year: '2026', section: 'gnc-demonstrator' }));
+const ORBITAL = designs.map((d) => ({ ...d, section: 'orbital-compute', fill: true }));
 
 // One structure drives the sidebar, the breadcrumb, the overview and previous/next.
 const SECTIONS = [
   { id: 'projects', label: 'Projects', groups: [{ label: '', pages: PROJECTS }] },
   { id: 'gnc-demonstrator', label: 'GNC demonstrator', groups: [...new Set(GNC.map((p) => p.group))].map((g) => ({ label: g, pages: GNC.filter((p) => p.group === g) })) },
+  { id: 'orbital-compute', label: 'Orbital compute', groups: [{ label: '', pages: ORBITAL }] },
 ];
-const PAGES = [{ slug: '', nav: 'Overview', label: 'Overview' }, ...PROJECTS, ...GNC];
+const PAGES = [{ slug: '', nav: 'Overview', label: 'Overview' }, ...PROJECTS, ...GNC, ...ORBITAL];
 
 const ORDER = PAGES.map((p) => p.slug);
-const hrefFor = (slug) => (slug ? '/academic/' + slug + '/' : '/academic/');
+const hrefFor = (slug) => (slug ? '/projects/' + slug + '/' : '/projects/');
 
 function slugFromLocation() {
   const hash = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '');
-  const path = window.location.pathname.replace(/^\/academic(\.html)?\/?/, '').replace(/\/+$/, '');
+  const path = window.location.pathname.replace(/^\/projects(\.html)?\/?/, '').replace(/\/+$/, '');
   const slug = path === 'index.html' ? '' : path;
   // Legacy hash routes; other hashes are anchors within the page.
   return !slug && hash && ORDER.includes(hash) ? hash : slug;
@@ -76,22 +80,15 @@ function PageTitle({ title, year }) {
 const cardCls = 'rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary-400 hover:shadow-sm transition';
 
 function Overview({ go }) {
-  const [projects, gnc] = SECTIONS;
-  const heading = (s) => <h3 id={s.id} className="scroll-mt-6 mb-4 text-xl font-semibold text-slate-800 dark:text-slate-100">{s.label}</h3>;
-  return (
-    <section className="academic-project">
-      <PageTitle title="Academic work" />
-      <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 mb-8">
-        Graduate work in flight dynamics, optimal control, and acoustics.
-      </p>
-      {heading(projects)}
+  const [projects, gnc, orbital] = SECTIONS;
+  const cards = (pages) => (
       <div className="grid gap-4 sm:grid-cols-2 mb-10">
-        {projects.groups[0].pages.map((p, i, all) => {
+        {pages.map((p, i, all) => {
             const last = i === all.length - 1 && all.length % 2 === 1;
             return (
           <a key={p.slug} href={hrefFor(p.slug)} onClick={(e) => go(e, p.slug)} className={'block p-3 ' + cardCls + (last ? ' sm:col-span-2 sm:grid sm:grid-cols-2 sm:items-center sm:gap-10' : '')}>
-            <div className={'aspect-[16/9] overflow-hidden rounded-lg bg-white border border-slate-100 dark:border-slate-700 mb-3 flex items-center justify-center' + (last ? ' sm:mb-0' : '')}>
-              <img src={p.img} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+            <div className={'aspect-[16/9] overflow-hidden rounded-lg ' + (p.fill ? 'bg-slate-900' : 'bg-white') + ' border border-slate-100 dark:border-slate-700 mb-3 flex items-center justify-center' + (last ? ' sm:mb-0' : '')}>
+              <img src={p.img} alt="" className={p.fill ? 'h-full w-full object-cover' : 'max-h-full max-w-full object-contain'} loading="lazy" />
             </div>
             <div>
             <div className="flex items-baseline justify-between gap-2">
@@ -104,6 +101,16 @@ function Overview({ go }) {
             );
           })}
       </div>
+  );
+  const heading = (s) => <h3 id={s.id} className="scroll-mt-6 mb-4 text-xl font-semibold text-slate-800 dark:text-slate-100">{s.label}</h3>;
+  return (
+    <section className="academic-project">
+      <PageTitle title="Research &amp; Projects" />
+      <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 mb-8">
+        Graduate work in flight dynamics, optimal control, and acoustics.
+      </p>
+      {heading(projects)}
+      {cards(projects.groups[0].pages)}
       {heading(gnc)}
       <div className="space-y-5">
         {gnc.groups.map((g) => (
@@ -123,6 +130,11 @@ function Overview({ go }) {
           </div>
         ))}
       </div>
+      <div className="mt-10">
+        {heading(orbital)}
+        <p className="-mt-2 mb-4 text-sm text-slate-500 dark:text-slate-400">Built in a personal experimental tool.</p>
+        {cards(orbital.groups[0].pages)}
+      </div>
     </section>
   );
 }
@@ -132,7 +144,7 @@ function FlightControl({ onEnlarge }) {
     <section className="academic-project">
       <PageTitle title="Flight control design" year="2025" />
       <Figure
-        src="/academic/flight-lqt.png"
+        src="/projects/flight-lqt.png"
         alt="LQT simulation tracking a 10 ft/s velocity reference, with angle of attack, pitch rate, pitch angle, and elevator deflection"
         caption="LQT tracking response."
         onEnlarge={onEnlarge}
@@ -157,7 +169,7 @@ function MarsLander({ go, onEnlarge }) {
     <section className="academic-project">
       <PageTitle title="Mars lander powered descent" year="2024" />
       <Figure
-        src="/academic/mars-trajectory.png"
+        src="/projects/mars-trajectory.png"
         alt="Altitude-constrained Mars lander trajectory in the X-Z plane; the path reaches the surface before the landing site and ends at the target"
         caption="Altitude-constrained trajectory without glide-slope or thrust-pointing limits; the path reaches the surface before the landing site."
         onEnlarge={onEnlarge}
@@ -211,9 +223,9 @@ function Pioneer({ go, onEnlarge }) {
       </p>
 
       <Figure
-        src="/academic/mars-coursework-resolved.png"
+        src="/projects/mars-coursework-resolved.png"
         alt="Three solutions of the coursework minimum-fuel descent: with no path constraint the path dips to −234 m; with altitude at or above zero it stays above the surface; with the 4 degree glide slope it stays inside the glide cone"
-        mobileSrc="/academic/mars-coursework-resolved-mobile.png"
+        mobileSrc="/projects/mars-coursework-resolved-mobile.png"
         caption="Coursework lander (1,905 kg), re-solved with the 4° glide-slope constraint."
         onEnlarge={onEnlarge}
         className="mb-8"
@@ -221,7 +233,7 @@ function Pioneer({ go, onEnlarge }) {
 
       <div className="hidden sm:block mb-8">
         <Figure
-          src="/academic/pioneer-descent.png"
+          src="/projects/pioneer-descent.png"
           alt="Pioneer descent: altitude versus time from 2,000 m to touchdown at 78.9 s, and guidance thrust tilt held within the 12 degree limit, with flown body tilt"
           caption="Pioneer (240 t): 6-DOF descent and landing, with thrust tilt against the 12° guidance limit."
           onEnlarge={onEnlarge}
@@ -229,13 +241,13 @@ function Pioneer({ go, onEnlarge }) {
       </div>
       <div className="sm:hidden space-y-5 mb-8">
         <Figure
-          src="/academic/pioneer-altitude-mobile.png"
+          src="/projects/pioneer-altitude-mobile.png"
           alt="Pioneer descent: altitude versus time from 2,000 m to touchdown at 78.9 s"
           caption="Pioneer (240 t): 6-DOF descent and landing."
           onEnlarge={onEnlarge}
         />
         <Figure
-          src="/academic/pioneer-tilt-mobile.png"
+          src="/projects/pioneer-tilt-mobile.png"
           alt="Guidance thrust tilt held within the 12 degree limit, with flown body tilt"
           caption="Thrust tilt against the 12° guidance limit."
           onEnlarge={onEnlarge}
@@ -244,7 +256,7 @@ function Pioneer({ go, onEnlarge }) {
 
       <div className="grid gap-6 sm:grid-cols-2 sm:items-start mb-6">
         <Figure
-          src="/academic/pioneer-lander.png"
+          src="/projects/pioneer-lander.png"
           alt="Pioneer lander with landing legs deployed"
           caption="Pioneer lander."
           onEnlarge={onEnlarge}
@@ -253,8 +265,8 @@ function Pioneer({ go, onEnlarge }) {
         <figure className="academic-figure">
           <video
             className="block h-[340px] sm:h-[420px] w-auto max-w-full mx-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-black"
-            src="/academic/pioneer-landing-clip.mp4"
-            poster="/academic/pioneer-landing-clip-poster.jpg"
+            src="/projects/pioneer-landing-clip.mp4"
+            poster="/projects/pioneer-landing-clip-poster.jpg"
             controls
             muted
             loop
@@ -287,7 +299,7 @@ function Aida({ onEnlarge }) {
     <section className="academic-project">
       <PageTitle title="AIDA" year="2025" />
       <Figure
-        src="/academic/aida-structure.png"
+        src="/projects/aida-structure.png"
         alt="AIDA conceptual structure: interface, AI, retrieval and validation, decision engine, and flight-control interface"
         caption="AIDA proposal architecture."
         onEnlarge={onEnlarge}
@@ -317,7 +329,7 @@ function JetNoise({ onEnlarge }) {
     <section className="academic-project">
       <PageTitle title="Turbofan takeoff jet noise" year="M.S. project" />
       <Figure
-        src="/academic/acoustics-prf.png"
+        src="/projects/acoustics-prf.png"
         alt="Bar chart of analytical sound intensity in dB versus fan pressure ratio from 1.5 to 2.0"
         caption="Predicted noise versus fan pressure ratio."
         onEnlarge={onEnlarge}
@@ -364,7 +376,7 @@ function Sidebar({ slug, go }) {
     );
   };
   return (
-    <nav aria-label="Academic work">
+    <nav aria-label="Research &amp; Projects">
       {item(PAGES[0], <Home size={15} className="shrink-0" />)}
       {SECTIONS.map((s) => {
         const open = isOpen(s.id);
@@ -422,7 +434,7 @@ function AcademicWork() {
   const page = PAGES.find((p) => p.slug === slug);
 
   useEffect(() => {
-    document.title = page && page.slug ? page.label + ' - Academic Work - Kushal Koirala' : 'Kushal Koirala - Academic Work';
+    document.title = page && page.slug ? page.label + ' - Research & Projects - Kushal Koirala' : 'Kushal Koirala - Research & Projects';
   }, [page]);
 
   useEffect(() => {
@@ -458,7 +470,7 @@ function AcademicWork() {
     body = (
       <section>
         <PageTitle title="Page not found" />
-        <p className="text-base"><a href="/academic/" onClick={(e) => go(e, '')} className={linkCls}>Back to academic work</a></p>
+        <p className="text-base"><a href="/projects/" onClick={(e) => go(e, '')} className={linkCls}>Back to Research &amp; Projects</a></p>
       </section>
     );
   } else if (slug === '') body = <Overview go={go} />;
@@ -474,8 +486,16 @@ function AcademicWork() {
       </Suspense>
     </section>
   );
+  else if (page.section === 'orbital-compute') body = (
+    <section className="academic-project">
+      <PageTitle title={page.label} year={page.year} />
+      <Suspense fallback={<p className="text-sm text-slate-500">Loading…</p>}>
+        <Design key={slug} design={page} />
+      </Suspense>
+    </section>
+  );
   else body = <JetNoise onEnlarge={onEnlarge} />;
-  const wide = Boolean(page && page.section === 'gnc-demonstrator');
+  const wide = Boolean(page && (page.section === 'gnc-demonstrator' || page.section === 'orbital-compute'));
   const section = page && SECTIONS.find((s) => s.id === page.section);
   const docked = !(wide && treeHidden);
   const chip = 'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition whitespace-nowrap ';
@@ -493,12 +513,12 @@ function AcademicWork() {
                 <li><a href="/" className={chipPlain}><ArrowLeft size={15} /> Resume</a></li>
                 <li className="flex items-center gap-2">
                   {sep}
-                  <a href="/academic/" onClick={(e) => go(e, '')} aria-current={slug === '' ? 'page' : undefined} className={chipHome}><Home size={15} /> Academic work</a>
+                  <a href="/projects/" onClick={(e) => go(e, '')} aria-current={slug === '' ? 'page' : undefined} className={chipHome}><Home size={15} /> Research &amp; Projects</a>
                 </li>
                 {section && (
                   <li className="flex items-center gap-2 max-sm:order-1">
                     <span className="hidden sm:inline">{sep}</span>
-                    <a href={'/academic/#' + section.id} onClick={(e) => go(e, '', section.id)} className={'font-medium whitespace-nowrap ' + linkCls}>{section.label}</a>
+                    <a href={'/projects/#' + section.id} onClick={(e) => go(e, '', section.id)} className={'font-medium whitespace-nowrap ' + linkCls}>{section.label}</a>
                   </li>
                 )}
                 {slug !== '' && (
@@ -569,7 +589,7 @@ function AcademicWork() {
             )}
 
             <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500 dark:text-slate-400 print:hidden">
-              {slug !== '' && <a href="/academic/" onClick={(e) => go(e, '')} className={linkCls}>Back to academic work</a>}
+              {slug !== '' && <a href="/projects/" onClick={(e) => go(e, '')} className={linkCls}>Back to Research &amp; Projects</a>}
               <a href="/" className={linkCls}>Back to resume</a>
             </p>
           </main>
