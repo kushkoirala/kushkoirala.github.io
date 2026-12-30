@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { X, Sun, Moon, Github, ArrowLeft, Menu, ChevronLeft, ChevronRight, ZoomIn, Home, PanelLeftClose } from 'lucide-react';
 
 import { rooms, route } from './gnc/routes.js';
@@ -11,7 +11,7 @@ const Design = lazy(() => import('./orbital/Design.jsx'));
 const PROJECTS = [
   { slug: 'flight-control', nav: 'Flight control', label: 'Flight control design', year: '2025', img: '/projects/flight-lqt.png', text: 'LQR, LQT, and finite-time optimal control of an unstable canard fighter.' },
   { slug: 'mars-lander', nav: 'Mars descent', label: 'Mars lander powered descent', year: '2024', img: '/projects/mars-trajectory.png', text: 'Minimum-fuel Mars descent, solved with trapezoidal collocation.' },
-  { slug: 'mars-lander/pioneer', nav: 'Pioneer landing', label: 'Pioneer powered landing', year: '2026', img: '/projects/pioneer-landing-clip-poster.jpg', text: 'Continuation of the Mars descent: constrained guidance flown in a 6-DOF simulation.' },
+  { slug: 'mars-lander/pioneer', nav: 'Pioneer landing', label: 'Pioneer powered landing', year: '2026', img: '/projects/pioneer-landing-full-poster.jpg', text: 'Continuation of the Mars descent: constrained guidance flown in a 6-DOF simulation.' },
   { slug: 'aida', nav: 'AIDA', label: 'AIDA', year: '2025', img: '/projects/aida-structure.png', text: 'LLM co-pilot proposal, the AIDA simulation framework, and FlightMind.' },
   { slug: 'jet-noise', nav: 'Jet noise', label: 'Turbofan takeoff jet noise', year: 'M.S. project', img: '/projects/acoustics-prf.png', text: 'Analytical TFE731-3 noise model compared with measured test data.' },
 ].map((p) => ({ ...p, section: 'projects' }));
@@ -199,6 +199,120 @@ function MarsLander({ go, onEnlarge }) {
   );
 }
 
+function PioneerVideo() {
+  const videoRef = useRef(null);
+  const [data, setData] = useState(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 639px)');
+    const controller = new AbortController();
+    let loaded = false;
+    const load = () => {
+      if (!media.matches || loaded) return;
+      loaded = true;
+      fetch('/projects/pioneer-landing-full-telemetry.json', { signal: controller.signal })
+        .then((r) => {
+          if (!r.ok) throw new Error('Pioneer telemetry unavailable');
+          return r.json();
+        })
+        .then((d) => setData(d))
+        .catch(() => { loaded = false; });
+    };
+    load();
+    media.addEventListener('change', load);
+    return () => {
+      controller.abort();
+      media.removeEventListener('change', load);
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !data) return undefined;
+    let frame = 0;
+    const update = () => {
+      setIndex(Math.min(data.rows.length - 1, Math.max(0, Math.floor(video.currentTime * data.fps + 1e-4))));
+    };
+    const tick = () => {
+      update();
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      cancelAnimationFrame(frame);
+      tick();
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      update();
+    };
+    const events = ['timeupdate', 'seeked', 'loadedmetadata'];
+    events.forEach((e) => video.addEventListener(e, update));
+    video.addEventListener('play', start);
+    video.addEventListener('pause', stop);
+    video.addEventListener('ended', stop);
+    update();
+    if (!video.paused) start();
+    return () => {
+      cancelAnimationFrame(frame);
+      events.forEach((e) => video.removeEventListener(e, update));
+      video.removeEventListener('play', start);
+      video.removeEventListener('pause', stop);
+      video.removeEventListener('ended', stop);
+    };
+  }, [data]);
+
+  const row = data?.rows[index];
+  let items = [];
+  let status = '';
+  if (row) {
+    const [t, altitude, vertical, horizontal, thrust, throttle, fuel, mass, guidanceTilt, bodyTilt, rate] = row;
+    const phase = data.phases.reduce((current, entry) => (entry[0] <= index ? entry[1] : current), 0);
+    status = data.phaseNames[phase] + ' · ' + (rate === 1 ? '1× real time' : rate + '× speed');
+    items = [
+      ['Simulation time', t.toFixed(1) + ' s'],
+      ['Altitude', altitude.toLocaleString('en-US', { maximumFractionDigits: altitude >= 10 ? 0 : 2, minimumFractionDigits: altitude >= 10 ? 0 : 2 }) + ' m'],
+      ['Vertical speed', Math.abs(vertical).toFixed(Math.abs(vertical) < 10 ? 2 : 1) + ' m/s ' + (vertical < -0.005 ? 'down' : vertical > 0.005 ? 'up' : '')],
+      ['Horizontal speed', horizontal.toFixed(horizontal < 10 ? 2 : 1) + ' m/s'],
+      ['Thrust / throttle', Math.round(thrust).toLocaleString('en-US') + ' kN / ' + Math.round(throttle) + '%'],
+      ['Propellant used', fuel.toFixed(1) + ' t (mass ' + mass.toFixed(1) + ' t)'],
+      ['Guidance thrust tilt', guidanceTilt === null ? 'Guidance ended' : guidanceTilt.toFixed(1) + '° (limit 12°)'],
+      ['Vehicle body tilt', bodyTilt.toFixed(1) + '°'],
+    ];
+  }
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className="block w-full h-auto aspect-video rounded-lg border border-slate-200 dark:border-slate-700 bg-black"
+        src="/projects/pioneer-landing-full.mp4"
+        poster="/projects/pioneer-landing-full-poster.jpg"
+        width="1920"
+        height="1080"
+        controls
+        muted
+        playsInline
+        preload="metadata"
+        aria-label="Pioneer full powered descent, leg deployment, and touchdown, with synchronized telemetry"
+      />
+      {row && (
+        <div className="sm:hidden mt-2 rounded-lg border border-slate-200 dark:border-slate-700 p-3 text-slate-800 dark:text-slate-100" data-testid="pioneer-mobile-telemetry">
+          <div className="text-sm font-semibold mb-2">{status}</div>
+          <dl className="grid grid-cols-2 gap-x-3 gap-y-2">
+            {items.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs text-slate-600 dark:text-slate-400">{label}</dt>
+                <dd className="text-sm font-semibold tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </>
+  );
+}
+
 function Pioneer({ go, onEnlarge }) {
   return (
     <section className="academic-project">
@@ -254,28 +368,19 @@ function Pioneer({ go, onEnlarge }) {
         />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 sm:items-start mb-6">
+      <div className="space-y-8 mb-6">
         <Figure
           src="/projects/pioneer-lander.png"
           alt="Pioneer lander with landing legs deployed"
           caption="Pioneer lander."
           onEnlarge={onEnlarge}
+          className="w-fit max-w-full mx-auto text-center"
           imgClassName="!w-auto !h-[340px] sm:!h-[420px] max-w-full mx-auto object-contain"
         />
-        <figure className="academic-figure">
-          <video
-            className="block h-[340px] sm:h-[420px] w-auto max-w-full mx-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-black"
-            src="/projects/pioneer-landing-clip.mp4"
-            poster="/projects/pioneer-landing-clip-poster.jpg"
-            controls
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Pioneer powered descent, leg deployment, and touchdown"
-          />
-          <figcaption className="mt-2 text-sm text-slate-600 dark:text-slate-400 text-center">
-            Pioneer descent and touchdown, from the recorded simulation (2.3× speed).
+        <figure className="academic-figure w-full">
+          <PioneerVideo />
+          <figcaption className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Full Pioneer descent from 2,000 m to touchdown at 78.9 s, with recorded telemetry. Playback varies between 1× (real time) and 4×, as shown on screen.
           </figcaption>
         </figure>
       </div>
