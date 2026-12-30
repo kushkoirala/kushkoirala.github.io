@@ -7,6 +7,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kushal Koirala - Interactive Resume</title>
+    <!-- GoatCounter: privacy-friendly page view counts (no cookies) -->
+    <script data-goatcounter="https://kushkoirala.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script>
+      (function () {
+        var last = location.pathname;
+        function count() {
+          if (location.pathname === last) return;
+          last = location.pathname;
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: location.pathname + location.search, title: document.title });
+          }
+        }
+        var push = history.pushState;
+        history.pushState = function () { push.apply(this, arguments); setTimeout(count, 50); };
+        window.addEventListener('popstate', function () { setTimeout(count, 50); });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
