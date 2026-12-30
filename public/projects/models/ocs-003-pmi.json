@@ -1,0 +1,743 @@
+{
+ "model": "OCS-003",
+ "version": 20,
+ "saved_ct": "2026-12-30 14:19:08",
+ "frame": "CAD millimetres, Z up. Web model: (x, z, -y) / 1000.",
+ "labels": [
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -123.51,
+    0.51,
+    19.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-1"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -123.51,
+    0.51,
+    19.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-2"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -125.86,
+    -0.03,
+    11.03
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-3"
+  },
+  {
+   "kind": "datum",
+   "text": "B",
+   "datum": "B",
+   "anchor": [
+    -126.0,
+    -69.5,
+    11.37
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-4"
+  },
+  {
+   "kind": "datum",
+   "text": "C",
+   "datum": "C",
+   "anchor": [
+    -28.8,
+    0.0,
+    11.37
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-5"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -125.86,
+    -0.03,
+    11.03
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-6"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⌖",
+   "characteristic": "position",
+   "text": "⌖ ⌀0.04 A B C",
+   "anchor": [
+    -105.9,
+    -50.4,
+    11.37
+   ],
+   "group": "part",
+   "count": 18,
+   "id": "pmi-7"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.7 ±0.01 mm",
+   "anchor": [
+    -125.86,
+    -0.03,
+    11.03
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-8"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    0.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-9"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -126.0,
+    0.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-10"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -126.0,
+    0.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-11"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    0.0,
+    10.55
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-12"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -126.0,
+    0.0,
+    10.55
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-13"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.45 ±0.01 mm",
+   "anchor": [
+    -126.0,
+    0.0,
+    10.55
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-14"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    0.0,
+    11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-15"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.005",
+   "anchor": [
+    -126.0,
+    0.0,
+    11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-16"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.025 ±0.005 mm",
+   "anchor": [
+    -126.0,
+    0.0,
+    11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-17"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -119.68,
+    -0.0,
+    11.72
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-18"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.005",
+   "anchor": [
+    -119.68,
+    -0.0,
+    11.72
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-19"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.025 ±0.005 mm",
+   "anchor": [
+    -119.68,
+    -0.0,
+    11.72
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-20"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-21"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.01",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-22"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-23"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-24"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.01",
+   "anchor": [
+    -126.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-25"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -126.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-26"
+  }
+ ],
+ "general": [
+  {
+   "group": "joints",
+   "text": "Bonded closure of the front edge controller cold back. Adhesive, cure and leak test are open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded closure of the rear edge controller cold back. Adhesive, cure and leak test are open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The front and rear manifolds lie against the guide rails at all 28 rail ends. No joining method is stated and no holes are shared.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The 27 branch reaction bridges bear on the manifolds. Each bridge is screwed to its rail and receiver inside its deck; the bearing on the manifold has no stated method or preload.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Each converter thermal land lies on a shear web, 27 places a side. Interface material, contact pressure and retention are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The continuous DC bars sit in their dual channel insulators and the converters land on the bars. Bar retention, contact hardware and contact force are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The edge controllers lie against the shear webs. No fastening or bond is stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The edge switches lie on the edge controllers. No fastening or bond is stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The 54 header branches enter the manifold sockets. Seal type and retention are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The wide end closures on the manifolds have no stated weld, braze or seal.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The 27 slot signal midplane meets the 54 V terminal partitions at every slot. Support and retention of the midplane are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Each edge case cover has 8 holes sized for M2.5 screws into the edge controller and carries no screws.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Six 5.5 mm lines run through all the north guide rails along the stack and are empty. Their purpose (tie rods, alignment or handling) is not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Vacuum brazed joint. Cover A is brazed to the milled body all round and along the web between supply and return, aluminium silicon foil 0.1 mm.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Brazed socket joint, 5 mm deep on 22 mm diameter, filler ring placed at the mouth, same furnace cycle as the cover.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Permanent fluid joint, tube end on the converter manifold, 22 mm outside and 18 mm bore. Made on the bench with the circuit module.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Permanent fluid joint, distributor riser on the board manifold, 48 x 76 mm face with a 4 mm web between the two galleries.",
+   "count": 2
+  },
+  {
+   "group": "joints",
+   "text": "Vacuum brazed joint. Cover B is brazed to the milled body all round and along the web between supply and return, aluminium silicon foil 0.1 mm.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. The 48 V contact block fills the opening of bay 3 in the edge controller. Adhesive, cure and pull test open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Each fixed rail contact sits over its full 4.5 mm length in a seat of the passage guide. Adhesive and retention force open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Brazed joint. Lid closes the ten milled passes of the converter cold plate. Bond plane assumed continuous. Leak and proof checks open.",
+   "count": 7
+  },
+  {
+   "group": "joints",
+   "text": "Welded joint. Supply and return branch stubs on the cold plate ports. Weld procedure open.",
+   "count": 14
+  },
+  {
+   "group": "joints",
+   "text": "Pressure contact, not a fixed joint. Supply link toe on the keyed blade terminal. Check contact pressure and resistance; contact force unverified.",
+   "count": 7
+  },
+  {
+   "group": "joints",
+   "text": "Pressure contact, not a fixed joint. Return link toe on the keyed blade terminal. Check contact pressure and resistance; contact force unverified.",
+   "count": 7
+  },
+  {
+   "group": "joints",
+   "text": "Separable sealed mate. Supply and return probe seals in the high flow receiver; both valves close before the seal leaves.",
+   "count": 14
+  },
+  {
+   "group": "joints",
+   "text": "Blind mate, separable. Optical blade receptacle to the fixed optical turn. Termination geometry provisional.",
+   "count": 10
+  },
+  {
+   "group": "joints",
+   "text": "Sliding fit. Blade tray edges run in the slot of the guide rail (0.4 mm nominal side play). Held by the conical locks and pilots, no fixed joint.",
+   "count": 10
+  },
+  {
+   "group": "joints",
+   "text": "Sliding fit. Blade board edges run in the slot of the guide rail (0.4 mm nominal side play). Held by the conical locks and pilots, no fixed joint.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Threaded retainers. Plunger capture glands in the rail bonnets. They keep the conical locks captive. Thread and staking open.",
+   "count": 14
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, provisional. Dual passage guide on the outer face of the rail.",
+   "count": 8
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Split jacket cradles on the ladder carrier. Nominal line contact to the jacket. Material, adhesion and jacket pressure open.",
+   "count": 9
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joints. Inlet sleeve on the fiber jacket and guide release sleeve. Pull test open.",
+   "count": 18
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Plug tabs on the nine port plug carrier. Alignment compliance open.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Bolted joint, made in the parent assembly. Guard lies on the ladder carrier. Twelve hole pairs, all used.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Slot plate to metering foil across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Metering foil to distributor lands across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. Probe spigot, 19 mm by 2.8 mm, in the 19.1 mm by 3 mm socket of the distribution block; the probe heel seats on the block face.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V supply bar meets the underside of the keyed supply terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V return bar meets the underside of the keyed return terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Keyed joint. Both copper terminals are keyed into the insulating contact carrier. Board tie-down, retention and spring preload are open.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Brazed joint. Cover to crossflow core around the passages. Braze alloy, cycle, proof and leak checks are open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Brazed joint. Distribution block to the two cover risers. Braze and weld distortion open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Welded closures of the two drill starts. Joint design and proof open.",
+   "count": 2
+  },
+  {
+   "group": "joints",
+   "text": "Trial 25 micrometre final joint matching 132 slot openings. Zero nominal mask setback. Inspect migration and leakage before use.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Trial 25 micrometre final joint on distributor lands. Mask must reproduce isolated feed and drain. Validate wetting and electrical isolation separately.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "All 120 enclosure screws are ISO 4762 M3 class 8.8 into DIN 8140 wire inserts at 1.63 N m, for a plain dry joint.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Coolant pressure basis, from terrestrial liquid to chip cooling loops: fluid PG25, maximum operating pressure 0.4 MPa, proof 1.2 MPa with no leak or permanent set, burst above 2.0 MPa.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open item. The feedthrough holds one 12 fibre ferrule for SMN on each side. No SMN source is modelled in the edge controllers.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "The low output of every turn block feeds the odd path and bank column 98, the high output the even path and bank column 166, on both sides and all decks.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "54 V sharing. The deck feeds the two keyed terminals on interface board B. Two copper bars under the tray take it to both modules: full blade current from the feet to the posts of module B, half across to module A.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Data cross-connection. One flex circuit under the tray joins each interface board to both modules, four point to point links, so either module reaches both network planes and neither link passes through the other module.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Every screw is driven from the cold plate side. Order: tray; bars with film, link flex with contact blocks and clamp plates held from below in a fixture; boards; M4 post screws and M3 link screws; foot joints; cold plate stack; clamps.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Break sharp edges 0.2 to 0.5 mm unless a radius or chamfer is drawn.",
+   "count": 98
+  },
+  {
+   "group": "notes",
+   "text": "Coolant PG25. Maximum operating pressure 0.4 MPa, proof 1.2 MPa, burst above 2.0 MPa.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Carries the two superchip module boards and the two interface boards, each in its own pocket, flush with the tray top.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Floor openings: four round windows for the 54 V posts and two square windows for the bar feet (1 mm clear all round, insulating bushes not shown), four windows for the link contact blocks, eight M3 clearance holes for the link clamp screws.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "2.550 mm seat depth, 0.060 mm perimeter clearance per side. Inspect from chip-side land. Trial 0.010 mm depth tolerance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "738 feeds and 738 returns. Inspect total pattern against the mating slot plate. Trial feed diameter variation ±0.010 mm.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "0.050 mm nominal clearance per pocket side. Fixture each insert independently. Verify continuous perimeter joint and registration before use.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Inspect 132 slots before joining. Check 0.31 mm terminal land. No filler intrusion into the active channels.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "397 grooves at 0.130 mm pitch. No bond allowance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "320 grooves at 0.130 mm pitch. Inspect channel width, remaining wall and fin continuity. No bond allowance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "54 V supply bar of the compute blade, under the tray. The foot rises through tray and interface board B to the keyed supply terminal; each module board is bolted to a post boss through a tray window.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "First sizing. Section 34.7 mm2 from the foot to the posts of module B, 26.4 mm2 across to module A.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Insulating coat on every face except the foot top and the post tops; contact faces plated. Process open.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "54 V return bar of the compute blade, under the tray. The foot rises through tray and interface board B to the keyed return terminal; each module board is bolted to a post boss through a tray window.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "PEEK film, 0.2 mm, on the top faces of the two 54 V bus bars: it keeps the bars off the tray and off the link flex that crosses them.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the flex circuit that joins each interface board to both superchip modules: four point to point links, about 60 mm to the module of the same side and about 200 mm to the other.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: compression contact block between the link flex and a board, seated in a tray window and loaded by the two clamp screws beside it.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Backing plate under a link flex pad. Two wire inserts M3 by 3 mm, flush with the underside, take the clamp screws that come down through board, tray and flex, so the contact block between flex and board is loaded evenly.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the board of one superchip module: one CPU, two GPUs, memory, regulators, a system drive, a management controller and the module's own NVLink contacts.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: one M.2 2242 solid state drive for a superchip module, for the boot image and local data.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Board-area reservation for the management controller of one superchip module: power sequencing, telemetry, watchdog and the root of trust, alive on standby power when the host is off.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the blade-level interface board of network plane A: network interface, optical port and the 54 V contacts of that side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the blade-level interface board of network plane B: network interface, optical port and the 54 V contacts of that side.",
+   "count": 1
+  }
+ ],
+ "counts": {
+  "exported": {
+   "notes": 303,
+   "datums": 10,
+   "tolerances": 26,
+   "dimensions": 7
+  },
+  "shown_labels": 26,
+  "shown_by_kind": {
+   "datum": 10,
+   "gdt": 9,
+   "dimension": 7
+  },
+  "general_notes": 75,
+  "listed_joints": 45,
+  "listed_notes": 30,
+  "dropped": 0
+ }
+}

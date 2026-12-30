@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /** Orbit viewer for a GLB split into subsystem groups. Renders only when something changes. */
-export function createViewer(host, { url, view, analyzedParts, onProgress, onLoad, onError }) {
+export function createViewer(host, { url, view, analyzedParts, pmiUrl, onPmi, onProgress, onLoad, onError }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -54,6 +54,7 @@ export function createViewer(host, { url, view, analyzedParts, onProgress, onLoa
     }
     renderer.render(scene, camera);
     updateLabels();
+    updatePmi();
     if (more) request();
   }
   function request() { if (!frame && !dead) frame = requestAnimationFrame(draw); }
@@ -107,6 +108,168 @@ export function createViewer(host, { url, view, analyzedParts, onProgress, onLoa
       line.style.transform = 'translate(' + lx + 'px,' + ly + 'px) rotate(' + Math.atan2(dy, dx) + 'rad)';
     }
   }
+
+  // PMI overlay. Loaded only when the page asks for it, and off until the PMI button is pressed.
+  const pmiLayer = document.createElement('div');
+  pmiLayer.className = 'oc-pmi'; pmiLayer.hidden = true;
+  host.appendChild(pmiLayer);
+  let pmiItems = [], pmiData = null, pmiWanted = false, pmiRay = new THREE.Raycaster();
+  pmiRay.firstHitOnly = true;
+  const cadPoint = (a) => new THREE.Vector3(a[0] / 1000, a[2] / 1000, -a[1] / 1000);
+  function pmiContent(item, lab) {
+    const el = item.el;
+    if (lab.kind === 'datum') {
+      const box = document.createElement('b');
+      box.className = 'oc-pmi-datum';
+      box.textContent = lab.datum || lab.text;
+      el.appendChild(box);
+      return;
+    }
+    if (lab.kind === 'gdt') {
+      const frame = document.createElement('span');
+      frame.className = 'oc-pmi-fcf';
+      const bits = (lab.text || '').split(' ').filter(Boolean);
+      for (const bit of bits) {
+        const cell = document.createElement('i');
+        cell.textContent = bit;
+        frame.appendChild(cell);
+      }
+      el.appendChild(frame);
+      if (lab.count > 1) {
+        const n = document.createElement('em');
+        n.textContent = '×' + lab.count;
+        el.appendChild(n);
+      }
+      return;
+    }
+    el.textContent = lab.text;
+  }
+  function buildPmi(data) {
+    pmiData = data;
+    pmiLayer.replaceChildren();
+    pmiItems = [];
+    for (const lab of (data.labels || []).filter((l) => l.kind === 'datum' || l.kind === 'gdt' || l.kind === 'dimension')) {
+      const line = document.createElement('i'); line.className = 'oc-pmi-line';
+      const dot = document.createElement('i'); dot.className = 'oc-pmi-dot';
+      const el = document.createElement('span'); el.className = 'oc-pmi-label oc-pmi-' + lab.kind;
+      pmiContent({ el }, lab);
+      pmiLayer.append(line, dot, el);
+      pmiItems.push({ lab, line, dot, el, point: cadPoint(lab.anchor) });
+    }
+    updatePmi();
+  }
+  function visibleMeshes() {
+    const out = [];
+    if (!model) return out;
+    model.traverse((o) => {
+      if (!o.isMesh) return;
+      let p = o, vis = true;
+      while (p) { if (!p.visible) vis = false; p = p.parent; }
+      if (vis) out.push(o);
+    });
+    return out;
+  }
+  function anchorHidden(world, targets) {
+    if (state.cut > 0 && plane.distanceToPoint(world) < -0.0005) return true;
+    const dir = world.clone().sub(camera.position);
+    const dist = dir.length();
+    if (dist < 1e-6) return false;
+    dir.multiplyScalar(1 / dist);
+    pmiRay.set(camera.position, dir);
+    pmiRay.near = 0;
+    pmiRay.far = Math.max(0, dist - 0.012);
+    const hits = pmiRay.intersectObjects(targets, false);
+    return hits.length > 0 && hits[0].distance < dist - 0.012;
+  }
+  function updatePmi() {
+    const on = Boolean(state.pmi && pmiData && model && state.explode < 0.02);
+    pmiLayer.hidden = !on;
+    if (!on) return;
+    camera.updateMatrixWorld();
+    model.updateMatrixWorld(true);
+    const w = host.clientWidth, h = host.clientHeight;
+    const targets = visibleMeshes();
+    const candidates = [];
+    for (const it of pmiItems) {
+      const world = it.point.clone();
+      const p = world.clone().project(camera);
+      let visible = Math.abs(p.z) <= 1 && p.x >= -1.2 && p.x <= 1.2 && p.y >= -1.2 && p.y <= 1.2;
+      const behind = visible && anchorHidden(world, targets);
+      it.line.hidden = it.dot.hidden = it.el.hidden = !visible;
+      it.el.style.opacity = behind ? '0.72' : '1';
+      it.line.style.opacity = behind ? '0.55' : '0.9';
+      if (!visible) continue;
+      it.el.hidden = false;
+      candidates.push({ it, x: (p.x + 1) * w / 2, y: (1 - p.y) * h / 2 });
+    }
+    // Place labels beside the model, balancing the two sides by available space.
+    // Sorting by anchor height reduces crossing leader lines.
+    const left = [], right = [];
+    const byX = [...candidates].sort((a, b) => a.x - b.x);
+    for (const c of byX) (c.x < w / 2 ? left : right).push(c);
+    const half = Math.ceil(candidates.length / 2);
+    while (left.length > half) right.push(left.pop());
+    while (right.length > half) left.push(right.shift());
+
+    const mobile = w < 600;
+    const top = 8;
+    const bottom = h - (mobile ? 34 : 38); // leave room for the rotate hint
+    const available = Math.max(1, bottom - top);
+    const measure = () => Math.max(
+      left.reduce((n, c) => n + (c.it.el.offsetHeight || 16), 0) + Math.max(0, left.length - 1) * 3,
+      right.reduce((n, c) => n + (c.it.el.offsetHeight || 16), 0) + Math.max(0, right.length - 1) * 3);
+    pmiLayer.classList.remove('oc-pmi-compact');
+    if (measure() > available) pmiLayer.classList.add('oc-pmi-compact');
+
+    const stack = (list, side) => {
+      list.sort((a, b) => a.y - b.y || a.x - b.x);
+      const sizes = list.map((c) => ({ w: c.it.el.offsetWidth || 40, h: c.it.el.offsetHeight || 16 }));
+      const total = sizes.reduce((n, z) => n + z.h, 0);
+      const gap = list.length > 1 ? Math.max(0, Math.min(10, (available - total) / (list.length - 1))) : 0;
+      const ys = [];
+      let cursor = top;
+      list.forEach((c, i) => {
+        const y = Math.max(cursor, c.y - sizes[i].h / 2);
+        ys.push(y);
+        cursor = y + sizes[i].h + gap;
+      });
+      // Push back up from the bottom so every label stays inside the view.
+      let limit = bottom;
+      for (let i = list.length - 1; i >= 0; i--) {
+        ys[i] = Math.min(ys[i], limit - sizes[i].h);
+        limit = ys[i] - gap;
+      }
+      list.forEach((c, i) => {
+        const el = c.it.el;
+        const ew = sizes[i].w, eh = sizes[i].h;
+        const y = Math.max(top, ys[i]);
+        const lx = side === 'left' ? 6 : w - ew - 6;
+        el.style.transform = 'translate(' + lx + 'px,' + y + 'px)';
+        c.it.dot.style.transform = 'translate(' + (c.x - 3) + 'px,' + (c.y - 3) + 'px)';
+        const ax = side === 'left' ? lx + ew : lx;
+        const ay = y + eh / 2;
+        const dx = c.x - ax, dy = c.y - ay;
+        c.it.line.style.width = Math.hypot(dx, dy) + 'px';
+        c.it.line.style.transform = 'translate(' + ax + 'px,' + ay + 'px) rotate(' + Math.atan2(dy, dx) + 'rad)';
+        c.it.dot.hidden = false;
+        c.it.line.hidden = false;
+        el.hidden = false;
+      });
+    };
+    stack(left, 'left');
+    stack(right, 'right');
+  }
+  function loadPmi(url) {
+    if (!url || pmiWanted) return;
+    pmiWanted = true;
+    fetch(url).then((r) => r.ok ? r.json() : Promise.reject()).then((data) => {
+      if (dead) return;
+      buildPmi(data);
+      if (onPmi) onPmi(data);
+      request();
+    }).catch(() => {});
+  }
+
   const focused = () => Boolean(state.focus && meshes.some((m) => m.focus));
   let hiddenKey = '';
   function frameVisible() {
@@ -291,6 +454,7 @@ export function createViewer(host, { url, view, analyzedParts, onProgress, onLoa
     }, (e) => { if (!dead && e.total) onProgress(e.loaded / e.total); }, (e) => { if (!dead) onError(e); });
   }
   load(url);
+  if (pmiUrl) loadPmi(pmiUrl);
 
   return {
     set(next) {
@@ -312,6 +476,7 @@ export function createViewer(host, { url, view, analyzedParts, onProgress, onLoa
       dead = true; cancelAnimationFrame(frame); ro.disconnect(); controls.dispose();
       if (model) { free(model); clearVariants(); }
       overlay.remove();
+      pmiLayer.remove();
       analyzedMat.dispose();
       env.dispose(); pmrem.dispose(); room.dispose(); renderer.dispose(); renderer.forceContextLoss();
       renderer.domElement.remove();
