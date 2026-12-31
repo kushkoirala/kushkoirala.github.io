@@ -20,11 +20,11 @@ const ORBITAL = designs.map((d) => ({ ...d, section: 'orbital-compute', fill: tr
 
 // One structure drives the sidebar, the breadcrumb, the overview and previous/next.
 const SECTIONS = [
-  { id: 'projects', label: 'Projects', groups: [{ label: '', pages: PROJECTS }] },
-  { id: 'gnc-demonstrator', label: 'GNC demonstrator', groups: [...new Set(GNC.map((p) => p.group))].map((g) => ({ label: g, pages: GNC.filter((p) => p.group === g) })) },
   { id: 'orbital-compute', label: 'Orbital compute', groups: [{ label: '', pages: ORBITAL }] },
+  { id: 'gnc-demonstrator', label: 'GNC demonstrator', groups: [...new Set(GNC.map((p) => p.group))].map((g) => ({ label: g, pages: GNC.filter((p) => p.group === g) })) },
+  { id: 'projects', label: 'Academic projects', groups: [{ label: '', pages: PROJECTS }] },
 ];
-const PAGES = [{ slug: '', nav: 'Overview', label: 'Overview' }, ...PROJECTS, ...GNC, ...ORBITAL];
+const PAGES = [{ slug: '', nav: 'Overview', label: 'Overview' }, ...ORBITAL, ...GNC, ...PROJECTS];
 
 const ORDER = PAGES.map((p) => p.slug);
 const hrefFor = (slug) => (slug ? '/projects/' + slug + '/' : '/projects/');
@@ -80,7 +80,7 @@ function PageTitle({ title, year }) {
 const cardCls = 'rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary-400 hover:shadow-sm transition';
 
 function Overview({ go }) {
-  const [projects, gnc, orbital] = SECTIONS;
+  const [orbital, gnc, projects] = SECTIONS;
   const cards = (pages) => (
       <div className="grid gap-4 sm:grid-cols-2 mb-10">
         {pages.map((p, i, all) => {
@@ -106,11 +106,10 @@ function Overview({ go }) {
   return (
     <section className="academic-project">
       <PageTitle title="Research &amp; Projects" />
-      <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 mb-8">
-        Graduate work in flight dynamics, optimal control, and acoustics.
-      </p>
-      {heading(projects)}
-      {cards(projects.groups[0].pages)}
+      <div className="mt-6" />
+      {heading(orbital)}
+      <p className="-mt-2 mb-4 text-sm text-slate-500 dark:text-slate-400">Built in a personal experimental tool.</p>
+      {cards(orbital.groups[0].pages)}
       {heading(gnc)}
       <div className="space-y-5">
         {gnc.groups.map((g) => (
@@ -131,9 +130,9 @@ function Overview({ go }) {
         ))}
       </div>
       <div className="mt-10">
-        {heading(orbital)}
-        <p className="-mt-2 mb-4 text-sm text-slate-500 dark:text-slate-400">Built in a personal experimental tool.</p>
-        {cards(orbital.groups[0].pages)}
+        {heading(projects)}
+        <p className="-mt-2 mb-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">Graduate work in flight dynamics, optimal control, and acoustics.</p>
+        {cards(projects.groups[0].pages)}
       </div>
     </section>
   );
