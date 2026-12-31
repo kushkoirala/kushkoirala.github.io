@@ -1,7 +1,7 @@
 {
  "model": "OCS-003",
  "version": 21,
- "saved_ct": "2026-12-30 20:04:42",
+ "saved_ct": "2026-12-31 09:37:17",
  "frame": "CAD millimetres, Z up. Web model: (x, z, -y) / 1000.",
  "labels": [
   {
@@ -453,31 +453,6 @@
   },
   {
    "group": "joints",
-   "text": "Bonded joint, trial. Slot plate to metering foil across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Bonded joint, trial. Metering foil to distributor lands across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Permanent joint. Probe spigot, 19 mm by 2.8 mm, in the 19.1 mm by 3 mm socket of the distribution block; the probe heel seats on the block face.",
-   "count": 4
-  },
-  {
-   "group": "joints",
-   "text": "Permanent joint. The foot of the 54 V supply bar meets the underside of the keyed supply terminal through the windows in tray and interface board B, 36 mm2 face.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Permanent joint. The foot of the 54 V return bar meets the underside of the keyed return terminal through the windows in tray and interface board B, 36 mm2 face.",
-   "count": 1
-  },
-  {
-   "group": "joints",
    "text": "Brazed joint. Lid closes the ten milled passes of the converter cold plate. Bond plane assumed continuous. Leak and proof checks open.",
    "count": 7
   },
@@ -503,7 +478,7 @@
   },
   {
    "group": "joints",
-   "text": "Blind mate, separable. Optical blade receptacle to the fixed optical turn. Termination geometry provisional.",
+   "text": "Blind mate, separable. 48 position optical plug of the blade to the fixed optical turn of the deck: two 24 fibre ferrules, face to face as the blade seats, 40 fibres lit.",
    "count": 10
   },
   {
@@ -528,26 +503,6 @@
   },
   {
    "group": "joints",
-   "text": "Bonded joint. Split jacket cradles on the ladder carrier. Nominal line contact to the jacket. Material, adhesion and jacket pressure open.",
-   "count": 9
-  },
-  {
-   "group": "joints",
-   "text": "Bonded joints. Inlet sleeve on the fiber jacket and guide release sleeve. Pull test open.",
-   "count": 18
-  },
-  {
-   "group": "joints",
-   "text": "Bonded joint. Plug tabs on the nine port plug carrier. Alignment compliance open.",
-   "count": 4
-  },
-  {
-   "group": "joints",
-   "text": "Bolted joint, made in the parent assembly. Guard lies on the ladder carrier. Twelve hole pairs, all used.",
-   "count": 1
-  },
-  {
-   "group": "joints",
    "text": "Brazed joint. Cover to crossflow core around the passages. Braze alloy, cycle, proof and leak checks are open.",
    "count": 1
   },
@@ -560,6 +515,51 @@
    "group": "joints",
    "text": "Welded closures of the two drill starts. Joint design and proof open.",
    "count": 2
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. Probe spigot, 19 mm by 2.8 mm, in the 19.1 mm by 3 mm socket of the distribution block; the probe heel seats on the block face.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Cable clips of the inner layer and saddles of the outer layer on the ladder carrier. Adhesive and pressure on the cable sleeve open.",
+   "count": 6
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joints. Sleeve behind the bank plug and sleeve behind the rail plug on the 48 fibre cable. Adhesive and pull test open.",
+   "count": 18
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Bank plugs on the nine port plug carrier at 10 mm pitch. Adhesive and alignment freedom open.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Bolted joint, made in the parent assembly. Guard lies on the ladder carrier. Twelve hole pairs, all used.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Slot plate to metering foil across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Metering foil to distributor lands across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V supply bar meets the underside of the keyed supply terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V return bar meets the underside of the keyed return terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
   },
   {
    "group": "joints",
@@ -593,37 +593,42 @@
   },
   {
    "group": "notes",
-   "text": "54 V sharing. The deck feeds the two keyed terminals on interface board B. Two copper bars under the tray take it to both modules: full blade current from the feet to the posts of module B, half across to module A.",
+   "text": "Each optical port of a compute blade carries 40 lit fibres in 48 positions. First ferrule: three 800G links, 24 fibres.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Cross-connection. The network devices of both modules stand on the one network board above the cold plate.",
+   "text": "Open item. The inlet blocks give each edge switch 18 mates of 48 positions. The edge switches are closed units and are not sized for 72 ports of 800G and 18 ports of 400G a side.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Every screw is driven from the cold plate side. Order: tray; bars with film, link flex with contact blocks and clamp plates held from below in a fixture; boards; M4 post screws and M3 link screws; foot joints; cold plate stack; clamps; network board with its devices, seven M3 screws; pluggable modules last.",
+   "text": "Open item. The part that turns 48 fibres through 90 degrees inside each optical turn has to be selected. No catalogue part settles it.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Network level. One network board above the cold plate cover carries eight ConnectX-9, the BlueField-4, four OSFP cages with 1.6T modules (east-west) and two cages with 400G modules (north-south).",
+   "text": "Fibre set of the compute blade: ten 12 fibre legs, each from one plug at a pluggable module to a blind optical plug at the midplane edge.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Network heat, about 703 W a blade on assumed figures, goes through the cover into the cold plate. No thermal study.",
+   "text": "Blind port A (side A): east-west ports 1 and 2 (four 800G links) and north-south port 2 (400G). Blind port B (side B): east-west ports 3 and 4 (four 800G links) and north-south port 1 (400G).",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Fibre. The 80 active fibres of the six modules are to run above the network board to the front edge, down in front of the cold plate and along it to the two blind optical receptacles, 40 fibres each.",
+   "text": "Side A lies under the coolant receiver of the deck: its legs turn at the module noses, run along the front edge below 25 mm and enter the plug from the side; the north-south leg crosses above the network board and drops at the front edge.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Host links between the two module boards and the network board (PCIe Gen6 x16 for each ConnectX-9, x8 from the BlueField-4 to each CPU) are not designed: connector, place and route are open.",
+   "text": "Bend radius 15 mm, the least that closes in front of the two front modules.",
+   "count": 11
+  },
+  {
+   "group": "notes",
+   "text": "The plugs of the four rear OSFP ports and their turns stand up to 4.6 mm beyond the tray edge, above the guide rail of the deck (rail top at 24 mm, legs above 30 mm).",
    "count": 1
   },
   {
@@ -643,6 +648,116 @@
   },
   {
    "group": "notes",
+   "text": "54 V sharing. The deck feeds the two keyed terminals on interface board B. Two copper bars under the tray take it to both modules: full blade current from the feet to the posts of module B, half across to module A.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Cross-connection. The network devices of both modules stand on the one network board above the cold plate.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Every screw is driven from the cold plate side. Order: tray; bars with film, link flex with contact blocks and clamp plates held from below in a fixture; boards; M4 post screws and M3 link screws; foot joints; cold plate stack; clamps; network board with its devices, seven M3 screws; pluggable modules; the fibre set last, legs laid and plugged at the modules.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Network level. One network board above the cold plate cover carries eight ConnectX-9, the BlueField-4, four OSFP cages with 1.6T modules (east-west) and two cages with 400G modules (north-south).",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Network heat, about 703 W a blade on assumed figures, goes through the cover into the cold plate. No thermal study.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Fibre. Ten 12 fibre legs, 8 lit each, join the six pluggable modules to the two blind optical plugs at the midplane edge: 40 lit fibres in 48 positions a plug, two 24 fibre ferrules each.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Host links between the two module boards and the network board (PCIe Gen6 x16 for each ConnectX-9, x8 from the BlueField-4 to each CPU) are not designed: connector, place and route are open.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Break sharp edges 0.2 to 0.5 mm unless a radius or chamfer is drawn.",
+   "count": 115
+  },
+  {
+   "group": "notes",
+   "text": "Blind optical plug of the compute blade, side A: 48 fibre positions, 40 lit.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Five 12 fibre legs enter through the face toward the blade centre, one socket each. This side lies under the coolant receiver of the deck, so the legs stay below 25 mm and come in from the side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article. The quarter turn from the legs to the ferrules happens inside this body, in about 8 mm: a beam turning ferrule or a moulded fibre guide, not chosen.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Two ferrule windows on each mating face, 6.4 x 2.5 mm, 0.5 mm deep, for 24 fibre MT type ferrules. First ferrule: three 800G links, 24 fibres.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open. How 48 fibres turn through 90 degrees inside this closed unit of 28 x 16 x 20 mm is not settled by a catalogue part.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Cable of one port: 48 fibres in a round PTFE sleeve, 3.8 mm outside, 0.45 mm wall, bends 25 mm or more on the centre line.",
+   "count": 19
+  },
+  {
+   "group": "notes",
+   "text": "First ferrule: three 800G links, 24 fibres. Second ferrule: one 800G and one 400G link, 16 fibres lit, 8 positions spare.",
+   "count": 19
+  },
+  {
+   "group": "notes",
+   "text": "Housing and two 24 fibre ferrules in one envelope, two bonded halves. Separates straight along the pull direction.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "738 feeds and 738 returns. Inspect total pattern against the mating slot plate. Trial feed diameter variation ±0.010 mm.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: the part of an plug with angled end face that stands out of a pluggable module, standing on edge, as the two ports of an OSFP module lie side by side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: the part of an plug with angled end face that stands out of a pluggable module, lying flat, as the one port of a module lies.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Blind optical plug of the compute blade, side B: 48 fibre positions, 40 lit.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Five 12 fibre legs enter through the top, one socket each. This side is open above, so the legs come over the network board and down.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Fibre leg of the compute blade: one round cable of 12 single-mode fibres, 2.0 mm, 8 lit (four transmit and four receive).",
+   "count": 10
+  },
+  {
+   "group": "notes",
    "text": "Carries the two superchip module boards and the two interface boards, each in its own pocket, flush with the tray top.",
    "count": 1
   },
@@ -650,11 +765,6 @@
    "group": "notes",
    "text": "Floor openings: four round windows for the 54 V posts and two square windows for the bar feet (1 mm clear all round, insulating bushes not shown), four windows for the link contact blocks, eight M3 clearance holes for the link clamp screws.",
    "count": 1
-  },
-  {
-   "group": "notes",
-   "text": "Break sharp edges 0.2 to 0.5 mm unless a radius or chamfer is drawn.",
-   "count": 105
   },
   {
    "group": "notes",
@@ -758,7 +868,42 @@
   },
   {
    "group": "notes",
-   "text": "738 feeds and 738 returns. Inspect total pattern against the mating slot plate. Trial feed diameter variation ±0.010 mm.",
+   "text": "Nine mates of 48 positions at 10 mm pitch, two fixed 24 fibre ferrules in each. Lensed ferrules are assumed for the blind mate.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open. How the fibres go on from the back of the ferrules into the edge switch is not drawn. The edge switch is a closed unit and is not sized for 72 ports of 800G and 18 ports of 400G a side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open clip for a 3.8 mm cable of the inner layer. The seat reaches 0.8 mm past the cable centre, opening 3.45 mm.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Two guide pins 0.7 mm in diameter at 4.6 mm on a keeper plate behind the fixed ferrule. They stand 2.5 mm out of the ferrule face and enter the ferrule of the plug.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Sleeve bonded on the cable behind the plug. Bond, strain relief and pull test open.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Saddle for a 3.8 mm cable of the outer layer. It holds the cable from inside against the carrier plate, 0.1 mm clear of it.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "24 fibre MT type ferrule, face 6.4 x 2.5 mm, 8.0 mm long, two guide pin holes at 4.6 mm. Outline after IEC 61754-5.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Housing and two 24 fibre ferrules, one above the other, in one envelope, two bonded halves.",
    "count": 1
   },
   {
@@ -795,11 +940,16 @@
    "group": "notes",
    "text": "Inspect 132 slots before joining. Check 0.31 mm terminal land. No filler intrusion into the active channels.",
    "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Holds two fixed 24 fibre ferrules and their pin keepers for each of two ports, 6.0 mm apart like the rail holes.",
+   "count": 1
   }
  ],
  "counts": {
   "exported": {
-   "notes": 325,
+   "notes": 419,
    "datums": 10,
    "tolerances": 26,
    "dimensions": 7
@@ -810,9 +960,9 @@
    "gdt": 9,
    "dimension": 7
   },
-  "general_notes": 90,
+  "general_notes": 120,
   "listed_joints": 45,
-  "listed_notes": 45,
+  "listed_notes": 75,
   "dropped": 0
  }
 }
