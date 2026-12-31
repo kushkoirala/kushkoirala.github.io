@@ -1,36 +1,9 @@
 {
  "model": "OCS-003",
- "version": 20,
- "saved_ct": "2026-12-30 14:19:08",
+ "version": 21,
+ "saved_ct": "2026-12-30 20:04:42",
  "frame": "CAD millimetres, Z up. Web model: (x, z, -y) / 1000.",
  "labels": [
-  {
-   "kind": "datum",
-   "text": "A",
-   "datum": "A",
-   "anchor": [
-    -123.51,
-    0.51,
-    19.2
-   ],
-   "group": "part",
-   "count": 1,
-   "id": "pmi-1"
-  },
-  {
-   "kind": "gdt",
-   "symbol": "⏥",
-   "characteristic": "flatness",
-   "text": "⏥ 0.025",
-   "anchor": [
-    -123.51,
-    0.51,
-    19.2
-   ],
-   "group": "part",
-   "count": 1,
-   "id": "pmi-2"
-  },
   {
    "kind": "datum",
    "text": "A",
@@ -42,7 +15,7 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-3"
+   "id": "pmi-1"
   },
   {
    "kind": "datum",
@@ -55,7 +28,7 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-4"
+   "id": "pmi-2"
   },
   {
    "kind": "datum",
@@ -68,7 +41,7 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-5"
+   "id": "pmi-3"
   },
   {
    "kind": "gdt",
@@ -82,7 +55,7 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-6"
+   "id": "pmi-4"
   },
   {
    "kind": "gdt",
@@ -96,7 +69,7 @@
    ],
    "group": "part",
    "count": 18,
-   "id": "pmi-7"
+   "id": "pmi-5"
   },
   {
    "kind": "dimension",
@@ -108,15 +81,41 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-8"
+   "id": "pmi-6"
   },
   {
    "kind": "datum",
    "text": "A",
    "datum": "A",
    "anchor": [
-    -126.0,
-    0.0,
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-7"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.01",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-8"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -56.0,
+    -32.0,
     9.2
    ],
    "group": "part",
@@ -124,13 +123,12 @@
    "id": "pmi-9"
   },
   {
-   "kind": "gdt",
-   "symbol": "⏥",
-   "characteristic": "flatness",
-   "text": "⏥ 0.025",
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
    "anchor": [
     -126.0,
-    0.0,
+    -32.0,
     9.2
    ],
    "group": "part",
@@ -138,11 +136,13 @@
    "id": "pmi-10"
   },
   {
-   "kind": "dimension",
-   "text": "1.35 ±0.01 mm",
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.01",
    "anchor": [
     -126.0,
-    0.0,
+    -32.0,
     9.2
    ],
    "group": "part",
@@ -150,43 +150,16 @@
    "id": "pmi-11"
   },
   {
-   "kind": "datum",
-   "text": "A",
-   "datum": "A",
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
    "anchor": [
     -126.0,
-    0.0,
-    10.55
+    -32.0,
+    9.2
    ],
    "group": "part",
    "count": 1,
    "id": "pmi-12"
-  },
-  {
-   "kind": "gdt",
-   "symbol": "⏥",
-   "characteristic": "flatness",
-   "text": "⏥ 0.025",
-   "anchor": [
-    -126.0,
-    0.0,
-    10.55
-   ],
-   "group": "part",
-   "count": 1,
-   "id": "pmi-13"
-  },
-  {
-   "kind": "dimension",
-   "text": "0.45 ±0.01 mm",
-   "anchor": [
-    -126.0,
-    0.0,
-    10.55
-   ],
-   "group": "part",
-   "count": 1,
-   "id": "pmi-14"
   },
   {
    "kind": "datum",
@@ -199,7 +172,7 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-15"
+   "id": "pmi-13"
   },
   {
    "kind": "gdt",
@@ -213,7 +186,7 @@
    ],
    "group": "part",
    "count": 1,
-   "id": "pmi-16"
+   "id": "pmi-14"
   },
   {
    "kind": "dimension",
@@ -222,6 +195,33 @@
     -126.0,
     0.0,
     11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-15"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -123.51,
+    0.51,
+    19.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-16"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -123.51,
+    0.51,
+    19.2
    ],
    "group": "part",
    "count": 1,
@@ -271,8 +271,8 @@
    "text": "A",
    "datum": "A",
    "anchor": [
-    -56.0,
-    -32.0,
+    -126.0,
+    0.0,
     9.2
    ],
    "group": "part",
@@ -283,10 +283,10 @@
    "kind": "gdt",
    "symbol": "⏥",
    "characteristic": "flatness",
-   "text": "⏥ 0.01",
+   "text": "⏥ 0.025",
    "anchor": [
-    -56.0,
-    -32.0,
+    -126.0,
+    0.0,
     9.2
    ],
    "group": "part",
@@ -297,8 +297,8 @@
    "kind": "dimension",
    "text": "1.35 ±0.01 mm",
    "anchor": [
-    -56.0,
-    -32.0,
+    -126.0,
+    0.0,
     9.2
    ],
    "group": "part",
@@ -311,8 +311,8 @@
    "datum": "A",
    "anchor": [
     -126.0,
-    -32.0,
-    9.2
+    0.0,
+    10.55
    ],
    "group": "part",
    "count": 1,
@@ -322,11 +322,11 @@
    "kind": "gdt",
    "symbol": "⏥",
    "characteristic": "flatness",
-   "text": "⏥ 0.01",
+   "text": "⏥ 0.025",
    "anchor": [
     -126.0,
-    -32.0,
-    9.2
+    0.0,
+    10.55
    ],
    "group": "part",
    "count": 1,
@@ -334,11 +334,11 @@
   },
   {
    "kind": "dimension",
-   "text": "1.35 ±0.01 mm",
+   "text": "0.45 ±0.01 mm",
    "anchor": [
     -126.0,
-    -32.0,
-    9.2
+    0.0,
+    10.55
    ],
    "group": "part",
    "count": 1,
@@ -448,6 +448,36 @@
   },
   {
    "group": "joints",
+   "text": "Keyed joint. Both copper terminals are keyed into the insulating contact carrier. Board tie-down, retention and spring preload are open.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Slot plate to metering foil across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Metering foil to distributor lands across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. Probe spigot, 19 mm by 2.8 mm, in the 19.1 mm by 3 mm socket of the distribution block; the probe heel seats on the block face.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V supply bar meets the underside of the keyed supply terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V return bar meets the underside of the keyed return terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
    "text": "Brazed joint. Lid closes the ten milled passes of the converter cold plate. Bond plane assumed continuous. Leak and proof checks open.",
    "count": 7
   },
@@ -518,36 +548,6 @@
   },
   {
    "group": "joints",
-   "text": "Bonded joint, trial. Slot plate to metering foil across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Bonded joint, trial. Metering foil to distributor lands across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Permanent joint. Probe spigot, 19 mm by 2.8 mm, in the 19.1 mm by 3 mm socket of the distribution block; the probe heel seats on the block face.",
-   "count": 4
-  },
-  {
-   "group": "joints",
-   "text": "Permanent joint. The foot of the 54 V supply bar meets the underside of the keyed supply terminal through the windows in tray and interface board B, 36 mm2 face.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Permanent joint. The foot of the 54 V return bar meets the underside of the keyed return terminal through the windows in tray and interface board B, 36 mm2 face.",
-   "count": 1
-  },
-  {
-   "group": "joints",
-   "text": "Keyed joint. Both copper terminals are keyed into the insulating contact carrier. Board tie-down, retention and spring preload are open.",
-   "count": 4
-  },
-  {
-   "group": "joints",
    "text": "Brazed joint. Cover to crossflow core around the passages. Braze alloy, cycle, proof and leak checks are open.",
    "count": 1
   },
@@ -598,23 +598,48 @@
   },
   {
    "group": "notes",
-   "text": "Data cross-connection. One flex circuit under the tray joins each interface board to both modules, four point to point links, so either module reaches both network planes and neither link passes through the other module.",
+   "text": "Cross-connection. The network devices of both modules stand on the one network board above the cold plate.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Every screw is driven from the cold plate side. Order: tray; bars with film, link flex with contact blocks and clamp plates held from below in a fixture; boards; M4 post screws and M3 link screws; foot joints; cold plate stack; clamps.",
+   "text": "Every screw is driven from the cold plate side. Order: tray; bars with film, link flex with contact blocks and clamp plates held from below in a fixture; boards; M4 post screws and M3 link screws; foot joints; cold plate stack; clamps; network board with its devices, seven M3 screws; pluggable modules last.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Break sharp edges 0.2 to 0.5 mm unless a radius or chamfer is drawn.",
-   "count": 98
+   "text": "Network level. One network board above the cold plate cover carries eight ConnectX-9, the BlueField-4, four OSFP cages with 1.6T modules (east-west) and two cages with 400G modules (north-south).",
+   "count": 1
   },
   {
    "group": "notes",
-   "text": "Coolant PG25. Maximum operating pressure 0.4 MPa, proof 1.2 MPa, burst above 2.0 MPa.",
-   "count": 2
+   "text": "Network heat, about 703 W a blade on assumed figures, goes through the cover into the cold plate. No thermal study.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Fibre. The 80 active fibres of the six modules are to run above the network board to the front edge, down in front of the cold plate and along it to the two blind optical receptacles, 40 fibres each.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Host links between the two module boards and the network board (PCIe Gen6 x16 for each ConnectX-9, x8 from the BlueField-4 to each CPU) are not designed: connector, place and route are open.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Network module of the compute blade: eight ConnectX-9 in four pairs, one 1.6T OSFP port for each pair (east-west), and the BlueField-4 with two 400G ports (north-south).",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Heat, assumed where none is published: ConnectX-9 50 W each, BlueField-4 150 W, 1.6T OSFP 33.5 W each, 400G 9.5 W each.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "80 active fibres leave the six pluggable modules: 16 for each OSFP, 8 for each.",
+   "count": 1
   },
   {
    "group": "notes",
@@ -628,32 +653,22 @@
   },
   {
    "group": "notes",
-   "text": "2.550 mm seat depth, 0.060 mm perimeter clearance per side. Inspect from chip-side land. Trial 0.010 mm depth tolerance.",
+   "text": "Break sharp edges 0.2 to 0.5 mm unless a radius or chamfer is drawn.",
+   "count": 105
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the board of one superchip module: one CPU, two GPUs, memory, regulators, a system drive, a management controller and the module's own NVLink contacts.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the blade-level interface board of side A: the blind optical port and the 54 V contacts of that side.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "738 feeds and 738 returns. Inspect total pattern against the mating slot plate. Trial feed diameter variation ±0.010 mm.",
-   "count": 1
-  },
-  {
-   "group": "notes",
-   "text": "0.050 mm nominal clearance per pocket side. Fixture each insert independently. Verify continuous perimeter joint and registration before use.",
-   "count": 1
-  },
-  {
-   "group": "notes",
-   "text": "Inspect 132 slots before joining. Check 0.31 mm terminal land. No filler intrusion into the active channels.",
-   "count": 1
-  },
-  {
-   "group": "notes",
-   "text": "397 grooves at 0.130 mm pitch. No bond allowance.",
-   "count": 1
-  },
-  {
-   "group": "notes",
-   "text": "320 grooves at 0.130 mm pitch. Inspect channel width, remaining wall and fin continuity. No bond allowance.",
+   "text": "Stand-in for the blade-level interface board of side B: the blind optical port and the 54 V contacts of that side.",
    "count": 1
   },
   {
@@ -683,7 +698,7 @@
   },
   {
    "group": "notes",
-   "text": "Stand-in for the flex circuit that joins each interface board to both superchip modules: four point to point links, about 60 mm to the module of the same side and about 200 mm to the other.",
+   "text": "Stand-in for the flex circuit under the tray that joins the two superchip modules and the two interface boards: management and side-band lines, runs of about 60 mm to the module of the same side and about 200 mm to the other.",
    "count": 1
   },
   {
@@ -698,11 +713,6 @@
   },
   {
    "group": "notes",
-   "text": "Stand-in for the board of one superchip module: one CPU, two GPUs, memory, regulators, a system drive, a management controller and the module's own NVLink contacts.",
-   "count": 2
-  },
-  {
-   "group": "notes",
    "text": "Proposed fit article: one M.2 2242 solid state drive for a superchip module, for the boot image and local data.",
    "count": 1
   },
@@ -713,18 +723,83 @@
   },
   {
    "group": "notes",
-   "text": "Stand-in for the blade-level interface board of network plane A: network interface, optical port and the 54 V contacts of that side.",
+   "text": "Stand-in for one ConnectX-9 network device, drawn as it hangs under the network board: lid down, onto a pedestal of the cold plate cover.",
    "count": 1
   },
   {
    "group": "notes",
-   "text": "Stand-in for the blade-level interface board of network plane B: network interface, optical port and the 54 V contacts of that side.",
+   "text": "Stand-in for the BlueField-4 data processing unit, drawn as it hangs under the network board: lid down, onto a pedestal of the cold plate cover.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: single OSFP cage of the riding heat sink type with its host connector, hung under the network board with the opening toward the cold plate cover, so a land of the cover meets the module in place of a heat sink.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: 1.6T OSFP module of the flat top type, two 800G ports, each on one with 8 active fibres. East-west port of a ConnectX-9 pair.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: single cage with its host connector, hung under the network board with the opening toward the cold plate cover, so a land of the cover meets the module.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: 400G module, one with 8 active fibres. North-south port of the BlueField-4. Envelope from the specification.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the network board above the cold plate cover: eight ConnectX-9, the BlueField-4, four OSFP cages and two cages, all on its underside.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "738 feeds and 738 returns. Inspect total pattern against the mating slot plate. Trial feed diameter variation ±0.010 mm.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Coolant PG25. Maximum operating pressure 0.4 MPa, proof 1.2 MPa, burst above 2.0 MPa.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "397 grooves at 0.130 mm pitch. No bond allowance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "320 grooves at 0.130 mm pitch. Inspect channel width, remaining wall and fin continuity. No bond allowance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Carries the network level. Lands for the four OSFP and two modules, pedestals for the eight ConnectX-9 and the BlueField-4, each 0.2 mm short of its device for a thermal pad, and seven posts with M3 wire inserts for the network board.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "2.550 mm seat depth, 0.060 mm perimeter clearance per side. Inspect from chip-side land. Trial 0.010 mm depth tolerance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "0.050 mm nominal clearance per pocket side. Fixture each insert independently. Verify continuous perimeter joint and registration before use.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Inspect 132 slots before joining. Check 0.31 mm terminal land. No filler intrusion into the active channels.",
    "count": 1
   }
  ],
  "counts": {
   "exported": {
-   "notes": 303,
+   "notes": 325,
    "datums": 10,
    "tolerances": 26,
    "dimensions": 7
@@ -735,9 +810,9 @@
    "gdt": 9,
    "dimension": 7
   },
-  "general_notes": 75,
+  "general_notes": 90,
   "listed_joints": 45,
-  "listed_notes": 30,
+  "listed_notes": 45,
   "dropped": 0
  }
 }
