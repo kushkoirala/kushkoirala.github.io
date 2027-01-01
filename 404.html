@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kushal Koirala</title>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '') || '/';
+        // Old /academic/... links go to the same page under /projects/.
+        if (path === '/academic' || path === '/academic.html' || path === '/academic/index.html' || path.indexOf('/academic/') === 0) {
+          var rest = path.replace(/^\/academic(\.html)?/, '').replace(/^\/index\.html$/, '');
+          window.location.replace('/projects' + (rest || '/') + window.location.search + window.location.hash);
+          return;
+        }
+        if (path.indexOf('/projects/') === 0) {
+          var tail = path.slice('/projects/'.length);
+          window.location.replace('/projects/' + window.location.search + (tail ? '#/' + tail : ''));
+          return;
+        }
+        if (path === '/projects' || path === '/projects.html' || path === '/projects/index.html') {
+          window.location.replace('/projects/' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/">Back to resume</a></p>
+  </body>
+</html>

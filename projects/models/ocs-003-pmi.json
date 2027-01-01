@@ -1,0 +1,968 @@
+{
+ "model": "OCS-003",
+ "version": 21,
+ "saved_ct": "2026-12-31 09:37:17",
+ "frame": "CAD millimetres, Z up. Web model: (x, z, -y) / 1000.",
+ "labels": [
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -125.86,
+    -0.03,
+    11.03
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-1"
+  },
+  {
+   "kind": "datum",
+   "text": "B",
+   "datum": "B",
+   "anchor": [
+    -126.0,
+    -69.5,
+    11.37
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-2"
+  },
+  {
+   "kind": "datum",
+   "text": "C",
+   "datum": "C",
+   "anchor": [
+    -28.8,
+    0.0,
+    11.37
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-3"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -125.86,
+    -0.03,
+    11.03
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-4"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⌖",
+   "characteristic": "position",
+   "text": "⌖ ⌀0.04 A B C",
+   "anchor": [
+    -105.9,
+    -50.4,
+    11.37
+   ],
+   "group": "part",
+   "count": 18,
+   "id": "pmi-5"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.7 ±0.01 mm",
+   "anchor": [
+    -125.86,
+    -0.03,
+    11.03
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-6"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-7"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.01",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-8"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -56.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-9"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-10"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.01",
+   "anchor": [
+    -126.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-11"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -126.0,
+    -32.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-12"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    0.0,
+    11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-13"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.005",
+   "anchor": [
+    -126.0,
+    0.0,
+    11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-14"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.025 ±0.005 mm",
+   "anchor": [
+    -126.0,
+    0.0,
+    11.0
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-15"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -123.51,
+    0.51,
+    19.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-16"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -123.51,
+    0.51,
+    19.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-17"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -119.68,
+    -0.0,
+    11.72
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-18"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.005",
+   "anchor": [
+    -119.68,
+    -0.0,
+    11.72
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-19"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.025 ±0.005 mm",
+   "anchor": [
+    -119.68,
+    -0.0,
+    11.72
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-20"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    0.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-21"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -126.0,
+    0.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-22"
+  },
+  {
+   "kind": "dimension",
+   "text": "1.35 ±0.01 mm",
+   "anchor": [
+    -126.0,
+    0.0,
+    9.2
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-23"
+  },
+  {
+   "kind": "datum",
+   "text": "A",
+   "datum": "A",
+   "anchor": [
+    -126.0,
+    0.0,
+    10.55
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-24"
+  },
+  {
+   "kind": "gdt",
+   "symbol": "⏥",
+   "characteristic": "flatness",
+   "text": "⏥ 0.025",
+   "anchor": [
+    -126.0,
+    0.0,
+    10.55
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-25"
+  },
+  {
+   "kind": "dimension",
+   "text": "0.45 ±0.01 mm",
+   "anchor": [
+    -126.0,
+    0.0,
+    10.55
+   ],
+   "group": "part",
+   "count": 1,
+   "id": "pmi-26"
+  }
+ ],
+ "general": [
+  {
+   "group": "joints",
+   "text": "Bonded closure of the front edge controller cold back. Adhesive, cure and leak test are open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded closure of the rear edge controller cold back. Adhesive, cure and leak test are open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The front and rear manifolds lie against the guide rails at all 28 rail ends. No joining method is stated and no holes are shared.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The 27 branch reaction bridges bear on the manifolds. Each bridge is screwed to its rail and receiver inside its deck; the bearing on the manifold has no stated method or preload.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Each converter thermal land lies on a shear web, 27 places a side. Interface material, contact pressure and retention are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The continuous DC bars sit in their dual channel insulators and the converters land on the bars. Bar retention, contact hardware and contact force are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The edge controllers lie against the shear webs. No fastening or bond is stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The edge switches lie on the edge controllers. No fastening or bond is stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The 54 header branches enter the manifold sockets. Seal type and retention are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The wide end closures on the manifolds have no stated weld, braze or seal.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. The 27 slot signal midplane meets the 54 V terminal partitions at every slot. Support and retention of the midplane are not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Each edge case cover has 8 holes sized for M2.5 screws into the edge controller and carries no screws.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Six 5.5 mm lines run through all the north guide rails along the stack and are empty. Their purpose (tie rods, alignment or handling) is not stated.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Vacuum brazed joint. Cover A is brazed to the milled body all round and along the web between supply and return, aluminium silicon foil 0.1 mm.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Brazed socket joint, 5 mm deep on 22 mm diameter, filler ring placed at the mouth, same furnace cycle as the cover.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Permanent fluid joint, tube end on the converter manifold, 22 mm outside and 18 mm bore. Made on the bench with the circuit module.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Open joint. Permanent fluid joint, distributor riser on the board manifold, 48 x 76 mm face with a 4 mm web between the two galleries.",
+   "count": 2
+  },
+  {
+   "group": "joints",
+   "text": "Vacuum brazed joint. Cover B is brazed to the milled body all round and along the web between supply and return, aluminium silicon foil 0.1 mm.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. The 48 V contact block fills the opening of bay 3 in the edge controller. Adhesive, cure and pull test open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Each fixed rail contact sits over its full 4.5 mm length in a seat of the passage guide. Adhesive and retention force open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Keyed joint. Both copper terminals are keyed into the insulating contact carrier. Board tie-down, retention and spring preload are open.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Brazed joint. Lid closes the ten milled passes of the converter cold plate. Bond plane assumed continuous. Leak and proof checks open.",
+   "count": 7
+  },
+  {
+   "group": "joints",
+   "text": "Welded joint. Supply and return branch stubs on the cold plate ports. Weld procedure open.",
+   "count": 14
+  },
+  {
+   "group": "joints",
+   "text": "Pressure contact, not a fixed joint. Supply link toe on the keyed blade terminal. Check contact pressure and resistance; contact force unverified.",
+   "count": 7
+  },
+  {
+   "group": "joints",
+   "text": "Pressure contact, not a fixed joint. Return link toe on the keyed blade terminal. Check contact pressure and resistance; contact force unverified.",
+   "count": 7
+  },
+  {
+   "group": "joints",
+   "text": "Separable sealed mate. Supply and return probe seals in the high flow receiver; both valves close before the seal leaves.",
+   "count": 14
+  },
+  {
+   "group": "joints",
+   "text": "Blind mate, separable. 48 position optical plug of the blade to the fixed optical turn of the deck: two 24 fibre ferrules, face to face as the blade seats, 40 fibres lit.",
+   "count": 10
+  },
+  {
+   "group": "joints",
+   "text": "Sliding fit. Blade tray edges run in the slot of the guide rail (0.4 mm nominal side play). Held by the conical locks and pilots, no fixed joint.",
+   "count": 10
+  },
+  {
+   "group": "joints",
+   "text": "Sliding fit. Blade board edges run in the slot of the guide rail (0.4 mm nominal side play). Held by the conical locks and pilots, no fixed joint.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Threaded retainers. Plunger capture glands in the rail bonnets. They keep the conical locks captive. Thread and staking open.",
+   "count": 14
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, provisional. Dual passage guide on the outer face of the rail.",
+   "count": 8
+  },
+  {
+   "group": "joints",
+   "text": "Brazed joint. Cover to crossflow core around the passages. Braze alloy, cycle, proof and leak checks are open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Brazed joint. Distribution block to the two cover risers. Braze and weld distortion open.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Welded closures of the two drill starts. Joint design and proof open.",
+   "count": 2
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. Probe spigot, 19 mm by 2.8 mm, in the 19.1 mm by 3 mm socket of the distribution block; the probe heel seats on the block face.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Cable clips of the inner layer and saddles of the outer layer on the ladder carrier. Adhesive and pressure on the cable sleeve open.",
+   "count": 6
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joints. Sleeve behind the bank plug and sleeve behind the rail plug on the 48 fibre cable. Adhesive and pull test open.",
+   "count": 18
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint. Bank plugs on the nine port plug carrier at 10 mm pitch. Adhesive and alignment freedom open.",
+   "count": 4
+  },
+  {
+   "group": "joints",
+   "text": "Bolted joint, made in the parent assembly. Guard lies on the ladder carrier. Twelve hole pairs, all used.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Slot plate to metering foil across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Bonded joint, trial. Metering foil to distributor lands across the 25 micrometre joint volume. No joining medium or recipe is qualified; joining, leakage and tolerance are under study.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V supply bar meets the underside of the keyed supply terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Permanent joint. The foot of the 54 V return bar meets the underside of the keyed return terminal through the windows in tray and interface board B, 36 mm2 face.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Trial 25 micrometre final joint matching 132 slot openings. Zero nominal mask setback. Inspect migration and leakage before use.",
+   "count": 1
+  },
+  {
+   "group": "joints",
+   "text": "Trial 25 micrometre final joint on distributor lands. Mask must reproduce isolated feed and drain. Validate wetting and electrical isolation separately.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "All 120 enclosure screws are ISO 4762 M3 class 8.8 into DIN 8140 wire inserts at 1.63 N m, for a plain dry joint.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Coolant pressure basis, from terrestrial liquid to chip cooling loops: fluid PG25, maximum operating pressure 0.4 MPa, proof 1.2 MPa with no leak or permanent set, burst above 2.0 MPa.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open item. The feedthrough holds one 12 fibre ferrule for SMN on each side. No SMN source is modelled in the edge controllers.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "The low output of every turn block feeds the odd path and bank column 98, the high output the even path and bank column 166, on both sides and all decks.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Each optical port of a compute blade carries 40 lit fibres in 48 positions. First ferrule: three 800G links, 24 fibres.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open item. The inlet blocks give each edge switch 18 mates of 48 positions. The edge switches are closed units and are not sized for 72 ports of 800G and 18 ports of 400G a side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open item. The part that turns 48 fibres through 90 degrees inside each optical turn has to be selected. No catalogue part settles it.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Fibre set of the compute blade: ten 12 fibre legs, each from one plug at a pluggable module to a blind optical plug at the midplane edge.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Blind port A (side A): east-west ports 1 and 2 (four 800G links) and north-south port 2 (400G). Blind port B (side B): east-west ports 3 and 4 (four 800G links) and north-south port 1 (400G).",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Side A lies under the coolant receiver of the deck: its legs turn at the module noses, run along the front edge below 25 mm and enter the plug from the side; the north-south leg crosses above the network board and drops at the front edge.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Bend radius 15 mm, the least that closes in front of the two front modules.",
+   "count": 11
+  },
+  {
+   "group": "notes",
+   "text": "The plugs of the four rear OSFP ports and their turns stand up to 4.6 mm beyond the tray edge, above the guide rail of the deck (rail top at 24 mm, legs above 30 mm).",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Network module of the compute blade: eight ConnectX-9 in four pairs, one 1.6T OSFP port for each pair (east-west), and the BlueField-4 with two 400G ports (north-south).",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Heat, assumed where none is published: ConnectX-9 50 W each, BlueField-4 150 W, 1.6T OSFP 33.5 W each, 400G 9.5 W each.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "80 active fibres leave the six pluggable modules: 16 for each OSFP, 8 for each.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "54 V sharing. The deck feeds the two keyed terminals on interface board B. Two copper bars under the tray take it to both modules: full blade current from the feet to the posts of module B, half across to module A.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Cross-connection. The network devices of both modules stand on the one network board above the cold plate.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Every screw is driven from the cold plate side. Order: tray; bars with film, link flex with contact blocks and clamp plates held from below in a fixture; boards; M4 post screws and M3 link screws; foot joints; cold plate stack; clamps; network board with its devices, seven M3 screws; pluggable modules; the fibre set last, legs laid and plugged at the modules.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Network level. One network board above the cold plate cover carries eight ConnectX-9, the BlueField-4, four OSFP cages with 1.6T modules (east-west) and two cages with 400G modules (north-south).",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Network heat, about 703 W a blade on assumed figures, goes through the cover into the cold plate. No thermal study.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Fibre. Ten 12 fibre legs, 8 lit each, join the six pluggable modules to the two blind optical plugs at the midplane edge: 40 lit fibres in 48 positions a plug, two 24 fibre ferrules each.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Host links between the two module boards and the network board (PCIe Gen6 x16 for each ConnectX-9, x8 from the BlueField-4 to each CPU) are not designed: connector, place and route are open.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Break sharp edges 0.2 to 0.5 mm unless a radius or chamfer is drawn.",
+   "count": 115
+  },
+  {
+   "group": "notes",
+   "text": "Blind optical plug of the compute blade, side A: 48 fibre positions, 40 lit.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Five 12 fibre legs enter through the face toward the blade centre, one socket each. This side lies under the coolant receiver of the deck, so the legs stay below 25 mm and come in from the side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article. The quarter turn from the legs to the ferrules happens inside this body, in about 8 mm: a beam turning ferrule or a moulded fibre guide, not chosen.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Two ferrule windows on each mating face, 6.4 x 2.5 mm, 0.5 mm deep, for 24 fibre MT type ferrules. First ferrule: three 800G links, 24 fibres.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open. How 48 fibres turn through 90 degrees inside this closed unit of 28 x 16 x 20 mm is not settled by a catalogue part.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Cable of one port: 48 fibres in a round PTFE sleeve, 3.8 mm outside, 0.45 mm wall, bends 25 mm or more on the centre line.",
+   "count": 19
+  },
+  {
+   "group": "notes",
+   "text": "First ferrule: three 800G links, 24 fibres. Second ferrule: one 800G and one 400G link, 16 fibres lit, 8 positions spare.",
+   "count": 19
+  },
+  {
+   "group": "notes",
+   "text": "Housing and two 24 fibre ferrules in one envelope, two bonded halves. Separates straight along the pull direction.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "738 feeds and 738 returns. Inspect total pattern against the mating slot plate. Trial feed diameter variation ±0.010 mm.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: the part of an plug with angled end face that stands out of a pluggable module, standing on edge, as the two ports of an OSFP module lie side by side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: the part of an plug with angled end face that stands out of a pluggable module, lying flat, as the one port of a module lies.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Blind optical plug of the compute blade, side B: 48 fibre positions, 40 lit.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Five 12 fibre legs enter through the top, one socket each. This side is open above, so the legs come over the network board and down.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Fibre leg of the compute blade: one round cable of 12 single-mode fibres, 2.0 mm, 8 lit (four transmit and four receive).",
+   "count": 10
+  },
+  {
+   "group": "notes",
+   "text": "Carries the two superchip module boards and the two interface boards, each in its own pocket, flush with the tray top.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Floor openings: four round windows for the 54 V posts and two square windows for the bar feet (1 mm clear all round, insulating bushes not shown), four windows for the link contact blocks, eight M3 clearance holes for the link clamp screws.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the board of one superchip module: one CPU, two GPUs, memory, regulators, a system drive, a management controller and the module's own NVLink contacts.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the blade-level interface board of side A: the blind optical port and the 54 V contacts of that side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the blade-level interface board of side B: the blind optical port and the 54 V contacts of that side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "54 V supply bar of the compute blade, under the tray. The foot rises through tray and interface board B to the keyed supply terminal; each module board is bolted to a post boss through a tray window.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "First sizing. Section 34.7 mm2 from the foot to the posts of module B, 26.4 mm2 across to module A.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Insulating coat on every face except the foot top and the post tops; contact faces plated. Process open.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "54 V return bar of the compute blade, under the tray. The foot rises through tray and interface board B to the keyed return terminal; each module board is bolted to a post boss through a tray window.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "PEEK film, 0.2 mm, on the top faces of the two 54 V bus bars: it keeps the bars off the tray and off the link flex that crosses them.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the flex circuit under the tray that joins the two superchip modules and the two interface boards: management and side-band lines, runs of about 60 mm to the module of the same side and about 200 mm to the other.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: compression contact block between the link flex and a board, seated in a tray window and loaded by the two clamp screws beside it.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Backing plate under a link flex pad. Two wire inserts M3 by 3 mm, flush with the underside, take the clamp screws that come down through board, tray and flex, so the contact block between flex and board is loaded evenly.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: one M.2 2242 solid state drive for a superchip module, for the boot image and local data.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Board-area reservation for the management controller of one superchip module: power sequencing, telemetry, watchdog and the root of trust, alive on standby power when the host is off.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for one ConnectX-9 network device, drawn as it hangs under the network board: lid down, onto a pedestal of the cold plate cover.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the BlueField-4 data processing unit, drawn as it hangs under the network board: lid down, onto a pedestal of the cold plate cover.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: single OSFP cage of the riding heat sink type with its host connector, hung under the network board with the opening toward the cold plate cover, so a land of the cover meets the module in place of a heat sink.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: 1.6T OSFP module of the flat top type, two 800G ports, each on one with 8 active fibres. East-west port of a ConnectX-9 pair.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Proposed fit article: single cage with its host connector, hung under the network board with the opening toward the cold plate cover, so a land of the cover meets the module.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Purchased envelope: 400G module, one with 8 active fibres. North-south port of the BlueField-4. Envelope from the specification.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Stand-in for the network board above the cold plate cover: eight ConnectX-9, the BlueField-4, four OSFP cages and two cages, all on its underside.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Nine mates of 48 positions at 10 mm pitch, two fixed 24 fibre ferrules in each. Lensed ferrules are assumed for the blind mate.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open. How the fibres go on from the back of the ferrules into the edge switch is not drawn. The edge switch is a closed unit and is not sized for 72 ports of 800G and 18 ports of 400G a side.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Open clip for a 3.8 mm cable of the inner layer. The seat reaches 0.8 mm past the cable centre, opening 3.45 mm.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Two guide pins 0.7 mm in diameter at 4.6 mm on a keeper plate behind the fixed ferrule. They stand 2.5 mm out of the ferrule face and enter the ferrule of the plug.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Sleeve bonded on the cable behind the plug. Bond, strain relief and pull test open.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "Saddle for a 3.8 mm cable of the outer layer. It holds the cable from inside against the carrier plate, 0.1 mm clear of it.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "24 fibre MT type ferrule, face 6.4 x 2.5 mm, 8.0 mm long, two guide pin holes at 4.6 mm. Outline after IEC 61754-5.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Housing and two 24 fibre ferrules, one above the other, in one envelope, two bonded halves.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Coolant PG25. Maximum operating pressure 0.4 MPa, proof 1.2 MPa, burst above 2.0 MPa.",
+   "count": 2
+  },
+  {
+   "group": "notes",
+   "text": "397 grooves at 0.130 mm pitch. No bond allowance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "320 grooves at 0.130 mm pitch. Inspect channel width, remaining wall and fin continuity. No bond allowance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Carries the network level. Lands for the four OSFP and two modules, pedestals for the eight ConnectX-9 and the BlueField-4, each 0.2 mm short of its device for a thermal pad, and seven posts with M3 wire inserts for the network board.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "2.550 mm seat depth, 0.060 mm perimeter clearance per side. Inspect from chip-side land. Trial 0.010 mm depth tolerance.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "0.050 mm nominal clearance per pocket side. Fixture each insert independently. Verify continuous perimeter joint and registration before use.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Inspect 132 slots before joining. Check 0.31 mm terminal land. No filler intrusion into the active channels.",
+   "count": 1
+  },
+  {
+   "group": "notes",
+   "text": "Holds two fixed 24 fibre ferrules and their pin keepers for each of two ports, 6.0 mm apart like the rail holes.",
+   "count": 1
+  }
+ ],
+ "counts": {
+  "exported": {
+   "notes": 419,
+   "datums": 10,
+   "tolerances": 26,
+   "dimensions": 7
+  },
+  "shown_labels": 26,
+  "shown_by_kind": {
+   "datum": 10,
+   "gdt": 9,
+   "dimension": 7
+  },
+  "general_notes": 120,
+  "listed_joints": 45,
+  "listed_notes": 75,
+  "dropped": 0
+ }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kushal Koirala - Research &amp; Projects</title>
+    <!-- GoatCounter: privacy-friendly page view counts (no cookies) -->
+    <script data-goatcounter="https://kushkoirala.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script>
+      (function () {
+        var last = location.pathname;
+        function count() {
+          if (location.pathname === last) return;
+          last = location.pathname;
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: location.pathname + location.search, title: document.title });
+          }
+        }
+        var push = history.pushState;
+        history.pushState = function () { push.apply(this, arguments); setTimeout(count, 50); };
+        window.addEventListener('popstate', function () { setTimeout(count, 50); });
+        // One site-wide event per visitor; GoatCounter counts it once per session (8 h),
+        // so its total is the number of unique visitors across all pages.
+        (function uniq(n) {
+          if (window.goatcounter && window.goatcounter.count) {
+            if (window.goatcounter.filter && window.goatcounter.filter()) return;
+            window.goatcounter.count({ path: 'unique-visitor', title: 'Unique visitor (site-wide)', event: true });
+          } else if (n < 40) { setTimeout(function () { uniq(n + 1); }, 250); }
+        })(0);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/academic-DtcDsNEj.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-Disn22YB.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-8N8445-I.js">
+    <link rel="modulepreload" crossorigin href="/assets/x-C-tpPI0S.js">
+    <link rel="stylesheet" crossorigin href="/assets/x-CGnIYPSy.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
